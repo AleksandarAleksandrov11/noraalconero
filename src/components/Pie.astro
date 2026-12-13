@@ -28,7 +28,7 @@ const redes = [
     </div>
 
     <div class="pie__rejilla">
-      <section class="pie__bloque" aria-labelledby="pie-despacho">
+      <div class="pie__bloque">
         <h2 class="pie__titulo" id="pie-despacho">El despacho</h2>
         <address>
           {d.calle}<br />
@@ -37,9 +37,9 @@ const redes = [
         <a class="enlace-sutil pie__enlace" href={mapa.comoLlegar} data-como-llegar rel="noopener" target="_blank">
           Cómo llegar<span class="solo-lector"> (se abre en otra pestaña)</span>
         </a>
-      </section>
+      </div>
 
-      <section class="pie__bloque" aria-labelledby="pie-contacto">
+      <div class="pie__bloque">
         <h2 class="pie__titulo" id="pie-contacto">Contacto</h2>
         <ul role="list">
           <li><a class="enlace-sutil pie__enlace" href={despacho.telefono.href}>{despacho.telefono.visible}</a></li>
@@ -47,9 +47,9 @@ const redes = [
           <li><a class="enlace-sutil pie__enlace pie__correo" href={correoHref}>{despacho.correo.split('@')[0]}@<wbr />{despacho.correo.split('@')[1]}</a></li>
         </ul>
         <p class="t-mini pie__nota">Teléfono y WhatsApp, sólo para citas. Lo urgente, por correo.</p>
-      </section>
+      </div>
 
-      <section class="pie__bloque" aria-labelledby="pie-horario">
+      <div class="pie__bloque">
         <h2 class="pie__titulo" id="pie-horario">Horario</h2>
         <dl class="pie__horario">
           {
@@ -70,7 +70,7 @@ const redes = [
             ))
           }
         </dl>
-      </section>
+      </div>
 
       <nav class="pie__bloque pie__bloque--servicios" aria-labelledby="pie-servicios">
         <h2 class="pie__titulo" id="pie-servicios">Servicios</h2>

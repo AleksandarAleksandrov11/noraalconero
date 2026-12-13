@@ -55,7 +55,7 @@ El grado se decide pensando en la profesión que tenías antes de la incapacidad
 
 ## Diferencias, de un vistazo
 
-| | Baja | Incapacidad permanente |
+| Qué cambia | Baja | Incapacidad permanente |
 |---|---|---|
 | Duración | Temporal, hasta 545 días | Previsiblemente definitiva |
 | Qué se espera | Que te recuperes y vuelvas | Que las lesiones no mejoren lo suficiente |

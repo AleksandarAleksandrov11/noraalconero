@@ -67,11 +67,28 @@ function portada() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Dividir texto sin romper la lectura en voz alta                       */
+/* ------------------------------------------------------------------ */
+// En un encabezado vale aria-label. En un párrafo no: allí se ocultan los trozos
+// y se añade la frase entera para el lector de pantalla (se va sola con revert()).
+function partir(el: HTMLElement, vars: SplitText.Vars) {
+  if (/^H[1-6]$/.test(el.tagName)) return SplitText.create(el, { ...vars, aria: 'auto' });
+  const frase = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const split = SplitText.create(el, { ...vars, aria: 'none' });
+  [...split.lines, ...split.words, ...split.chars].forEach((n) => n.setAttribute('aria-hidden', 'true'));
+  const copia = document.createElement('span');
+  copia.className = 'solo-lector';
+  copia.textContent = frase;
+  el.append(copia);
+  return split;
+}
+
+/* ------------------------------------------------------------------ */
 /* Frase que se tiñe palabra a palabra                                  */
 /* ------------------------------------------------------------------ */
 function tinta() {
   document.querySelectorAll<HTMLElement>('[data-tinta]').forEach((el) => {
-    const split = SplitText.create(el, { type: 'words', aria: 'auto' });
+    const split = partir(el, { type: 'words' });
     gsap.fromTo(
       split.words,
       // Sólo opacidad (barato). A 0,5 el gris aún pasa el contraste de texto grande (3:1).
@@ -118,7 +135,7 @@ function revelados(movil: boolean) {
         // Al acabar se deshace la división: así las máscaras no recortan rabos de letras ni signos.
         // Se divide con las fuentes ya cargadas, para que las líneas sean las de verdad.
         void document.fonts.ready.then(() => {
-          const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'sl', aria: 'auto' });
+          const split = partir(el, { type: 'lines', mask: 'lines', linesClass: 'sl' });
           gsap.from(split.lines, {
             yPercent: 105,
             duration: dur,
@@ -173,7 +190,7 @@ function revelados(movil: boolean) {
         break;
       }
       case 'palabras': {
-        const split = SplitText.create(el, { type: 'words', aria: 'auto' });
+        const split = partir(el, { type: 'words' });
         gsap.from(split.words, { opacity: 0, duration: 0.9, ease: 'power1.out', stagger: 0.035, scrollTrigger: st });
         break;
       }
