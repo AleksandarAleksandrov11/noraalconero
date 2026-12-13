@@ -1,0 +1,16 @@
+# dependencias y compilación
+node_modules/
+dist/
+.astro/
+
+# material de Aleks (sin publicar) y encargo
+material/
+docs/ENCARGO.md
+
+# temporales
+.tmp/
+tests/salida/
+*.log
+.DS_Store
+.env
+.env.*

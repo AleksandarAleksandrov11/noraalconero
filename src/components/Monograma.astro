@@ -1,0 +1,100 @@
+---
+/**
+ * Monograma NA.
+ * - `dibujar`: añade las máscaras para dibujarlo trazo a trazo (CSS al cargar o JS con el scroll).
+ * - `auto`: si se dibuja solo al cargar (CSS). Sin JavaScript también funciona.
+ * Color: hereda `currentColor`.
+ */
+import { VIEWBOX, piezas, trazadoCompleto } from '../lib/monograma';
+
+interface Props {
+  id: string;
+  dibujar?: boolean;
+  auto?: boolean;
+  class?: string;
+  etiqueta?: string;
+  velocidad?: number;
+  retrasoInicial?: number;
+}
+
+const { id, dibujar = false, auto = false, class: clase = '', etiqueta, velocidad = 1, retrasoInicial = 0 } = Astro.props;
+const decorativo = !etiqueta;
+---
+
+{
+  dibujar ? (
+    <svg
+      class:list={['monograma', 'monograma--trazos', { 'monograma--auto': auto }, clase]}
+      viewBox={VIEWBOX}
+      role={decorativo ? undefined : 'img'}
+      aria-label={etiqueta}
+      aria-hidden={decorativo ? 'true' : undefined}
+      focusable="false"
+      data-monograma={id}
+    >
+      <defs>
+        {piezas.map((p, i) => (
+          <mask id={`${id}-m${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="2874" height="1825">
+            <path
+              class="monograma__trazo"
+              d={p.linea}
+              stroke-width={p.ancho}
+              pathLength="1"
+              style={`--retraso:${(retrasoInicial + p.retraso / velocidad).toFixed(2)}s;--duracion:${(p.duracion / velocidad).toFixed(2)}s`}
+            />
+          </mask>
+        ))}
+      </defs>
+      {piezas.map((p, i) => (
+        <path class="monograma__pieza" d={p.relleno} mask={`url(#${id}-m${i})`} />
+      ))}
+    </svg>
+  ) : (
+    <svg
+      class:list={['monograma', clase]}
+      viewBox={VIEWBOX}
+      role={decorativo ? undefined : 'img'}
+      aria-label={etiqueta}
+      aria-hidden={decorativo ? 'true' : undefined}
+      focusable="false"
+    >
+      <path d={trazadoCompleto} fill="currentColor" />
+    </svg>
+  )
+}
+
+<style is:global>
+  .monograma {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .monograma__pieza {
+    fill: currentColor;
+  }
+
+  .monograma__trazo {
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+  }
+
+  /* Dibujo al cargar: sólo si el usuario no pide menos movimiento. */
+  @media (prefers-reduced-motion: no-preference) {
+    .monograma--auto .monograma__trazo {
+      stroke-dashoffset: 1.01;
+      animation: monograma-trazar var(--duracion, 0.8s) var(--ease-pluma) var(--retraso, 0s) forwards;
+    }
+  }
+
+  @keyframes monograma-trazar {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

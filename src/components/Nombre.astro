@@ -1,0 +1,31 @@
+---
+/** «NORA ALCONERO & ASOCIADOS» en Houston (calco del logo). Hereda currentColor. */
+import nombre from '../assets/logo/nombre.svg?raw';
+
+interface Props {
+  class?: string;
+  decorativo?: boolean;
+}
+const { class: clase = '', decorativo = false } = Astro.props;
+const vb = /viewBox="([^"]+)"/.exec(nombre)?.[1] ?? '0 0 1044 95';
+const d = /\sd="([^"]+)"/.exec(nombre)?.[1] ?? '';
+---
+
+<svg
+  class:list={['nombre-logo', clase]}
+  viewBox={vb}
+  role={decorativo ? undefined : 'img'}
+  aria-label={decorativo ? undefined : 'Nora Alconero & Asociados'}
+  aria-hidden={decorativo ? 'true' : undefined}
+  focusable="false"
+>
+  <path d={d} fill="currentColor" fill-rule="evenodd" />
+</svg>
+
+<style>
+  .nombre-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
