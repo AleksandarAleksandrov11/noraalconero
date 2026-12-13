@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cita from '../components/Cita.astro';
+import Horario from '../components/Horario.astro';
+import Mapa from '../components/Mapa.astro';
+import Copiar from '../components/Copiar.astro';
+import Flecha from '../components/Flecha.astro';
+import { despacho, mapa, correoHref, whatsappCon, MENSAJE_WEB } from '../config/despacho';
+import { migas } from '../lib/seo';
+
+const d = despacho.direccion;
+const ruta = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: 'Contacto', url: '/contacto/' },
+];
+const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MENSAJE_WEB}`);
+---
+
+<Base
+  titulo="Pedir cita con una abogada en Medina de Pomar"
+  descripcion="Cuéntanos qué te pasa en un minuto y pide cita por WhatsApp. En el despacho, por teléfono o por videollamada."
+  imagen="/og/contacto.png"
+  datos={[migas(ruta)]}
+  sinBarra
+>
+  <section class="ct-cabeza contenedor">
+    <Migas items={ruta} />
+    <h1 class="t-portada ct-cabeza__titulo">Pide <em>cita.</em></h1>
+    <p class="t-grande t-acero ct-cabeza__sub">Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
+  </section>
+
+  <div class="contenedor rejilla ct-cita">
+    <div class="ct-cita__form">
+      <Cita />
+    </div>
+  </div>
+
+  <section class="ct-datos seccion fondo-perla" aria-labelledby="titulo-datos" data-oculta-barra>
+    <div class="contenedor rejilla ct-datos__rejilla">
+      <div class="ct-datos__texto">
+        <h2 id="titulo-datos" class="t-seccion">Teléfono, correo <em>y dirección</em></h2>
+
+        <ul class="ct-lista" role="list">
+          <li>
+            <span class="ct-lista__etiqueta">Teléfono</span>
+            <a class="ct-lista__valor cifras" href={despacho.telefono.href}>{despacho.telefono.visible}</a>
+            <Copiar texto={despacho.telefono.visible} que="el teléfono" />
+          </li>
+          <li>
+            <span class="ct-lista__etiqueta">WhatsApp</span>
+            <a class="ct-lista__valor cifras" href={waCita} target="_blank" rel="noopener">
+              {despacho.telefono.visible}<span class="solo-lector"> (abre WhatsApp)</span>
+            </a>
+            <Copiar texto={despacho.telefono.visible} que="el número de WhatsApp" />
+          </li>
+          <li>
+            <span class="ct-lista__etiqueta">Correo</span>
+            <a class="ct-lista__valor ct-lista__correo" href={correoHref}>{despacho.correo.split('@')[0]}@<wbr />{despacho.correo.split('@')[1]}</a>
+            <Copiar texto={despacho.correo} que="el correo" />
+          </li>
+        </ul>
+
+        <p class="ct-nota">
+          El teléfono y el WhatsApp son sólo para pedir cita: no resolvemos consultas por ahí. Lo urgente, por correo.
+        </p>
+
+        <div class="ct-direccion">
+          <h3 class="ct-subtitulo">Dirección</h3>
+          <address class="t-grande">
+            {d.calle}<br />
+            {d.cp} {d.localidad} ({d.provincia})
+          </address>
+          <a class="enlace" href={mapa.comoLlegar} data-como-llegar target="_blank" rel="noopener">
+            Cómo llegar <Flecha /><span class="solo-lector"> (se abre la app de mapas)</span>
+          </a>
+        </div>
+
+        <div class="ct-horario">
+          <h3 class="ct-subtitulo">Horario</h3>
+          <Horario />
+        </div>
+      </div>
+
+      <Mapa class="ct-datos__mapa" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ct-cabeza {
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
+  }
+
+  .ct-cabeza__titulo {
+    margin-top: clamp(1rem, 3vw, 2rem);
+  }
+
+  .ct-cabeza__sub {
+    margin-top: 1rem;
+    max-width: 34ch;
+  }
+
+  .ct-cita {
+    padding-block: clamp(2.5rem, 6vw, 5rem) var(--seccion);
+  }
+
+  @media (min-width: 1100px) {
+    .ct-cita__form {
+      grid-column: 1 / span 9;
+    }
+  }
+
+  .ct-datos__rejilla {
+    row-gap: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .ct-lista {
+    list-style: none;
+    margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--plata);
+  }
+
+  .ct-lista li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0 1rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--plata);
+  }
+
+  .ct-lista__etiqueta {
+    grid-column: 1 / -1;
+    font-size: var(--fs-mini);
+    color: var(--acero);
+  }
+
+  .ct-lista__valor {
+    font-family: var(--f-titular);
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+    line-height: 1.25;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .ct-lista__correo {
+    font-size: clamp(1.0625rem, 0.9rem + 0.9vw, 1.625rem);
+    overflow-wrap: anywhere;
+  }
+
+  .ct-lista__valor:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .ct-nota {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--tinta);
+    max-width: 44ch;
+  }
+
+  .ct-subtitulo {
+    font-family: var(--f-texto);
+    font-size: var(--fs-mini);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--acero);
+    margin-bottom: 0.75rem;
+  }
+
+  .ct-direccion {
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  .ct-direccion address {
+    font-style: normal;
+  }
+
+  .ct-horario {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    max-width: 28rem;
+  }
+
+  @media (min-width: 900px) {
+    .ct-datos__texto {
+      grid-column: 1 / span 6;
+    }
+
+    .ct-datos__mapa {
+      grid-column: 8 / -1;
+      position: sticky;
+      top: calc(var(--cabecera) + 2rem);
+      align-self: start;
+    }
+  }
+</style>

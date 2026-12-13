@@ -44,7 +44,7 @@ const redes = [
         <ul role="list">
           <li><a class="enlace-sutil pie__enlace" href={despacho.telefono.href}>{despacho.telefono.visible}</a></li>
           <li><a class="enlace-sutil pie__enlace" href={waCita}>WhatsApp para citas</a></li>
-          <li><a class="enlace-sutil pie__enlace pie__correo" href={correoHref}>{despacho.correo}</a></li>
+          <li><a class="enlace-sutil pie__enlace pie__correo" href={correoHref}>{despacho.correo.split('@')[0]}@<wbr />{despacho.correo.split('@')[1]}</a></li>
         </ul>
         <p class="t-mini pie__nota">Teléfono y WhatsApp, sólo para citas. Lo urgente, por correo.</p>
       </section>

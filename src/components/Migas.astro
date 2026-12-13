@@ -1,0 +1,71 @@
+---
+/** Migas de pan visibles. Los datos estructurados se generan aparte con migas() en la página. */
+interface Props {
+  items: { nombre: string; url: string }[];
+  tono?: 'claro' | 'oscuro';
+}
+const { items, tono = 'claro' } = Astro.props;
+---
+
+<nav class:list={['migas t-mini', `migas--${tono}`]} aria-label="Estás aquí">
+  <ol role="list">
+    {
+      items.map((m, i) => (
+        <li>
+          {i < items.length - 1 ? (
+            <a class="enlace-sutil" href={m.url}>
+              {m.nombre}
+            </a>
+          ) : (
+            <span aria-current="page">{m.nombre}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .migas ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--acero);
+  }
+
+  .migas li + li::before {
+    content: '/';
+    margin-right: 0.6rem;
+    color: var(--medio);
+  }
+
+  .migas a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    text-decoration: none;
+    color: var(--acero);
+  }
+
+  .migas a:hover {
+    color: var(--tinta);
+  }
+
+  .migas [aria-current] {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--tinta);
+  }
+
+  .migas--oscuro ol,
+  .migas--oscuro a {
+    color: var(--plata);
+  }
+
+  .migas--oscuro [aria-current] {
+    color: var(--blanco);
+  }
+</style>

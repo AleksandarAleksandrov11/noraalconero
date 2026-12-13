@@ -222,8 +222,32 @@ function detalles() {
 
 iniciarCabecera();
 iniciarPanel();
+/* ------------------------------------------------------------------ */
+/* Botones de copiar (teléfono, correo…)                               */
+/* ------------------------------------------------------------------ */
+function iniciarCopiar() {
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-copiar-texto]');
+    if (!b) return;
+    const texto = b.dataset.copiarTexto ?? '';
+    const estado = b.querySelector<HTMLElement>('[data-copiar-estado]');
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(texto);
+      ok = true;
+    } catch {
+      ok = false;
+    }
+    if (!estado) return;
+    estado.textContent = ok ? 'Copiado' : 'No se pudo copiar';
+    estado.setAttribute('role', 'status');
+    window.setTimeout(() => (estado.textContent = 'Copiar'), 2200);
+  });
+}
+
 iniciarMenu();
 iniciarBarra();
+iniciarCopiar();
 detalles();
 
 /* ------------------------------------------------------------------ */

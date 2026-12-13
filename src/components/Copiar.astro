@@ -1,0 +1,49 @@
+---
+/** Botón de copiar un dato (teléfono, correo…). El comportamiento está en scripts/app.ts. */
+interface Props {
+  texto: string;
+  que: string;
+}
+const { texto, que } = Astro.props;
+---
+
+<button type="button" class="copiar" data-copiar-texto={texto} aria-label={`Copiar ${que}`}>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <rect x="8.5" y="8.5" width="11" height="11" rx="1"></rect>
+    <path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"></path>
+  </svg>
+  <span class="copiar__texto" data-copiar-estado>Copiar</span>
+</button>
+
+<style>
+  .copiar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    font-size: var(--fs-mini);
+    color: var(--acero);
+    border-radius: var(--radio);
+    transition: color var(--t-corta) var(--ease);
+  }
+
+  @media (scripting: none) {
+    .copiar {
+      display: none;
+    }
+  }
+
+  .copiar:hover {
+    color: var(--tinta);
+  }
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+</style>
