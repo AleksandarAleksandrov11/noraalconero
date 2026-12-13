@@ -214,6 +214,15 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
               <li><a class="enlace" href={correoHref} data-correo>Enviar por correo</a></li>
               <li><a class="enlace" href={despacho.telefono.href}>Llamar · <span class="cifras">{despacho.telefono.visible}</span></a></li>
               <li><button type="button" class="enlace" data-copiar>Copiar el mensaje</button></li>
+              {
+                despacho.reservaEnLinea && (
+                  <li>
+                    <a class="enlace" href={despacho.reservaEnLinea} target="_blank" rel="noopener">
+                      Reservar en línea<span class="solo-lector"> (se abre en otra pestaña)</span>
+                    </a>
+                  </li>
+                )
+              }
             </ul>
             <p class="t-mini" data-copiado role="status"></p>
           </div>
@@ -229,6 +238,13 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
       <a class="boton" href={waGenerico}>WhatsApp <Flecha /></a>
       <a class="boton boton--linea" href={despacho.telefono.href}>Llamar</a>
       <a class="boton boton--linea" href={correoHref}>Correo</a>
+      {
+        despacho.reservaEnLinea && (
+          <a class="boton boton--linea" href={despacho.reservaEnLinea} target="_blank" rel="noopener">
+            Reservar en línea
+          </a>
+        )
+      }
     </div>
   </div>
 </section>

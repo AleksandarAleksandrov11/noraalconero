@@ -12,9 +12,9 @@
  * Día del lanzamiento: cambiar a `true`.
  * Con `false` todas las páginas llevan noindex y robots.txt no anuncia el mapa del sitio.
  */
-export const LANZAMIENTO = false;
+export const LANZAMIENTO = true;
 
-/** Dirección definitiva de la web (sin barra final). Pendiente de confirmar por Aleks. */
+/** Dirección definitiva de la web (sin barra final). Pendiente de que Aleks confirme el dominio. */
 export const SITE_URL = 'https://www.noraalconeroasociados.es';
 
 /** Derecho penal: `false` lo quita de todas partes (lista, enlaces, mapa del sitio y su página). */
@@ -59,19 +59,29 @@ export const despacho = {
   /** Redes. Si no hay enlace exacto, `null`: el icono no sale. */
   redes: {
     instagram: 'https://www.instagram.com/noraalconeroabogada/',
-    facebook: null as string | null,
+    tiktok: 'https://www.tiktok.com/@noraalconeroabogada' as string | null,
+    facebook: 'https://www.facebook.com/p/Nora-Alconero-Abogada-100090274118540/' as string | null,
     youtube: null as string | null,
-    linkedin: null as string | null,
+    /** Perfil personal de Nora: va con ella (Person), no con el despacho. */
+    linkedin: 'https://www.linkedin.com/in/nora-alconero-8796a3159/' as string | null,
   },
+
+  /** Reserva de citas en línea (Setmore). Es una opción más: lo principal sigue siendo WhatsApp. */
+  reservaEnLinea: 'https://noraalconero.setmore.com/' as string | null,
 
   zona: 'Medina de Pomar y Las Merindades, provincia de Burgos, y toda España en remoto',
   zonaCorta: 'Medina de Pomar, Las Merindades y toda España',
 
-  /** Colegiación. Obligatoria en el aviso legal: bloquea la publicación mientras sea `null`. */
+  /**
+   * Colegiación. Obligatoria en el aviso legal (art. 10 LSSI).
+   * Del censo oficial del Consejo General de la Abogacía, consultado el 13-12-2026:
+   * Nora Alconero Cuadrado, n.º 9142, Colegio de Bizkaia, ejerciente, alta el 13-10-2020.
+   */
   colegiacion: {
-    numero: null as string | null,
-    colegio: null as string | null,
-    colegioUrl: null as string | null,
+    numero: '9142' as string | null,
+    colegio: 'Ilustre Colegio de la Abogacía de Bizkaia' as string | null,
+    colegioUrl: 'https://www.icabizkaia.eus/' as string | null,
+    censoUrl: 'https://www.abogacia.es/servicios-abogacia/censo-de-letrados/',
     desde: '2020',
   },
 
@@ -83,16 +93,25 @@ export const despacho = {
   },
 
   /** Empresa que aloja la web. La política de privacidad tiene que nombrarla. */
-  alojamiento: null as null | { empresa: string; pais: string; url: string },
+  alojamiento: {
+    empresa: 'Vercel Inc.',
+    pais: 'Estados Unidos',
+    url: 'https://vercel.com/legal/privacy-policy',
+    /** Adherida al Marco de Privacidad de Datos UE-EE. UU. (lo dice su política, comprobado el 13-12-2026). */
+    marcoPrivacidad: true,
+  } as null | { empresa: string; pais: string; url: string; marcoPrivacidad: boolean },
 
   /** Ficha de Google. Sin enlace, no salen los botones «Ver en Google» ni «Dejar una reseña». */
   google: {
-    ficha: null as string | null,
+    /** Búsqueda en Google Maps que abre la ficha («Abogada Nora Alconero»). Si llega el enlace exacto, se cambia aquí. */
+    ficha: 'https://www.google.com/maps/search/?api=1&query=Abogada%20Nora%20Alconero%2C%20Medina%20de%20Pomar' as
+      string | null,
     dejarResena: null as string | null,
   },
 
   /** Coordenadas exactas: no se inventan. Si no están comprobadas, no van en los datos para Google. */
-  geo: null as null | { lat: number; lng: number },
+  /** Del código plus de su ficha de Google (WGM7+M5 Medina de Pomar = 8CJRWGM7+M5), descodificado con la librería oficial. */
+  geo: { lat: 42.93419, lng: -3.48706 } as null | { lat: number; lng: number },
 } as const;
 
 /* ------------------------------------------------------------------ */

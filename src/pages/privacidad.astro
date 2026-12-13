@@ -9,13 +9,17 @@ const RGPD = 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807';
 const LOPDGDD = 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673';
 const LOPJ = 'https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#aquinientoscuarentaydos';
 const ESTATUTO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-4568';
+const MARCO_UE_EEUU = 'https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj?locale=es';
+const reserva = despacho.reservaEnLinea;
 
 const indice = [
   { id: 'resumen', texto: 'En resumen' },
   { id: 'responsable', texto: 'Responsable' },
   { id: 'web', texto: 'Lo que hace esta web con tus datos' },
+  { id: 'visita', texto: 'Al visitar la web' },
   { id: 'escribes', texto: 'Cuando escribes o llamas al despacho' },
   { id: 'whatsapp', texto: 'WhatsApp' },
+  ...(reserva ? [{ id: 'reserva', texto: 'Reserva en línea' }] : []),
   { id: 'mapa', texto: 'El mapa de Google' },
   { id: 'plazo', texto: 'Cuánto tiempo se guardan' },
   { id: 'destinatarios', texto: 'Quién más los ve' },
@@ -83,6 +87,24 @@ const indice = [
   </p>
   <p>No mandes documentos ni datos de salud por la web ni por WhatsApp. Si hacen falta, el despacho te dirá cómo hacérselos llegar.</p>
 
+  <h2 id="visita">Al visitar la web</h2>
+  <p>
+    Como cualquier servidor, el que aloja esta web recibe datos técnicos de tu conexión, como la dirección IP, el navegador y la página que
+    pides. Hacen falta para mostrarte la página y protegerla de ataques. Base legal: el interés legítimo del despacho en que la web funcione
+    y sea segura (art. 6.1.f RGPD).
+  </p>
+  {
+    aloja && (
+      <p>
+        La web la aloja {aloja.empresa}, en {aloja.pais}.{' '}
+        {aloja.marcoPrivacidad && (
+          <>Está adherida al Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea reconoce como una protección adecuada en su <a href={MARCO_UE_EEUU} target="_blank" rel="noopener">Decisión de Ejecución (UE) 2023/1795</a>.{' '}</>
+        )}
+        Más información en su <a href={aloja.url} target="_blank" rel="noopener">política de privacidad</a>.
+      </p>
+    )
+  }
+
   <h2 id="escribes">Cuando escribes o llamas al despacho</h2>
   <p>
     Si envías el mensaje por WhatsApp, escribes un correo o llamas, el despacho recibe tu nombre, tu teléfono o tu correo y lo que cuentes
@@ -107,6 +129,19 @@ const indice = [
   </p>
   <p>Si prefieres no usar WhatsApp, puedes escribir un correo o llamar.</p>
 
+  {
+    reserva && (
+      <>
+        <h2 id="reserva">Reserva en línea</h2>
+        <p>
+          El enlace «Reservar en línea» lleva a Setmore, el servicio de otra empresa que usa el despacho para dar citas. Lo que escribas allí
+          (nombre, teléfono, correo, día y hora) llega al despacho para darte la cita. Setmore lo trata por cuenta del despacho, según su
+          <a href="https://www.setmore.com/privacy" target="_blank" rel="noopener">política de privacidad</a>, y puede hacerlo fuera de la Unión Europea.
+        </p>
+      </>
+    )
+  }
+
   <h2 id="mapa">El mapa de Google</h2>
   <p>
     En la página de contacto, el mapa de Google sólo se carga si pulsas «Ver mapa». Antes no se pide nada a Google. Si lo cargas, Google
@@ -125,7 +160,7 @@ const indice = [
   <p>El despacho no vende ni cede tus datos. Sólo se comunican cuando una ley lo obliga, por ejemplo a un juzgado o a Hacienda.</p>
   <p>
     Algunos proveedores técnicos los tratan por cuenta del despacho, con un contrato que les obliga a protegerlos: el servicio de correo
-    electrónico y {aloja ? `la empresa que aloja esta web, ${aloja.empresa} (${aloja.pais})` : 'la empresa que aloja esta web'}. La web no
+    electrónico, {aloja ? `la empresa que aloja esta web, ${aloja.empresa} (${aloja.pais})` : 'la empresa que aloja esta web'}{reserva ? ' y, si reservas en línea, Setmore' : ''}. La web no
     les envía los datos del formulario, porque no los guarda.
   </p>
   <p>

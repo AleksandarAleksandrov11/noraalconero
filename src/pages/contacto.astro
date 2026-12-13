@@ -59,6 +59,16 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
             <a class="ct-lista__valor ct-lista__correo" href={correoHref}>{despacho.correo.split('@')[0]}@<wbr />{despacho.correo.split('@')[1]}</a>
             <Copiar texto={despacho.correo} que="el correo" />
           </li>
+          {
+            despacho.reservaEnLinea && (
+              <li>
+                <span class="ct-lista__etiqueta">Cita en línea</span>
+                <a class="ct-lista__valor" href={despacho.reservaEnLinea} target="_blank" rel="noopener">
+                  Reservar día y hora<span class="solo-lector"> (se abre en otra pestaña)</span>
+                </a>
+              </li>
+            )
+          }
         </ul>
 
         <p class="ct-nota">

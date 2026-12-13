@@ -28,7 +28,10 @@ function horarioSchema() {
   });
 }
 
-const redes = Object.values(despacho.redes).filter((r): r is string => Boolean(r));
+const r = despacho.redes;
+/** Las del despacho. LinkedIn es el perfil personal de Nora: va en Person. */
+const redes = [r.instagram, r.tiktok, r.facebook, r.youtube].filter((u): u is string => Boolean(u));
+const redesNora = [r.instagram, r.linkedin].filter((u): u is string => Boolean(u));
 
 export function legalService() {
   const d = despacho.direccion;
@@ -88,7 +91,7 @@ export function persona(foto?: string) {
       'Derecho de familia',
     ],
     workLocation: { '@type': 'Place', address: direccionCompleta },
-    ...(despacho.redes.instagram ? { sameAs: [despacho.redes.instagram] } : {}),
+    ...(redesNora.length ? { sameAs: redesNora } : {}),
   };
 }
 

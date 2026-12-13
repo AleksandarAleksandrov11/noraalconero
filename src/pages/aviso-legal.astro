@@ -61,7 +61,9 @@ const indice = [
           <dt>Colegio profesional</dt>
           <dd>{c.colegioUrl ? <a href={c.colegioUrl} target="_blank" rel="noopener">{c.colegio}</a> : c.colegio}</dd>
           <dt>Número de colegiada</dt>
-          <dd>{c.numero}</dd>
+          <dd>
+            {c.numero}. Se puede comprobar en el <a href={c.censoUrl} target="_blank" rel="noopener">censo de la abogacía</a>.
+          </dd>
         </>
       )
     }

@@ -69,12 +69,13 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 | Texto de cada servicio (situaciones, pasos, «Ojo con esto», preguntas, caso) | `src/data/contenido/<servicio>.ts` |
 | «¿Qué te pasa?» de inicio | `src/data/situaciones.ts` |
 | Página de Nora | `src/data/nora.ts` |
-| Reseñas (sólo reales, con permiso) | `src/data/resenas.ts` |
+| Reseñas (sólo reales, copiadas tal cual; la ley pide que sean de clientes y sobre un servicio usado en los 30 días anteriores a escribirlas) | `src/data/resenas.ts` |
 | Fotos | `src/assets/fotos/` + `src/data/fotos.ts` (texto alternativo y punto de enfoque de la cara) |
 | Artículo nuevo | un `.md` en `src/content/blog/` con el esquema de `src/content.config.ts`; `revisadoPorNora: true` sólo cuando lo haya leído |
 | Título y descripción de las demás páginas | en la propia página, `src/pages/*.astro` |
 | Favicon e iconos | `npm run iconos` (`scripts/iconos.mjs`) |
-| Cabeceras de seguridad | `public/_headers` (Netlify, Cloudflare) o `public/.htaccess` (Apache) |
+| Cabeceras de seguridad | `vercel.json` (Vercel, donde se publica) · `public/_headers` (Netlify, Cloudflare) · `public/.htaccess` (Apache). Las tres iguales |
+| Publicar | Subir a `main`: Vercel compila y publica solo. Pasos en `docs/lanzamiento.md` |
 | Pendientes para publicar | `PENDIENTE.md` (cada línea `- [ ] **…**` sale por pantalla al compilar) |
 
 Un dato que falta se pone a `null`: el bloque que lo usa no se pinta y se apunta en `PENDIENTE.md`.
@@ -91,5 +92,5 @@ En la web nunca se ve un «[PENDIENTE]», ni un icono muerto.
 
 ## Git
 
-Commits pequeños en español. No subir a ningún remoto sin permiso de Aleks (el repositorio de GitHub es público).
+Commits pequeños en español. Se trabaja en `main` y se sube a GitHub (Aleks lo autorizó el 13-12-2026). El repositorio es público: nada de secretos.
 `material/` (lo que manda Aleks) y `docs/ENCARGO.md` no se suben.
