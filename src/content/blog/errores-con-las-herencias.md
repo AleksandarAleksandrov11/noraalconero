@@ -11,7 +11,7 @@ fuentes:
   - texto: 'Código Civil, arts. 658, 990, 1000, 1003, 1008, 1010 y 1023'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763'
   - texto: 'Reglamento del Impuesto sobre Sucesiones, art. 67'
-    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678#a67'
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678#a6-9'
   - texto: 'Decreto Legislativo 1/2013 de Castilla y León (tributos cedidos)'
     url: 'https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254'
   - texto: 'Ley Hipotecaria, art. 3'

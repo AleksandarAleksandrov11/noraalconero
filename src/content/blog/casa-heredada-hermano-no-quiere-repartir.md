@@ -13,7 +13,7 @@ fuentes:
   - texto: 'Ley Orgánica 1/2025, art. 5 (intento de acuerdo antes de demandar)'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#a5'
   - texto: 'Reglamento del Impuesto sobre Sucesiones, art. 67'
-    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678#a67'
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678#a6-9'
 ---
 
 Ningún heredero está obligado a seguir en una herencia sin repartir. Si tu hermano vive en la casa de vuestros padres y no quiere repartir, puedes pedir la división. Primero hay que intentar un acuerdo. Si no lo hay, se pide al juzgado. Y si la casa no se puede dividir, se adjudica a uno que compensa a los demás o se vende y se reparte el dinero.

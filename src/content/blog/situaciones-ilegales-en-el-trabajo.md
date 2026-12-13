@@ -12,7 +12,7 @@ fuentes:
   - texto: 'Estatuto de los Trabajadores, arts. 12, 20 bis, 30, 34, 35, 38 y 58'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430'
   - texto: 'Ley Orgánica de Protección de Datos y garantía de los derechos digitales, art. 88'
-    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a88'
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a8-10'
   - texto: 'Ley reguladora de la jurisdicción social, arts. 63 y 114'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936'
 ---

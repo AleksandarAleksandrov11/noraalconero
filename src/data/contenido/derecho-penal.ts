@@ -49,6 +49,11 @@ export const derechoPenal: ContenidoServicio = {
       respuesta: 'Sí. Las comunicaciones entre la persona investigada y su abogado son confidenciales.',
     },
     {
+      pregunta: '¿Y si no hablo bien español?',
+      respuesta:
+        'Tienes derecho a intérprete y a traducción gratis durante el proceso. Si te detienen, también a que te expliquen tus derechos por escrito y en una lengua que entiendas.',
+    },
+    {
       pregunta: '¿Dónde pongo una denuncia?',
       respuesta:
         'En el juzgado, en la fiscalía o en la policía, por escrito o de palabra. No tienes que probar los hechos para denunciarlos. Aun así, lleva lo que tengas.',

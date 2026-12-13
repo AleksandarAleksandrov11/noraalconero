@@ -10,7 +10,7 @@ relacionados: ['extranjeria']
 orden: 6
 fuentes:
   - texto: 'Código Civil, arts. 21 a 24'
-    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a21'
+    url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art21'
   - texto: 'Ley 19/2015, disposición final séptima'
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-7851'
   - texto: 'Real Decreto 1004/2015, arts. 5, 6 y 11'
