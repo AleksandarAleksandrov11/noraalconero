@@ -1,7 +1,8 @@
 ---
 /** Accesibilidad: nivel al que aspira, qué se ha comprobado y cómo avisar de un fallo. */
 import PaginaLegal from '../components/PaginaLegal.astro';
-import { despacho, correoHref } from '../config/despacho';
+import Correo from '../components/Correo.astro';
+import { despacho } from '../config/despacho';
 
 const indice = [
   { id: 'objetivo', texto: 'El objetivo' },
@@ -51,8 +52,6 @@ const indice = [
 
   <h2 id="avisar">Avísanos</h2>
   <p>
-    Si algo no se puede leer, no funciona con tu teclado o tu lector, o te cuesta pedir cita, escribe a <a href={correoHref}
-      >{despacho.correo}</a
-    > o llama al <a href={despacho.telefono.href}>{despacho.telefono.visible}</a>. Cuéntanos en qué página estabas y qué pasó.
+    Si algo no se puede leer, no funciona con tu teclado o tu lector, o te cuesta pedir cita, escribe a <Correo /> o llama al <a href={despacho.telefono.href}>{despacho.telefono.visible}</a>. Cuéntanos en qué página estabas y qué pasó.
   </p>
 </PaginaLegal>

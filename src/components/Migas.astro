@@ -44,9 +44,11 @@ const { items, tono = 'claro' } = Astro.props;
     max-width: 100%;
   }
 
-  .migas li + li::before {
+  /* La barra va detrás de cada miga: si la última baja de línea, la barra se queda arriba y no empieza la línea */
+  .migas li:not(:last-child)::after {
     content: '/';
-    margin-right: 0.6rem;
+    content: '/' / '';
+    margin-left: 0.6rem;
     color: var(--medio);
   }
 

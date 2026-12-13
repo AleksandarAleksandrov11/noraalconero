@@ -163,17 +163,24 @@ const datos = [
     padding-bottom: clamp(2rem, 5vw, 4rem);
   }
 
+  /* El punto que separa va en el hueco de la izquierda; si un dato empieza línea, su punto queda fuera y no se ve */
   .art-cabeza__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.6rem;
+    gap: 0.35rem 1.4rem;
+    overflow: hidden;
     margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
 
-  .art-cabeza__meta > * + *::before {
+  .art-cabeza__meta > * {
+    position: relative;
+  }
+
+  .art-cabeza__meta > *::before {
     content: '·';
     content: '·' / '';
-    margin-right: 0.6rem;
+    position: absolute;
+    left: -0.95rem;
   }
 
   .art-cabeza__titulo {

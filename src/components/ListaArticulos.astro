@@ -70,18 +70,25 @@ const Titulo = nivel;
     padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
   }
 
+  /* El punto que separa va en el hueco de la izquierda; si un dato empieza línea, su punto queda fuera y no se ve */
   .la__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.6rem;
+    gap: 0.35rem 1.4rem;
+    overflow: hidden;
     grid-column: 1 / -1;
     grid-row: 1;
   }
 
-  .la__meta > * + *::before {
+  .la__meta > * {
+    position: relative;
+  }
+
+  .la__meta > *::before {
     content: '·';
     content: '·' / '';
-    margin-right: 0.6rem;
+    position: absolute;
+    left: -0.95rem;
   }
 
   .la__titulo {
@@ -135,7 +142,7 @@ const Titulo = nivel;
       gap: 0.2rem;
     }
 
-    .la__meta > * + *::before {
+    .la__meta > *::before {
       content: none;
     }
 

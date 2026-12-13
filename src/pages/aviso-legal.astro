@@ -1,7 +1,8 @@
 ---
 /** Aviso legal (art. 10 LSSI). La línea de colegiación no sale mientras falte el dato: bloquea la publicación. */
 import PaginaLegal from '../components/PaginaLegal.astro';
-import { despacho, direccionCompleta, correoHref } from '../config/despacho';
+import Correo from '../components/Correo.astro';
+import { despacho, direccionCompleta } from '../config/despacho';
 
 const c = despacho.colegiacion;
 const t = despacho.titulacion;
@@ -45,7 +46,7 @@ const indice = [
     <dt>Domicilio</dt>
     <dd>{direccionCompleta}</dd>
     <dt>Correo</dt>
-    <dd><a href={correoHref}>{despacho.correo}</a></dd>
+    <dd><Correo /></dd>
     <dt>Teléfono</dt>
     <dd><a href={despacho.telefono.href}>{despacho.telefono.visible}</a></dd>
   </dl>
@@ -115,7 +116,7 @@ const indice = [
   <h2 id="ley">Ley aplicable</h2>
   <p>Este aviso se rige por la ley española.</p>
   <p>
-    Para cualquier duda sobre esta web, escribe a <a href={correoHref}>{despacho.correo}</a>. Cómo se tratan tus datos está en la <a
+    Para cualquier duda sobre esta web, escribe a <Correo />. Cómo se tratan tus datos está en la <a
       href="/privacidad/">política de privacidad</a
     >.
   </p>

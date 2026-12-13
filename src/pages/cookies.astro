@@ -1,7 +1,7 @@
 ---
 /** Cookies: la web no usa cookies propias ni analítica. Explica el mapa y lo que se guarda en el navegador. */
 import PaginaLegal from '../components/PaginaLegal.astro';
-import { despacho, correoHref } from '../config/despacho';
+import Correo from '../components/Correo.astro';
 
 const LSSI = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22';
 const indice = [
@@ -83,7 +83,7 @@ const indice = [
   </div>
   <p>
     También puedes borrarlo desde la configuración de tu navegador, en el apartado de privacidad o datos de sitios. Si tienes dudas,
-    escribe a <a href={correoHref}>{despacho.correo}</a>.
+    escribe a <Correo />.
   </p>
 </PaginaLegal>
 

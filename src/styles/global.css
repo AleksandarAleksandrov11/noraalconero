@@ -324,9 +324,13 @@ li {
   }
 }
 
-/* Un correo largo parte de línea antes que salirse de la pantalla */
+/* Un correo largo parte de línea antes que salirse de la pantalla; un teléfono no se parte */
 a[href^='mailto:'] {
   overflow-wrap: anywhere;
+}
+
+a[href^='tel:'] {
+  white-space: nowrap;
 }
 
 .prosa th {

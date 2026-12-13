@@ -1,0 +1,7 @@
+---
+// Enlace al correo del despacho que, si no cabe, parte de línea después de la arroba.
+import { despacho, correoHref } from '../config/despacho';
+const [usuario, dominio] = despacho.correo.split('@');
+---
+
+<a href={correoHref}>{usuario}@<wbr />{dominio}</a>

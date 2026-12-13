@@ -1,7 +1,8 @@
 ---
 /** Política de privacidad (RGPD y LOPDGDD). Primera capa arriba, resto debajo (art. 11 LOPDGDD). */
 import PaginaLegal from '../components/PaginaLegal.astro';
-import { despacho, direccionCompleta, correoHref } from '../config/despacho';
+import Correo from '../components/Correo.astro';
+import { despacho, direccionCompleta } from '../config/despacho';
 
 const aloja = despacho.alojamiento;
 const RGPD = 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807';
@@ -45,7 +46,7 @@ const indice = [
       <dt>Destinatarios</dt>
       <dd>Nadie, salvo obligación legal y los proveedores técnicos que se explican abajo.</dd>
       <dt>Derechos</dt>
-      <dd>Ver, corregir o borrar tus datos, entre otros. Escribe a <a href={correoHref}>{despacho.correo}</a>.</dd>
+      <dd>Ver, corregir o borrar tus datos, entre otros. Escribe a <Correo />.</dd>
     </dl>
   </section>
 
@@ -58,7 +59,7 @@ const indice = [
     <dt>Domicilio</dt>
     <dd>{direccionCompleta}</dd>
     <dt>Correo</dt>
-    <dd><a href={correoHref}>{despacho.correo}</a></dd>
+    <dd><Correo /></dd>
     <dt>Teléfono</dt>
     <dd><a href={despacho.telefono.href}>{despacho.telefono.visible}</a></dd>
   </dl>
@@ -150,7 +151,7 @@ const indice = [
     <li>recibirlos en un formato que puedas llevar a otro sitio.</li>
   </ul>
   <p>
-    Escribe a <a href={correoHref}>{despacho.correo}</a> con el asunto «Protección de datos». Puede que se te pida algo que confirme tu
+    Escribe a <Correo /> con el asunto «Protección de datos». Puede que se te pida algo que confirme tu
     identidad. Es gratis y se responde en el plazo de un mes (art. 12 RGPD).
   </p>
   <p>
