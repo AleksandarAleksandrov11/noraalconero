@@ -1,0 +1,171 @@
+---
+/** Plantilla de las páginas legales: título, fecha, índice y texto cómodo de leer. */
+import Base from '../layouts/Base.astro';
+import Migas from './Migas.astro';
+import { migas } from '../lib/seo';
+import { fechaLarga, fechaIso } from '../lib/blog';
+
+interface Props {
+  titulo: string;
+  /** Título para la pestaña y Google. */
+  seoTitulo: string;
+  descripcion: string;
+  url: string;
+  actualizado: Date;
+  indice: { id: string; texto: string }[];
+  imagen?: string;
+}
+const { titulo, seoTitulo, descripcion, url, actualizado, indice, imagen } = Astro.props;
+const ruta = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: titulo, url },
+];
+---
+
+<Base titulo={seoTitulo} descripcion={descripcion} imagen={imagen ?? '/og/inicio.png'} datos={[migas(ruta)]}>
+  <article class="lg">
+    <header class="lg-cabeza contenedor rejilla">
+      <div class="lg-cabeza__migas"><Migas items={ruta} /></div>
+      <h1 class="lg-cabeza__titulo">{titulo}</h1>
+      <p class="lg-cabeza__fecha t-peq t-acero">
+        Actualizado el <time datetime={fechaIso(actualizado)}>{fechaLarga(actualizado)}</time>
+      </p>
+      <svg class="hilo lg-cabeza__hilo trazo-entra" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M0 32 C 200 48, 360 14, 540 26 S 820 46, 1000 22"></path>
+      </svg>
+    </header>
+
+    <div class="lg-cuerpo contenedor rejilla">
+      <nav class="lg-indice t-peq" aria-label="En esta página">
+        <ol role="list">
+          {
+            indice.map((s) => (
+              <li>
+                <a class="enlace-sutil" href={`#${s.id}`}>
+                  {s.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="lg-texto prosa">
+        <slot />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .lg-cabeza {
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3rem));
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    row-gap: 1rem;
+  }
+
+  .lg-cabeza__titulo {
+    margin-top: clamp(0.5rem, 2vw, 1.5rem);
+    font-size: var(--fs-h2);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .lg-cabeza__hilo {
+    position: relative;
+    width: 100%;
+    height: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .lg-cuerpo {
+    padding-bottom: var(--seccion);
+    row-gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .lg-indice ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+    counter-reset: lg;
+  }
+
+  .lg-indice li {
+    counter-increment: lg;
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+  }
+
+  .lg-indice li::before {
+    content: counter(lg);
+    padding-block: 0.45rem;
+    font-family: var(--f-titular);
+    font-feature-settings: 'lnum' 1;
+    color: var(--acero);
+  }
+
+  .lg-indice a {
+    display: inline-block;
+    justify-self: start;
+    padding-block: 0.45rem;
+    color: var(--acero);
+  }
+
+  .lg-indice a:hover,
+  .lg-indice a:focus-visible {
+    color: var(--tinta);
+  }
+
+  .lg-texto :global(h2) {
+    scroll-margin-top: calc(var(--cabecera) + 1.5rem);
+  }
+
+  .lg-texto :global(dl) {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    margin: 1.25em 0;
+  }
+
+  .lg-texto :global(dt) {
+    font-weight: 500;
+  }
+
+  .lg-texto :global(dd) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .lg-texto :global(dl) {
+      grid-template-columns: minmax(9rem, 1fr) 2.2fr;
+    }
+  }
+
+  .lg-texto :global(.lg-resumen) {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--perla);
+    border-radius: var(--radio);
+  }
+
+  .lg-texto :global(.lg-resumen > h2:first-child) {
+    margin-top: 0;
+  }
+
+  @media (min-width: 1000px) {
+    .lg-cabeza__titulo,
+    .lg-cabeza__fecha {
+      grid-column: 1 / span 9;
+    }
+
+    .lg-indice {
+      grid-column: 1 / span 3;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--cabecera) + 2rem);
+    }
+
+    .lg-texto {
+      grid-column: 5 / span 7;
+    }
+  }
+</style>

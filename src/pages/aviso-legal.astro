@@ -1,0 +1,122 @@
+---
+/** Aviso legal (art. 10 LSSI). La línea de colegiación no sale mientras falte el dato: bloquea la publicación. */
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { despacho, direccionCompleta, correoHref } from '../config/despacho';
+
+const c = despacho.colegiacion;
+const t = despacho.titulacion;
+const ESTATUTO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-4568';
+const LSSI = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758';
+
+const indice = [
+  { id: 'titular', texto: 'Quién está detrás de esta web' },
+  { id: 'profesion', texto: 'Datos profesionales' },
+  { id: 'finalidad', texto: 'Para qué sirve esta web' },
+  { id: 'no-es-asesoramiento', texto: 'La información no es asesoramiento' },
+  { id: 'uso', texto: 'Uso de la web' },
+  { id: 'propiedad', texto: 'Textos, fotos y logo' },
+  { id: 'enlaces', texto: 'Enlaces a otras webs' },
+  { id: 'responsabilidad', texto: 'Responsabilidad' },
+  { id: 'ley', texto: 'Ley aplicable' },
+];
+---
+
+<PaginaLegal
+  titulo="Aviso legal"
+  seoTitulo="Aviso legal · Nora Alconero & Asociados"
+  descripcion="Datos del despacho Nora Alconero & Asociados, en Medina de Pomar, y condiciones de uso de esta web."
+  url="/aviso-legal/"
+  actualizado={new Date('2026-12-13')}
+  indice={indice}
+>
+  <p>
+    Este aviso cumple con el artículo 10 de la <a href={LSSI} target="_blank" rel="noopener">Ley 34/2002, de servicios de la sociedad de la
+    información</a>. Aquí tienes quién es responsable de esta web y cómo se puede usar.
+  </p>
+
+  <h2 id="titular">Quién está detrás de esta web</h2>
+  <dl>
+    <dt>Titular</dt>
+    <dd>{despacho.titular}</dd>
+    <dt>Nombre comercial</dt>
+    <dd>{despacho.nombre}</dd>
+    <dt>NIF</dt>
+    <dd>{despacho.nif}</dd>
+    <dt>Domicilio</dt>
+    <dd>{direccionCompleta}</dd>
+    <dt>Correo</dt>
+    <dd><a href={correoHref}>{despacho.correo}</a></dd>
+    <dt>Teléfono</dt>
+    <dd><a href={despacho.telefono.href}>{despacho.telefono.visible}</a></dd>
+  </dl>
+
+  <h2 id="profesion">Datos profesionales</h2>
+  <dl>
+    <dt>Profesión</dt>
+    <dd>Abogada ejerciente</dd>
+    {
+      c.numero && c.colegio && (
+        <>
+          <dt>Colegio profesional</dt>
+          <dd>{c.colegioUrl ? <a href={c.colegioUrl} target="_blank" rel="noopener">{c.colegio}</a> : c.colegio}</dd>
+          <dt>Número de colegiada</dt>
+          <dd>{c.numero}</dd>
+        </>
+      )
+    }
+    <dt>Título</dt>
+    <dd>{t.titulo}, {t.universidad}. Obtenido en {t.pais}.</dd>
+    <dt>Formación para ejercer</dt>
+    <dd>{t.master}.</dd>
+  </dl>
+  <p>
+    La abogacía es una profesión regulada. Sus normas principales son el <a href={ESTATUTO} target="_blank" rel="noopener">Estatuto General
+    de la Abogacía Española</a> (Real Decreto 135/2021) y el Código Deontológico de la Abogacía Española, que publica el
+    <a href="https://www.abogacia.es/" target="_blank" rel="noopener">Consejo General de la Abogacía Española</a>{c.colegio ? `, además de las normas del ${c.colegio}` : ''}.
+  </p>
+
+  <h2 id="finalidad">Para qué sirve esta web</h2>
+  <p>Para contar qué hace el despacho, explicar temas legales con palabras sencillas y facilitar que pidas cita.</p>
+
+  <h2 id="no-es-asesoramiento">La información no es asesoramiento</h2>
+  <p>
+    Los textos de esta web son información general. Están revisados con la fecha que figura en cada página, pero no sustituyen el estudio
+    de tu caso: cada situación tiene detalles que cambian la respuesta.
+  </p>
+  <p>
+    Leer la web o escribir al despacho no te convierte en cliente. La relación profesional empieza cuando se firma la hoja de encargo, con
+    lo que se va a hacer y los honorarios.
+  </p>
+
+  <h2 id="uso">Uso de la web</h2>
+  <p>
+    Puedes usar esta web libremente para informarte y pedir cita. No está permitido usarla para fines ilegales ni hacer nada que pueda
+    dañarla o impedir que otras personas la usen.
+  </p>
+
+  <h2 id="propiedad">Textos, fotos y logo</h2>
+  <p>
+    Los textos, el diseño, el logo y las fotos de esta web pertenecen a {despacho.titular} o se usan con permiso. No se pueden copiar ni
+    reutilizar sin autorización. Sí puedes enlazar cualquier página.
+  </p>
+
+  <h2 id="enlaces">Enlaces a otras webs</h2>
+  <p>
+    Algunas páginas enlazan al Boletín Oficial del Estado, a Google Maps, a WhatsApp o a Instagram. Son webs de otras empresas u
+    organismos, con sus propias condiciones. El despacho no responde de su contenido.
+  </p>
+
+  <h2 id="responsabilidad">Responsabilidad</h2>
+  <p>
+    El despacho cuida que la información sea correcta y esté al día. Aun así, las normas cambian y puede haber errores. El despacho no
+    responde de las decisiones tomadas sólo con lo que se lee aquí, sin consultar el caso concreto.
+  </p>
+
+  <h2 id="ley">Ley aplicable</h2>
+  <p>Este aviso se rige por la ley española.</p>
+  <p>
+    Para cualquier duda sobre esta web, escribe a <a href={correoHref}>{despacho.correo}</a>. Cómo se tratan tus datos está en la <a
+      href="/privacidad/">política de privacidad</a
+    >.
+  </p>
+</PaginaLegal>

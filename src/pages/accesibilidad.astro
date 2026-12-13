@@ -1,0 +1,58 @@
+---
+/** Accesibilidad: nivel al que aspira, qué se ha comprobado y cómo avisar de un fallo. */
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { despacho, correoHref } from '../config/despacho';
+
+const indice = [
+  { id: 'objetivo', texto: 'El objetivo' },
+  { id: 'comprobado', texto: 'Qué se ha comprobado' },
+  { id: 'limites', texto: 'Lo que puede fallar' },
+  { id: 'avisar', texto: 'Avísanos' },
+];
+---
+
+<PaginaLegal
+  titulo="Accesibilidad"
+  seoTitulo="Accesibilidad · Nora Alconero & Asociados"
+  descripcion="Esta web quiere que cualquiera pueda leerla y pedir cita. Qué se ha comprobado y cómo avisar si algo falla."
+  url="/accesibilidad/"
+  actualizado={new Date('2026-12-13')}
+  indice={indice}
+>
+  <h2 id="objetivo">El objetivo</h2>
+  <p>
+    Que cualquier persona pueda leer esta web y pedir cita: con el móvil o con el ordenador, con teclado, con lector de pantalla o con la
+    letra más grande.
+  </p>
+  <p>
+    La web aspira a cumplir el nivel AA de las <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener"
+      >Pautas de Accesibilidad para el Contenido Web 2.2</a
+    > (WCAG 2.2).
+  </p>
+
+  <h2 id="comprobado">Qué se ha comprobado</h2>
+  <ul>
+    <li>Todas las páginas con la herramienta automática axe.</li>
+    <li>Un recorrido completo sólo con teclado, hasta pedir cita.</li>
+    <li>Contraste del texto de al menos 4,5 a 1.</li>
+    <li>Zoom al 200 % sin que nada se corte ni se tape.</li>
+    <li>Con el movimiento reducido activado: la web se ve entera y quieta.</li>
+    <li>Sin JavaScript: todo el contenido se lee y los botones de llamar, WhatsApp y correo funcionan.</li>
+    <li>Textos alternativos en todas las fotos y encabezados en orden.</li>
+  </ul>
+  <p>La última revisión se hizo el 13 de diciembre de 2026.</p>
+
+  <h2 id="limites">Lo que puede fallar</h2>
+  <p>
+    El mapa de Google es de otra empresa y puede no ser cómodo con lector de pantalla. Por eso la dirección está siempre escrita, con un
+    enlace «Cómo llegar» que abre tu aplicación de mapas.
+  </p>
+  <p>Al abrir WhatsApp o Instagram sales de esta web: su accesibilidad depende de esas empresas.</p>
+
+  <h2 id="avisar">Avísanos</h2>
+  <p>
+    Si algo no se puede leer, no funciona con tu teclado o tu lector, o te cuesta pedir cita, escribe a <a href={correoHref}
+      >{despacho.correo}</a
+    > o llama al <a href={despacho.telefono.href}>{despacho.telefono.visible}</a>. Cuéntanos en qué página estabas y qué pasó.
+  </p>
+</PaginaLegal>

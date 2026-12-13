@@ -1,0 +1,96 @@
+---
+/** 404: con gracia y en su tono. El alojamiento la sirve con código 404 (ver docs/lanzamiento.md). */
+import Base from '../layouts/Base.astro';
+import Monograma from '../components/Monograma.astro';
+import Flecha from '../components/Flecha.astro';
+import { urlCita } from '../data/servicios';
+---
+
+<Base
+  titulo="Página no encontrada · Nora Alconero & Asociados"
+  descripcion="Esta página no existe o ha cambiado de sitio. Vuelve al inicio, mira los servicios o pide cita."
+  noindex
+>
+  <section class="nf contenedor rejilla">
+    <Monograma id="nf" dibujar auto class="nf__monograma" velocidad={1.2} />
+    <div class="nf__texto">
+      <p class="nf__codigo t-peq t-acero cifras">Error 404</p>
+      <h1 class="nf__titulo">Aquí no hay <em>caso.</em></h1>
+      <p class="nf__frase t-grande">La página que buscas no existe o ha cambiado de sitio.</p>
+      <ul class="nf__enlaces" role="list">
+        <li><a class="enlace" href="/">Volver al inicio <Flecha /></a></li>
+        <li><a class="enlace" href="/servicios/">Ver los servicios <Flecha /></a></li>
+        <li><a class="enlace" href={urlCita()}>Pedir cita <Flecha /></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: 100svh;
+    align-content: center;
+    padding-top: calc(var(--cabecera) + 2rem);
+    padding-bottom: var(--seccion);
+    overflow: hidden;
+  }
+
+  /* En móvil, arriba y sin tocar el texto; en ordenador, enorme detrás, como en la pared del despacho. */
+  .nf__monograma {
+    position: absolute;
+    left: 0;
+    top: calc(var(--cabecera) + 1rem);
+    width: 100%;
+    color: var(--gris);
+    pointer-events: none;
+  }
+
+  @media (min-width: 900px) {
+    .nf__monograma {
+      left: auto;
+      right: -6%;
+      top: 50%;
+      width: min(110vw, 64rem);
+      transform: translateY(-50%);
+    }
+  }
+
+  .nf__texto {
+    position: relative;
+    padding-top: clamp(9rem, 58vw, 16rem);
+  }
+
+  @media (min-width: 900px) {
+    .nf__texto {
+      padding-top: 0;
+    }
+  }
+
+  .nf__titulo {
+    margin-top: 1rem;
+    font-size: var(--fs-portada);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .nf__frase {
+    margin-top: clamp(1rem, 2.5vw, 1.75rem);
+    max-width: 30ch;
+  }
+
+  .nf__enlaces {
+    list-style: none;
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .nf__texto {
+      grid-column: 1 / span 8;
+    }
+  }
+</style>

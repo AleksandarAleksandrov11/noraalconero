@@ -1,0 +1,160 @@
+---
+/** Política de privacidad (RGPD y LOPDGDD). Primera capa arriba, resto debajo (art. 11 LOPDGDD). */
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { despacho, direccionCompleta, correoHref } from '../config/despacho';
+
+const aloja = despacho.alojamiento;
+const RGPD = 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807';
+const LOPDGDD = 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673';
+const LOPJ = 'https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#a542';
+const ESTATUTO = 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-4568';
+
+const indice = [
+  { id: 'resumen', texto: 'En resumen' },
+  { id: 'responsable', texto: 'Responsable' },
+  { id: 'web', texto: 'Lo que hace esta web con tus datos' },
+  { id: 'escribes', texto: 'Cuando escribes o llamas al despacho' },
+  { id: 'whatsapp', texto: 'WhatsApp' },
+  { id: 'mapa', texto: 'El mapa de Google' },
+  { id: 'plazo', texto: 'Cuánto tiempo se guardan' },
+  { id: 'destinatarios', texto: 'Quién más los ve' },
+  { id: 'secreto', texto: 'Secreto profesional' },
+  { id: 'derechos', texto: 'Tus derechos' },
+];
+---
+
+<PaginaLegal
+  titulo="Política de privacidad"
+  seoTitulo="Privacidad · Nora Alconero & Asociados"
+  descripcion="Cómo trata el despacho Nora Alconero & Asociados tus datos: la web no guarda nada y lo que cuentas queda bajo secreto profesional."
+  url="/privacidad/"
+  actualizado={new Date('2026-12-13')}
+  indice={indice}
+>
+  <section class="lg-resumen" aria-labelledby="resumen">
+    <h2 id="resumen">En resumen</h2>
+    <dl>
+      <dt>Responsable</dt>
+      <dd>{despacho.titular} ({despacho.nombre}).</dd>
+      <dt>La web</dt>
+      <dd>No guarda ni envía a ningún servidor lo que escribes en el formulario. No usa cookies propias ni analítica.</dd>
+      <dt>Para qué</dt>
+      <dd>Si escribes o llamas, tus datos sirven para darte cita y, si encargas un asunto, para llevarlo.</dd>
+      <dt>Base legal</dt>
+      <dd>Tu petición de cita, el encargo profesional y las obligaciones legales del despacho.</dd>
+      <dt>Destinatarios</dt>
+      <dd>Nadie, salvo obligación legal y los proveedores técnicos que se explican abajo.</dd>
+      <dt>Derechos</dt>
+      <dd>Ver, corregir o borrar tus datos, entre otros. Escribe a <a href={correoHref}>{despacho.correo}</a>.</dd>
+    </dl>
+  </section>
+
+  <h2 id="responsable">Responsable</h2>
+  <dl>
+    <dt>Titular</dt>
+    <dd>{despacho.titular}</dd>
+    <dt>NIF</dt>
+    <dd>{despacho.nif}</dd>
+    <dt>Domicilio</dt>
+    <dd>{direccionCompleta}</dd>
+    <dt>Correo</dt>
+    <dd><a href={correoHref}>{despacho.correo}</a></dd>
+    <dt>Teléfono</dt>
+    <dd><a href={despacho.telefono.href}>{despacho.telefono.visible}</a></dd>
+  </dl>
+  <p>
+    Esta política sigue el <a href={RGPD} target="_blank" rel="noopener">Reglamento General de Protección de Datos</a> (RGPD) y la
+    <a href={LOPDGDD} target="_blank" rel="noopener">Ley Orgánica 3/2018</a> de protección de datos.
+  </p>
+
+  <h2 id="web">Lo que hace esta web con tus datos</h2>
+  <p>
+    <strong>El formulario de cita no guarda nada en ningún servidor.</strong> Funciona dentro de tu navegador. Al terminar, prepara un
+    mensaje y abre WhatsApp, o tu programa de correo, para que tú decidas si lo envías.
+  </p>
+  <p>
+    Mientras rellenas el formulario, tus respuestas se guardan en tu propio navegador, para no perderlas si recargas la página. Se borran
+    al abrir WhatsApp o el correo, o al cerrar la pestaña. Nadie más puede verlas.
+  </p>
+  <p>
+    La web no usa cookies propias ni herramientas de analítica. Lo que se guarda en tu navegador está explicado en la
+    <a href="/cookies/">política de cookies</a>.
+  </p>
+  <p>No mandes documentos ni datos de salud por la web ni por WhatsApp. Si hacen falta, el despacho te dirá cómo hacérselos llegar.</p>
+
+  <h2 id="escribes">Cuando escribes o llamas al despacho</h2>
+  <p>
+    Si envías el mensaje por WhatsApp, escribes un correo o llamas, el despacho recibe tu nombre, tu teléfono o tu correo y lo que cuentes
+    de tu asunto.
+  </p>
+  <ul>
+    <li><strong>Para qué:</strong> darte cita, responderte y, si encargas un asunto, llevarlo y facturarlo.</li>
+    <li>
+      <strong>Base legal:</strong> atender tu petición antes de un posible encargo y, después, cumplir el encargo (art. 6.1.b RGPD); y
+      cumplir las obligaciones legales del despacho, como las fiscales (art. 6.1.c RGPD).
+    </li>
+    <li>
+      <strong>Si no los das:</strong> no se te puede dar cita ni llevar tu asunto. Sólo se piden los datos necesarios para eso.
+    </li>
+  </ul>
+
+  <h2 id="whatsapp">WhatsApp</h2>
+  <p>
+    El botón «Abrir WhatsApp» abre esa aplicación con tu mensaje ya escrito. Hasta que no pulses enviar, no llega nada. Cuando lo envías,
+    el mensaje pasa por WhatsApp, un servicio de otra empresa con sus propias condiciones y su
+    <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">política de privacidad</a>.
+  </p>
+  <p>Si prefieres no usar WhatsApp, puedes escribir un correo o llamar.</p>
+
+  <h2 id="mapa">El mapa de Google</h2>
+  <p>
+    En la página de contacto, el mapa de Google sólo se carga si pulsas «Ver mapa». Antes no se pide nada a Google. Si lo cargas, Google
+    recibe datos de tu conexión y puede usar cookies, según su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+      >política de privacidad</a
+    >.
+  </p>
+
+  <h2 id="plazo">Cuánto tiempo se guardan</h2>
+  <p>
+    Si sólo pides cita, tus datos se guardan el tiempo necesario para gestionarla. Si encargas un asunto, mientras dure y, después, durante
+    los plazos que marca la ley para responder de él y para las obligaciones fiscales.
+  </p>
+
+  <h2 id="destinatarios">Quién más los ve</h2>
+  <p>El despacho no vende ni cede tus datos. Sólo se comunican cuando una ley lo obliga, por ejemplo a un juzgado o a Hacienda.</p>
+  <p>
+    Algunos proveedores técnicos los tratan por cuenta del despacho, con un contrato que les obliga a protegerlos: el servicio de correo
+    electrónico y {aloja ? `la empresa que aloja esta web, ${aloja.empresa} (${aloja.pais})` : 'la empresa que aloja esta web'}. La web no
+    les envía los datos del formulario, porque no los guarda.
+  </p>
+  <p>
+    Cuando eliges usar WhatsApp o cargar el mapa, esas empresas tratan los datos según sus propias políticas, enlazadas arriba, y pueden
+    hacerlo fuera de la Unión Europea.
+  </p>
+
+  <h2 id="secreto">Secreto profesional</h2>
+  <p>
+    Todo lo que cuentes al despacho por razón de su trabajo queda protegido por el secreto profesional de la abogacía. Lo establecen el
+    <a href={LOPJ} target="_blank" rel="noopener">artículo 542.3 de la Ley Orgánica del Poder Judicial</a> y los artículos 21 y 22 del
+    <a href={ESTATUTO} target="_blank" rel="noopener">Estatuto General de la Abogacía Española</a>. Ese deber no se acaba cuando termina
+    el encargo.
+  </p>
+
+  <h2 id="derechos">Tus derechos</h2>
+  <p>Puedes pedir en cualquier momento:</p>
+  <ul>
+    <li>ver qué datos tuyos tiene el despacho,</li>
+    <li>corregirlos si están mal,</li>
+    <li>borrarlos cuando ya no hagan falta,</li>
+    <li>oponerte a que se usen o limitar su uso,</li>
+    <li>recibirlos en un formato que puedas llevar a otro sitio.</li>
+  </ul>
+  <p>
+    Escribe a <a href={correoHref}>{despacho.correo}</a> con el asunto «Protección de datos». Puede que se te pida algo que confirme tu
+    identidad. Es gratis y se responde en el plazo de un mes (art. 12 RGPD).
+  </p>
+  <p>
+    Si crees que no se han respetado tus derechos, puedes reclamar ante la
+    <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.
+  </p>
+</PaginaLegal>

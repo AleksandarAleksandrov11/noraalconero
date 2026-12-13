@@ -1,0 +1,132 @@
+---
+/** Cookies: la web no usa cookies propias ni analítica. Explica el mapa y lo que se guarda en el navegador. */
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { despacho, correoHref } from '../config/despacho';
+
+const LSSI = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22';
+const indice = [
+  { id: 'resumen', texto: 'En resumen' },
+  { id: 'navegador', texto: 'Lo que se guarda en tu navegador' },
+  { id: 'mapa', texto: 'El mapa de Google' },
+  { id: 'otras', texto: 'WhatsApp e Instagram' },
+  { id: 'borrar', texto: 'Borrar lo guardado' },
+];
+---
+
+<PaginaLegal
+  titulo="Política de cookies"
+  seoTitulo="Cookies · Nora Alconero & Asociados"
+  descripcion="Esta web no usa cookies propias ni analítica. Qué se guarda en tu navegador y qué pasa si cargas el mapa de Google."
+  url="/cookies/"
+  actualizado={new Date('2026-12-13')}
+  indice={indice}
+>
+  <section class="lg-resumen" aria-labelledby="resumen">
+    <h2 id="resumen">En resumen</h2>
+    <p>
+      Esta web no usa cookies propias ni herramientas de analítica. Por eso no ves el típico aviso que tapa la pantalla. Sólo guarda en tu
+      navegador dos cosas pequeñas que tú pides, y el mapa de Google sólo se carga si pulsas «Ver mapa».
+    </p>
+  </section>
+
+  <h2 id="navegador">Lo que se guarda en tu navegador</h2>
+  <p>
+    Son datos que se quedan en tu dispositivo y no se envían a ningún sitio. Sirven para algo que tú has pedido, por eso no necesitan
+    aviso previo (<a href={LSSI} target="_blank" rel="noopener">art. 22.2 de la Ley 34/2002</a>).
+  </p>
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Para qué</th>
+          <th scope="col">Cuánto dura</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>na-cita-v1</code></td>
+          <td>Recuerda tus respuestas del formulario de cita si recargas la página.</td>
+          <td>Hasta que abres WhatsApp o el correo, o cierras la pestaña.</td>
+        </tr>
+        <tr>
+          <td><code>na-mapa</code></td>
+          <td>Recuerda que pulsaste «Ver mapa», para mostrártelo sin volver a preguntar.</td>
+          <td>Hasta que lo borras.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="mapa">El mapa de Google</h2>
+  <p>
+    En la página de contacto hay un plano dibujado con la dirección. El mapa de Google sólo se carga si pulsas «Ver mapa». Antes de eso no
+    se pide nada a Google.
+  </p>
+  <p>
+    Si lo cargas, Google puede poner sus propias cookies y recibir datos de tu conexión. Lo explica en su
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad</a>. Si no quieres cargarlo, la
+    dirección está escrita en la página y el enlace «Cómo llegar» abre tu aplicación de mapas.
+  </p>
+
+  <h2 id="otras">WhatsApp e Instagram</h2>
+  <p>
+    Los enlaces a WhatsApp e Instagram te llevan fuera de esta web. Allí se aplican las condiciones y las cookies de esas empresas, no las
+    de esta página.
+  </p>
+
+  <h2 id="borrar">Borrar lo guardado</h2>
+  <p>Con este botón se borra todo lo que esta web ha guardado en este navegador, también la elección del mapa.</p>
+  <div class="borrar" data-borrar hidden>
+    <button type="button" class="boton boton--linea" data-borrar-boton>Borrar lo guardado en este navegador</button>
+    <p class="borrar__aviso t-peq" role="status" data-borrar-aviso></p>
+  </div>
+  <p>
+    También puedes borrarlo desde la configuración de tu navegador, en el apartado de privacidad o datos de sitios. Si tienes dudas,
+    escribe a <a href={correoHref}>{despacho.correo}</a>.
+  </p>
+</PaginaLegal>
+
+<style>
+  .tabla {
+    overflow-x: auto;
+  }
+
+  .borrar {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    margin-block: 1.5em;
+  }
+
+  .borrar[hidden] {
+    display: none;
+  }
+
+  .borrar__aviso:empty {
+    display: none;
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+</style>
+
+<script>
+  // Sin JavaScript no hay nada guardado que borrar, así que el botón sólo aparece con JavaScript.
+  const caja = document.querySelector<HTMLElement>('[data-borrar]');
+  if (caja) {
+    caja.hidden = false;
+    const boton = caja.querySelector<HTMLButtonElement>('[data-borrar-boton]');
+    const aviso = caja.querySelector<HTMLElement>('[data-borrar-aviso]');
+    boton?.addEventListener('click', () => {
+      try {
+        localStorage.removeItem('na-mapa');
+        sessionStorage.removeItem('na-cita-v1');
+        if (aviso) aviso.textContent = 'Hecho. Ya no queda nada guardado de esta web en este navegador.';
+      } catch {
+        if (aviso) aviso.textContent = 'Tu navegador no deja borrarlo desde aquí. Hazlo desde su configuración.';
+      }
+    });
+  }
+</script>
