@@ -3,6 +3,28 @@
 Resultados reales, con lo que falló y cómo se arregló. Fecha: 13-12-2026.
 Todo se ha probado sobre la versión compilada (`npm run build` + `npm run preview`) con Chromium.
 
+## Última tanda (13-12-2026, por la noche): lo que pidió Aleks al final
+
+Reseñas reales de Google, colegiada del censo oficial, Vercel, redes y coordenadas de la ficha de Google, reserva en línea (Setmore)
+e interruptor de lanzamiento encendido. Después de esos cambios se volvió a pasar:
+
+| Prueba | Resultado |
+|---|---|
+| `npm run build`, `npm run check`, Prettier | Sin errores ni avisos. Al compilar sale «Lanzamiento: ACTIVADO» |
+| `noindex` | Ninguna página lo lleva salvo la 404; `robots.txt` anuncia el mapa del sitio |
+| `npm run seo` | 30 páginas, 2.295 enlaces, sin fallos. Datos estructurados sin AggregateRating ni Review |
+| Anchos: inicio, reseñas, contacto, privacidad, aviso legal y cookies × 12 anchos | Sin problemas |
+| axe, 30 páginas × 390 y 1440 px | 0 fallos |
+| Visibilidad, interacción, formulario (8 ramas) y formulario con teclado | Todo bien |
+| Lighthouse móvil | Inicio 99/100/100/100; reseñas, contacto, Nora, despidos, un artículo y privacidad 100/100/100/100. Contenido principal en 1,81 s como mucho, sin saltos, 52–60 KB de JavaScript |
+| Enlaces nuevos (curl) | Setmore, TikTok y Facebook responden 200; LinkedIn responde 999 a los robots (lo hace siempre). Los enlaces son los de la ficha de Google |
+| Coordenadas | Código plus WGM7+M5 de la ficha, descodificado con la librería oficial: 42.93419, −3.48706 |
+
+| Falló | Arreglo |
+|---|---|
+| En las reseñas cortas, un salto de línea tras una coma partía la frase en dos párrafos («Problema resuelto con eficacia, / Muy recomendable») | En las cortas, el salto es sólo un salto de línea; en las largas, un párrafo |
+
+
 **No se ha podido probar en WebKit (Safari) ni en Firefox.** En este ordenador sólo está Chromium y el encargo no deja instalar
 nada más. Lo que más depende del navegador, y conviene mirar en un iPhone y en Firefox antes de publicar: las transiciones entre
 páginas (en Firefox no hay; se cambia de página sin más), el teclado del móvil sobre el formulario y las letras de respaldo.
