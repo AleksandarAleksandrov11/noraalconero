@@ -24,14 +24,14 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
   datos={[migas(ruta)]}
   sinBarra
 >
-  <section class="ct-cabeza contenedor">
-    <Migas items={ruta} />
-    <h1 class="t-portada ct-cabeza__titulo">Pide <em>cita.</em></h1>
-    <p class="t-grande t-acero ct-cabeza__sub">Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
-  </section>
+  <div class="contenedor rejilla ct-arriba">
+    <section class="ct-cabeza">
+      <Migas items={ruta} />
+      <h1 class="t-portada ct-cabeza__titulo">Pide <em>cita.</em></h1>
+      <p class="t-grande t-acero ct-cabeza__sub">Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
+    </section>
 
-  <div class="contenedor rejilla ct-cita">
-    <div class="ct-cita__form">
+    <div class="ct-cita">
       <Cita />
     </div>
   </div>
@@ -88,8 +88,12 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
 </Base>
 
 <style>
-  .ct-cabeza {
+  /* Arriba: el título y el formulario. En ordenador, lado a lado, para que el formulario se vea al entrar. */
+  .ct-arriba {
     padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
+    padding-bottom: var(--seccion);
+    row-gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
   }
 
   .ct-cabeza__titulo {
@@ -101,13 +105,14 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     max-width: 34ch;
   }
 
-  .ct-cita {
-    padding-block: clamp(2.5rem, 6vw, 5rem) var(--seccion);
-  }
-
   @media (min-width: 1100px) {
-    .ct-cita__form {
-      grid-column: 1 / span 9;
+    .ct-cabeza {
+      grid-column: 1 / span 5;
+    }
+
+    .ct-cita {
+      grid-column: 6 / -1;
+      padding-top: clamp(3rem, 5vw, 4.5rem);
     }
   }
 
