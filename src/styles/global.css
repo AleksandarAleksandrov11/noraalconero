@@ -56,6 +56,14 @@
   }
 }
 
+/* Móvil en horizontal: la pantalla es baja y el titular no puede ocuparla entera */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --fs-portada: clamp(2.25rem, 1rem + 8vh, 3.5rem);
+    --fs-h2: clamp(1.75rem, 0.9rem + 5vh, 2.75rem);
+  }
+}
+
 /* ---------------------------------------------------------------- */
 /* Reset suave                                                       */
 /* ---------------------------------------------------------------- */
