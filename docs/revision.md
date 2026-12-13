@@ -33,6 +33,31 @@ Busca scroll lateral, texto que se sale o se corta, palabras cortas solas en la 
 
 Resultado final: **30 de 30 páginas sin problemas en los 12 anchos.**
 
+## Capturas, miradas una a una
+
+| Qué | Resultado |
+|---|---|
+| Las 30 páginas enteras, de arriba abajo, a 390, 820 y 1440 px (90 capturas) | Miradas en hojas de contacto y, donde hacía falta, a tamaño real |
+| Inicio, contacto y despidos en los 12 anchos (primera pantalla) | Miradas una a una |
+| Secciones con scroll a mitad de animación, a 390 y 1440 px (portada, frase, servicios, «Cómo trabajamos» al 20, 50 y 80 %, pasos de despidos, línea de vida de Nora) | Los pasos avanzan de uno en uno, la frase se tiñe, el trazo une los puntos, nada se queda a medias ni tapa a Nora |
+
+| Falló | Arreglo |
+|---|---|
+| El punto «·» entre fecha y minutos de lectura, y la barra de las migas, podían empezar una línea | El punto se esconde si cae al principio de una línea; la barra va pegada al final del elemento anterior |
+| El teléfono partía en dos líneas («657 199 / 517») en el pie y en contacto | El número no parte nunca |
+| El correo partía por cualquier letra | Parte sólo después de la arroba (`Correo.astro`) |
+| Contacto en ordenador: el formulario quedaba debajo, con media pantalla vacía al lado del título | Título a la izquierda y formulario a la derecha desde 1000 px; se ve sin bajar |
+| Móvil en horizontal (844×390): el titular llenaba la pantalla y los botones quedaban debajo | En pantallas bajas el titular y los títulos encogen; los botones se ven al entrar |
+| Subtítulo de la portada sobre los trazos del monograma: 4,15:1, por debajo de 4,5 | Pasa a carbón: 9,75:1 |
+| Hueco blanco en «Cómo trabajamos» en las capturas enteras | No es un fallo: es el espacio que reserva la sección fija mientras pasan los pasos. Al hacer scroll de verdad no se ve |
+| La barra inferior del móvil asoma al pie de las capturas enteras | Tampoco: la barra escondida está justo debajo del borde de la pantalla y la captura entera la recoge |
+
+## Fotos
+
+Las tres fotos, en los 12 anchos: ningún texto ni línea encima de la cara o el pelo, ninguna cabeza cortada (cada una tiene su punto de
+enfoque en `src/data/fotos.ts`), ningún papel ni pantalla que se lea. Sólo hay tres fotos, así que la página de Nora repite dos parecidas
+(la del espejo y la de los brazos cruzados); con más fotos se cambia en un minuto.
+
 ## Enlaces y botones
 
 | Prueba | Resultado |
