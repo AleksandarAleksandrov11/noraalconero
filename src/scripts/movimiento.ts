@@ -115,19 +115,18 @@ function revelados(movil: boolean) {
 
     switch (tipo) {
       case 'lineas': {
-        SplitText.create(el, {
-          type: 'lines',
-          mask: 'lines',
-          aria: 'auto',
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.lines, {
-              yPercent: 105,
-              duration: dur,
-              ease: EASE,
-              stagger: 0.09,
-              scrollTrigger: st,
-            }),
+        // Al acabar se deshace la división: así las máscaras no recortan rabos de letras ni signos.
+        // Se divide con las fuentes ya cargadas, para que las líneas sean las de verdad.
+        void document.fonts.ready.then(() => {
+          const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'sl', aria: 'auto' });
+          gsap.from(split.lines, {
+            yPercent: 105,
+            duration: dur,
+            ease: EASE,
+            stagger: 0.09,
+            scrollTrigger: st,
+            onComplete: () => split.revert(),
+          });
         });
         break;
       }
@@ -199,6 +198,57 @@ function revelados(movil: boolean) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Cómo trabajamos: en ordenador se fija y el trazo enciende los pasos */
+/* ------------------------------------------------------------------ */
+function pasos(movil: boolean) {
+  const sec = document.querySelector<HTMLElement>('[data-pasos]');
+  if (!sec) return;
+  const items = [...sec.querySelectorAll<HTMLElement>('[data-paso]')];
+
+  if (movil) {
+    items.forEach((p) => {
+      if (yaVisto(p)) return;
+      gsap.from(p, { opacity: 0, y: 18, duration: 0.7, ease: EASE, scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
+    });
+    return;
+  }
+
+  const trazo = sec.querySelector<SVGPathElement>('[data-pasos-trazo]');
+  if (!trazo || !items.length) return;
+  sec.classList.add('is-viva');
+  // 0,58 de opacidad: lo apagado sigue pasando el contraste (4,5:1) sobre tinta.
+  gsap.set(items, { opacity: (i: number) => (i === 0 ? 1 : 0.58) });
+  gsap.set(trazo, { strokeDasharray: '1 2', strokeDashoffset: 1.01 });
+
+  const n = items.length;
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: sec,
+      start: 'top top',
+      end: () => `+=${Math.round(window.innerHeight * 1.6)}`,
+      pin: true,
+      scrub: 0.6,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (st) => {
+        const t = st.progress * n;
+        items.forEach((p, i) => p.classList.toggle('is-hecho', t >= i - 0.02));
+      },
+      onLeave: () => items.forEach((p) => p.classList.add('is-hecho')),
+    },
+  });
+  tl.to(trazo, { strokeDashoffset: 0, duration: n }, 0);
+  items.forEach((p, i) => {
+    if (i > 0) tl.to(p, { opacity: 1, duration: 0.35 }, i - 0.2);
+  });
+  return () => {
+    sec.classList.remove('is-viva');
+    items.forEach((p) => p.classList.remove('is-hecho'));
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Hilos: líneas que recorren una sección al bajar                     */
 /* ------------------------------------------------------------------ */
 function hilos() {
@@ -228,7 +278,9 @@ export function iniciarMovimiento() {
       pie();
       hilos();
       revelados(movil);
+      const limpiarPasos = pasos(movil);
       document.dispatchEvent(new CustomEvent('movimiento:listo', { detail: { gsap, ScrollTrigger, movil } }));
+      return () => limpiarPasos?.();
     },
   );
 

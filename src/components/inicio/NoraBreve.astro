@@ -1,0 +1,82 @@
+---
+/** Nora: foto grande que se descubre con el scroll, tres frases y enlace a su página. */
+import Foto from '../Foto.astro';
+import Flecha from '../Flecha.astro';
+import { fotos } from '../../data/fotos';
+---
+
+<section class="nb seccion fondo-perla" aria-labelledby="titulo-nb">
+  <div class="contenedor rejilla nb__rejilla">
+    <div class="nb__foto-marco">
+      <Foto
+        foto={fotos.gafas}
+        class="nb__foto"
+        sizes="(min-width: 900px) 46vw, 88vw"
+        anchos={[480, 720, 960, 1200]}
+        data-anima="cortina"
+      />
+    </div>
+
+    <div class="nb__texto">
+      <h2 id="titulo-nb" class="t-seccion" data-anima="lineas">Con raíces, <em>pero sin límites.</em></h2>
+      <div class="nb__frases" data-anima="lista">
+        <p>Nora Alconero empezó en el Derecho laboral, en Bilbao y en Burgos.</p>
+        <p>Volvió a Medina de Pomar para abrir aquí su propio despacho.</p>
+        <p>Escucha, estudia tu caso antes de opinar y te explica las opciones con claridad.</p>
+      </div>
+      <a class="enlace nb__enlace" href="/nora/">Conoce a Nora <Flecha /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nb__rejilla {
+    row-gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
+  }
+
+  .nb__foto-marco {
+    margin-left: calc(var(--margen) * -1);
+    width: min(88%, 34rem);
+  }
+
+  .nb__foto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .nb__frases {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 36ch;
+    font-size: var(--fs-grande);
+    line-height: 1.45;
+  }
+
+  .nb__frases p {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--plata);
+  }
+
+  .nb__enlace {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .nb__foto-marco {
+      grid-column: 1 / span 6;
+      grid-row: 1;
+      width: auto;
+    }
+
+    .nb__texto {
+      grid-column: 8 / span 5;
+      grid-row: 1;
+    }
+
+    .nb__foto {
+      aspect-ratio: 5 / 6;
+      max-height: 88svh;
+    }
+  }
+</style>

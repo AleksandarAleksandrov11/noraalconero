@@ -1,0 +1,88 @@
+---
+/** Una reseña real, muy grande. Si no hubiera ninguna, la sección no se pinta. */
+import Estrellas from '../Estrellas.astro';
+import Flecha from '../Flecha.astro';
+import { resenas } from '../../data/resenas';
+
+const r = resenas[0];
+---
+
+{
+  r && (
+    <section class="rd seccion" aria-labelledby="titulo-rd">
+      <div class="contenedor rejilla">
+        <h2 id="titulo-rd" class="solo-lector">
+          Lo que dicen del despacho
+        </h2>
+        <figure class="rd__figura">
+          <svg class="rd__comillas" viewBox="0 0 120 90" aria-hidden="true" focusable="false" data-anima="trazos">
+            <path pathLength="1" d="M48 12 C 22 22, 10 44, 14 70 C 16 82, 30 86, 38 78 C 46 70, 42 56, 30 54" />
+            <path pathLength="1" d="M106 12 C 80 22, 68 44, 72 70 C 74 82, 88 86, 96 78 C 104 70, 100 56, 88 54" />
+          </svg>
+          <blockquote class="rd__cita">
+            <p data-anima="lineas">{r.texto}</p>
+          </blockquote>
+          <figcaption class="rd__pie">
+            {r.estrellas && <Estrellas n={r.estrellas} />}
+            <span class="t-peq t-acero">
+              {r.autor ?? 'Sin nombre'} · {r.fuente}
+            </span>
+          </figcaption>
+          <a class="enlace rd__enlace" href="/resenas/">
+            Ver reseñas <Flecha />
+          </a>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .rd__figura {
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .rd__figura {
+      grid-column: 2 / span 10;
+    }
+  }
+
+  .rd__comillas {
+    width: clamp(3.5rem, 2.5rem + 3vw, 6rem);
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+    overflow: visible;
+  }
+
+  .rd__comillas path {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rd__cita {
+    margin: 0;
+  }
+
+  .rd__cita p {
+    font-family: var(--f-titular);
+    font-size: clamp(1.875rem, 1.25rem + 2.9vw, 4.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .rd__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .rd__enlace {
+    margin-top: 1.25rem;
+  }
+</style>

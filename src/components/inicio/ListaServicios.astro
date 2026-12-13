@@ -1,0 +1,237 @@
+---
+/**
+ * Servicios: lista tipográfica a todo el ancho. Nombre enorme, línea fina y flecha que se dibuja.
+ * En ordenador, una tarjeta con el dato clave sigue al ratón (decorativa: el texto ya está en la fila).
+ */
+import Flecha from '../Flecha.astro';
+import { serviciosDestacados, urlServicio } from '../../data/servicios';
+---
+
+<section class="srv seccion" aria-labelledby="titulo-srv" data-srv>
+  <div class="contenedor">
+    <div class="srv__cabeza">
+      <h2 id="titulo-srv" class="t-seccion" data-anima="lineas">En qué te <em>ayudamos</em></h2>
+      <a class="enlace" href="/servicios/">Todos los servicios <Flecha /></a>
+    </div>
+
+    <ul class="srv__lista" role="list" data-filas>
+      {
+        serviciosDestacados.map((s) => (
+          <li class="srv__fila" data-fila>
+            <span class="srv__raya" data-fila-raya aria-hidden="true" />
+            <a class="srv__enlace con-flecha" href={urlServicio(s.slug)} data-clave={s.clave}>
+              <span class="srv__nombre" data-fila-texto style={`view-transition-name: srv-${s.slug}`}>
+                {s.nombre}
+              </span>
+              <span class="srv__linea">{s.linea}</span>
+              <Flecha dibujar class="srv__flecha" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="srv__detalle" aria-hidden="true" data-srv-detalle>
+    <span class="srv__detalle-texto" data-srv-detalle-texto></span>
+  </div>
+</section>
+
+<script>
+  // La tarjeta sólo existe con ratón fino y sin «reducir movimiento».
+  const sec = document.querySelector<HTMLElement>('[data-srv]');
+  const tarjeta = sec?.querySelector<HTMLElement>('[data-srv-detalle]');
+  const texto = sec?.querySelector<HTMLElement>('[data-srv-detalle-texto]');
+  const fino = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (sec && tarjeta && texto) {
+    let x = 0;
+    let y = 0;
+    let tx = 0;
+    let ty = 0;
+    let anim = 0;
+    let visible = false;
+
+    const bucle = () => {
+      x += (tx - x) * 0.14;
+      y += (ty - y) * 0.14;
+      tarjeta.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      anim = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 || visible ? requestAnimationFrame(bucle) : 0;
+    };
+
+    sec.querySelectorAll<HTMLAnchorElement>('[data-clave]').forEach((a) => {
+      a.addEventListener('pointerenter', (e) => {
+        if (!fino.matches || quieto.matches || e.pointerType !== 'mouse') return;
+        texto.textContent = a.dataset.clave ?? '';
+        if (!visible) {
+          x = tx = e.clientX;
+          y = ty = e.clientY;
+        }
+        visible = true;
+        tarjeta.classList.add('is-visible');
+        if (!anim) anim = requestAnimationFrame(bucle);
+      });
+    });
+
+    sec.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    });
+
+    sec.querySelector('[data-filas]')?.addEventListener('pointerleave', () => {
+      visible = false;
+      tarjeta.classList.remove('is-visible');
+    });
+    window.addEventListener('scroll', () => {
+      if (!visible) return;
+      visible = false;
+      tarjeta.classList.remove('is-visible');
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .srv__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .srv__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .srv__fila {
+    position: relative;
+  }
+
+  .srv__raya {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--gris);
+  }
+
+  .srv__fila:first-child::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--gris);
+  }
+
+  .srv__enlace {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.35rem 1.5rem;
+    padding-block: clamp(1.1rem, 2.4vw, 2rem);
+    text-decoration: none;
+    transition: color var(--t-media) var(--ease);
+  }
+
+  .srv__nombre {
+    display: block;
+    font-family: var(--f-titular);
+    font-size: clamp(1.875rem, 1.2rem + 3.1vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    /* «translate» y no «transform»: GSAP usa transform para la entrada y no deben pisarse. */
+    transition: translate var(--t-media) var(--ease);
+  }
+
+  .srv__linea {
+    grid-column: 1;
+    color: var(--acero);
+    font-size: var(--fs-peq);
+    max-width: 42ch;
+  }
+
+  .srv__flecha {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
+    height: clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .srv__enlace {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) auto;
+      gap: var(--hueco);
+    }
+
+    .srv__linea {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .srv__flecha {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  @media (hover: hover) {
+    .srv__lista:has(.srv__enlace:hover) .srv__enlace:not(:hover) {
+      color: var(--acero);
+    }
+
+    .srv__enlace:hover .srv__nombre {
+      translate: 0.6rem 0;
+    }
+  }
+
+  .srv__enlace:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Tarjeta que sigue al ratón */
+  .srv__detalle {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    pointer-events: none;
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .srv__detalle {
+      display: block;
+    }
+  }
+
+  .srv__detalle-texto {
+    display: block;
+    width: 17rem;
+    margin: 1.25rem 0 0 1.25rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--tinta);
+    color: var(--blanco);
+    font-family: var(--f-titular);
+    font-style: italic;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    font-feature-settings: 'lnum' 1;
+    border-radius: var(--radio);
+    opacity: 0;
+    transform: scale(0.9) rotate(-2deg);
+    transform-origin: top left;
+    transition:
+      opacity var(--t-corta) var(--ease),
+      transform var(--t-media) var(--ease);
+  }
+
+  .srv__detalle.is-visible .srv__detalle-texto {
+    opacity: 1;
+    transform: none;
+  }
+</style>

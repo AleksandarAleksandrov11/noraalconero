@@ -1,0 +1,122 @@
+---
+/** Lista de artículos: título grande, área, fecha y minutos de lectura. */
+import Flecha from './Flecha.astro';
+import { type Articulo, urlArticulo, minutos, fechaLarga, fechaIso } from '../lib/blog';
+
+interface Props {
+  lista: Articulo[];
+  /** Nivel del título de cada artículo. */
+  nivel?: 'h2' | 'h3';
+  filtrable?: boolean;
+}
+const { lista, nivel = 'h3', filtrable = false } = Astro.props;
+const Titulo = nivel;
+---
+
+<ul class="la" role="list" data-filas>
+  {
+    lista.map((a) => (
+      <li class="la__fila" data-fila data-area={filtrable ? a.data.area : undefined}>
+        <span class="la__raya" data-fila-raya aria-hidden="true" />
+        <article class="la__articulo con-flecha">
+          <Titulo class="la__titulo" data-fila-texto>
+            <a href={urlArticulo(a)} class="la__enlace" style={`view-transition-name: art-${a.id}`}>
+              {a.data.titulo}
+            </a>
+          </Titulo>
+          <p class="la__meta t-mini t-acero">
+            <span>{a.data.area}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={fechaIso(a.data.fecha)}>{fechaLarga(a.data.fecha)}</time>
+            <span aria-hidden="true">·</span>
+            <span class="cifras">{minutos(a)} min de lectura</span>
+          </p>
+          <Flecha dibujar class="la__flecha" />
+        </article>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .la {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--gris);
+  }
+
+  .la__fila {
+    position: relative;
+  }
+
+  .la__fila[hidden] {
+    display: none;
+  }
+
+  .la__raya {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--gris);
+  }
+
+  .la__articulo {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.5rem 1.5rem;
+    padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+
+  .la__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .la__titulo {
+    grid-row: 2;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
+    line-height: 1.1;
+    max-width: 30ch;
+  }
+
+  .la__enlace {
+    text-decoration: none;
+  }
+
+  /* Toda la fila se puede pulsar */
+  .la__enlace::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .la__enlace:focus-visible {
+    outline: none;
+  }
+
+  .la__articulo:has(.la__enlace:focus-visible) {
+    outline: 2px solid var(--tinta);
+    outline-offset: 4px;
+  }
+
+  .la__flecha {
+    grid-row: 2;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.3rem;
+  }
+
+  @media (hover: hover) {
+    .la:has(.la__articulo:hover) .la__articulo:not(:hover) .la__titulo {
+      color: var(--acero);
+    }
+  }
+</style>

@@ -1,0 +1,193 @@
+---
+/**
+ * Cómo trabajamos: cuatro pasos unidos por el trazo.
+ * Ordenador: la sección se queda fija mientras el trazo avanza y se encienden los pasos.
+ * Móvil: en vertical, sin fijar nada. Sin JavaScript o con «reducir movimiento»: todo a la vista.
+ */
+const pasos = [
+  { titulo: 'Nos cuentas qué pasa.', texto: 'En el despacho, por teléfono o por videollamada.' },
+  { titulo: 'Estudiamos tu caso y tus papeles.', texto: 'Antes de opinar, leemos todo.' },
+  {
+    titulo: 'Te explicamos opciones, dificultades y honorarios.',
+    texto: 'Si se puede negociar, se negocia. No todo acaba en un juicio.',
+  },
+  {
+    titulo: 'Firmamos la hoja de encargo y empezamos.',
+    texto: 'Y siempre sabes en qué punto está tu asunto.',
+  },
+];
+---
+
+<section class="ct oscuro" data-tono="oscuro" aria-labelledby="titulo-ct" data-pasos>
+  <div class="ct__dentro contenedor">
+    <h2 id="titulo-ct" class="t-seccion ct__titulo">Cómo <em>trabajamos</em></h2>
+
+    <div class="ct__camino">
+      <svg class="ct__trazo ct__trazo--h" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path
+          pathLength="1"
+          data-pasos-trazo
+          d="M0 40 C 100 8, 200 72, 300 40 S 500 8, 600 40 S 800 72, 900 40 S 1100 8, 1200 40"
+        ></path>
+      </svg>
+      <svg class="ct__trazo ct__trazo--v" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" data-hilo d="M20 0 C 4 120, 36 250, 20 375 S 4 625, 20 750 S 36 900, 20 1000"></path>
+      </svg>
+
+      <ol class="ct__pasos" role="list">
+        {
+          pasos.map((p, i) => (
+            <li class="ct__paso" data-paso>
+              <span class="ct__punto" aria-hidden="true" />
+              <span class="ct__num cifras" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3 class="ct__paso-titulo">{p.titulo}</h3>
+              <p class="ct__paso-texto">{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct {
+    position: relative;
+    padding-block: var(--seccion);
+  }
+
+  .ct__dentro {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .ct__camino {
+    position: relative;
+  }
+
+  .ct__trazo {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ct__trazo path {
+    fill: none;
+    stroke: var(--blanco);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.55;
+  }
+
+  .ct__pasos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.25rem, 6vw, 3rem);
+  }
+
+  .ct__paso {
+    position: relative;
+  }
+
+  .ct__punto {
+    position: absolute;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--tinta);
+    border: 1px solid var(--blanco);
+    transition: background var(--t-media) var(--ease);
+  }
+
+  .ct__paso.is-hecho .ct__punto,
+  .ct:not(.is-viva) .ct__punto {
+    background: var(--blanco);
+  }
+
+  .ct__num {
+    display: block;
+    font-family: var(--f-titular);
+    font-style: italic;
+    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4.5rem);
+    line-height: 1;
+    color: var(--plata);
+    margin-bottom: 0.75rem;
+  }
+
+  .ct__paso-titulo {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    line-height: 1.15;
+    max-width: 16ch;
+  }
+
+  .ct__paso-texto {
+    margin-top: 0.75rem;
+    color: var(--plata);
+    max-width: 30ch;
+  }
+
+  /* Móvil y tableta: vertical, el trazo baja por la izquierda */
+  @media (max-width: 899px) {
+    .ct__trazo--h {
+      display: none;
+    }
+
+    .ct__trazo--v {
+      left: 0;
+      top: 0.35rem;
+      width: 22px;
+      height: calc(100% - 0.35rem);
+    }
+
+    .ct__pasos {
+      padding-left: 2.75rem;
+    }
+
+    .ct__punto {
+      left: calc(-2.75rem + 11px - 0.35rem);
+      top: 0.35rem;
+    }
+  }
+
+  /* Ordenador: en horizontal, a pantalla completa */
+  @media (min-width: 900px) {
+    .ct {
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+    }
+
+    .ct__trazo--v {
+      display: none;
+    }
+
+    .ct__trazo--h {
+      left: 0;
+      right: 0;
+      top: 0;
+      width: 100%;
+      height: 3rem;
+    }
+
+    /* Sin hueco entre columnas: así cada punto cae justo donde el trazo cruza su eje (0, 25, 50, 75 %). */
+    .ct__pasos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 0;
+      padding-top: 4.5rem;
+    }
+
+    .ct__punto {
+      left: 0;
+      top: calc(1.5rem - 0.35rem - 4.5rem);
+    }
+
+    .ct__paso {
+      padding-right: calc(var(--hueco) + 1rem);
+    }
+  }
+</style>

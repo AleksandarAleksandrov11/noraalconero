@@ -1,0 +1,149 @@
+---
+/** Horario con el estado en directo. Sin JavaScript se ve el horario; el estado sólo aparece con él. */
+import { horarioFilas } from '../config/despacho';
+
+interface Props {
+  class?: string;
+  tono?: 'claro' | 'oscuro';
+}
+const { class: clase = '', tono = 'claro', ...resto } = Astro.props;
+---
+
+<div class:list={['horario', `horario--${tono}`, clase]} {...resto}>
+  <p class="horario__estado" data-estado-horario role="status" hidden>
+    <span class="horario__punto" aria-hidden="true"></span>
+    <span data-estado-texto></span>
+  </p>
+  <dl class="horario__tabla">
+    {
+      horarioFilas.map((f) => (
+        <div class="horario__fila">
+          <dt>{f.dias}</dt>
+          <dd class="cifras">
+            {f.manana === 'Cerrado' ? (
+              'Cerrado'
+            ) : (
+              <>
+                <span>{f.manana}</span>
+                {f.tarde !== 'Cerrado' && <span>{f.tarde}</span>}
+              </>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<script>
+  import { estadoDespacho } from '../lib/horario';
+
+  function pintar() {
+    const { abierto, texto } = estadoDespacho();
+    document.querySelectorAll<HTMLElement>('[data-estado-horario]').forEach((el) => {
+      const t = el.querySelector('[data-estado-texto]');
+      if (t && t.textContent !== texto) t.textContent = texto;
+      el.classList.toggle('is-abierto', abierto);
+      el.hidden = false;
+    });
+  }
+  pintar();
+  // Cada minuto, en el cambio de minuto.
+  setTimeout(
+    () => {
+      pintar();
+      setInterval(pintar, 60_000);
+    },
+    60_000 - (Date.now() % 60_000) + 50,
+  );
+</script>
+
+<style>
+  .horario {
+    font-size: var(--fs-peq);
+  }
+
+  .horario__estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .horario__punto {
+    position: relative;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+
+  .horario__estado.is-abierto .horario__punto {
+    background: currentColor;
+  }
+
+  /* Latido: sólo transform y opacidad */
+  .horario__estado.is-abierto .horario__punto::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    animation: latido 2.4s var(--ease) infinite;
+  }
+
+  @keyframes latido {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .horario__estado.is-abierto .horario__punto::after {
+      display: none;
+    }
+  }
+
+  .horario__tabla {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: var(--linea);
+  }
+
+  .horario__fila {
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 1fr) auto;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-bottom: var(--linea);
+  }
+
+  .horario dt {
+    color: var(--acero);
+  }
+
+  .horario dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .horario dd span {
+    display: block;
+  }
+
+  .horario--oscuro .horario__tabla,
+  .horario--oscuro .horario__fila {
+    border-color: rgb(255 255 255 / 0.14);
+  }
+
+  .horario--oscuro dt {
+    color: var(--plata);
+  }
+</style>

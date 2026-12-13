@@ -1,0 +1,62 @@
+---
+/** El despacho: dirección, horario con estado en directo y mapa. */
+import Horario from '../Horario.astro';
+import Mapa from '../Mapa.astro';
+import Flecha from '../Flecha.astro';
+import { despacho, mapa } from '../../config/despacho';
+
+const d = despacho.direccion;
+---
+
+<section class="ed seccion" aria-labelledby="titulo-ed">
+  <div class="contenedor rejilla ed__rejilla">
+    <div class="ed__texto">
+      <h2 id="titulo-ed" class="t-seccion" data-anima="lineas">El <em>despacho</em></h2>
+      <address class="ed__direccion t-grande">
+        {d.calle}<br />
+        {d.cp} {d.localidad} ({d.provincia})
+      </address>
+      <a class="enlace" href={mapa.comoLlegar} data-como-llegar target="_blank" rel="noopener">
+        Cómo llegar <Flecha /><span class="solo-lector"> (se abre la app de mapas)</span>
+      </a>
+      <Horario class="ed__horario" />
+      <p class="t-peq t-acero ed__nota">
+        Atendemos en el despacho, por teléfono o por videollamada, estés donde estés en España.
+      </p>
+    </div>
+    <Mapa class="ed__mapa" />
+  </div>
+</section>
+
+<style>
+  .ed__rejilla {
+    row-gap: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .ed__direccion {
+    font-style: normal;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .ed__horario {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 26rem;
+  }
+
+  .ed__nota {
+    margin-top: 1.5rem;
+    max-width: 34ch;
+  }
+
+  @media (min-width: 900px) {
+    .ed__texto {
+      grid-column: 1 / span 5;
+    }
+
+    .ed__mapa {
+      grid-column: 7 / -1;
+      align-self: start;
+      margin-right: calc(var(--margen) * -1);
+    }
+  }
+</style>

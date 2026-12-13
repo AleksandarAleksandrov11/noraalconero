@@ -1,0 +1,260 @@
+---
+/**
+ * Mapa: antes de pulsar se ve un plano propio dibujado en trazo; Google Maps (que pone cookies)
+ * sólo se carga si la persona pulsa «Ver mapa». La elección se recuerda en este navegador.
+ * Sin JavaScript, «Ver mapa» abre Google Maps en otra pestaña.
+ */
+import { despacho, mapa } from '../config/despacho';
+import Flecha from './Flecha.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: clase = '', ...resto } = Astro.props;
+const d = despacho.direccion;
+---
+
+<div class:list={['mapa', clase]} data-mapa data-embed={mapa.embed} {...resto}>
+  <div class="mapa__plano" data-mapa-plano>
+    <svg class="mapa__dibujo" viewBox="0 0 640 440" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+      <g class="mapa__calles" data-anima="trazos">
+        <path pathLength="1" d="M-20 118 C 120 96, 230 132, 360 104 S 560 70, 680 92" />
+        <path pathLength="1" d="M-20 300 C 90 286, 180 318, 300 296 S 520 262, 680 284" />
+        <path pathLength="1" d="M96 -20 C 110 120, 84 260, 120 460" />
+        <path pathLength="1" d="M470 -20 C 452 110, 492 250, 462 460" />
+        <path pathLength="1" d="M210 460 C 236 360, 300 300, 330 214 S 400 70, 430 -20" />
+        <path pathLength="1" d="M-20 386 C 160 366, 380 410, 680 372" class="mapa__fina" />
+        <path pathLength="1" d="M560 -20 C 590 140, 540 300, 600 460" class="mapa__fina" />
+        <path class="mapa__principal" pathLength="1" d="M-20 206 C 110 190, 220 226, 330 214 S 540 186, 680 200" />
+      </g>
+      <g class="mapa__punto">
+        <circle cx="330" cy="214" r="22" class="mapa__onda" />
+        <circle cx="330" cy="214" r="7" />
+      </g>
+    </svg>
+    <div class="mapa__rotulo">
+      <p class="mapa__calle">{d.calle}</p>
+      <p class="t-mini t-acero">{d.cp} {d.localidad} ({d.provincia})</p>
+    </div>
+    <div class="mapa__accion">
+      <a class="boton boton--linea mapa__boton" href={mapa.ver} target="_blank" rel="noopener" data-mapa-ver>
+        Ver mapa <Flecha />
+        <span class="solo-lector" data-mapa-nueva> (Google Maps, se abre en otra pestaña)</span>
+      </a>
+      <p class="t-mini t-acero mapa__nota" data-mapa-nota>Al pulsar se carga Google Maps, que usa cookies.</p>
+    </div>
+  </div>
+  <button class="mapa__activar t-mini" type="button" data-mapa-activar hidden>Toca para mover el mapa</button>
+</div>
+
+<script>
+  const CLAVE = 'na-mapa';
+
+  function cargar(caja: HTMLElement, recordar: boolean) {
+    if (caja.querySelector('iframe')) return;
+    const src = caja.dataset.embed;
+    if (!src) return;
+    const f = document.createElement('iframe');
+    f.src = src;
+    f.title = 'Mapa de Google con la ubicación del despacho: Calle Velázquez, 3, Medina de Pomar (Burgos)';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    f.className = 'mapa__iframe';
+    f.addEventListener('load', () => caja.classList.add('is-cargado'), { once: true });
+    caja.append(f);
+    caja.classList.add('is-google');
+    if (recordar) {
+      f.focus({ preventScroll: true });
+      try {
+        localStorage.setItem(CLAVE, '1');
+      } catch {
+        /* sin almacenamiento: no se recuerda */
+      }
+    }
+    // En pantallas táctiles el mapa no atrapa el scroll hasta que se toca.
+    const activar = caja.querySelector<HTMLButtonElement>('[data-mapa-activar]');
+    if (activar && matchMedia('(hover: none)').matches) {
+      activar.hidden = false;
+      activar.addEventListener(
+        'click',
+        () => {
+          caja.classList.add('is-activo');
+          activar.hidden = true;
+        },
+        { once: true },
+      );
+    }
+  }
+
+  let recordado = false;
+  try {
+    recordado = localStorage.getItem(CLAVE) === '1';
+  } catch {
+    recordado = false;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((caja) => {
+    const ver = caja.querySelector<HTMLAnchorElement>('[data-mapa-ver]');
+    // Con JavaScript, «Ver mapa» carga el mapa aquí mismo (ya no abre otra pestaña).
+    if (ver) {
+      ver.removeAttribute('target');
+      ver.setAttribute('role', 'button');
+      ver.querySelector('[data-mapa-nueva]')?.remove();
+      ver.addEventListener('click', (e) => {
+        e.preventDefault();
+        cargar(caja, true);
+      });
+    }
+    if (recordado) cargar(caja, false);
+  });
+</script>
+
+<style>
+  .mapa {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--perla);
+    border: var(--linea);
+  }
+
+  @media (min-width: 900px) {
+    .mapa {
+      aspect-ratio: 16 / 11;
+    }
+  }
+
+  .mapa__plano {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .mapa__dibujo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mapa__dibujo path {
+    fill: none;
+    stroke: var(--plata);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .mapa__dibujo .mapa__fina {
+    stroke: var(--gris);
+  }
+
+  .mapa__dibujo .mapa__principal {
+    stroke: var(--tinta);
+    stroke-width: 1.5;
+  }
+
+  .mapa__punto circle {
+    fill: var(--tinta);
+  }
+
+  .mapa__punto .mapa__onda {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: onda 2.8s var(--ease) infinite;
+  }
+
+  @keyframes onda {
+    from {
+      transform: scale(0.4);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mapa__punto .mapa__onda {
+      animation: none;
+      opacity: 0.4;
+    }
+  }
+
+  .mapa__rotulo {
+    position: relative;
+    align-self: start;
+    justify-self: start;
+    background: var(--perla);
+    padding: 0.25rem 0.5rem 0.25rem 0;
+  }
+
+  .mapa__calle {
+    font-family: var(--f-titular);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    line-height: 1.15;
+    font-feature-settings: 'lnum' 1;
+  }
+
+  .mapa__accion {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .mapa__boton {
+    background: var(--blanco);
+  }
+
+  .mapa__nota {
+    max-width: 26ch;
+    background: var(--perla);
+  }
+
+  .mapa :global(.mapa__iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0;
+    transition: opacity var(--t-media) var(--ease);
+  }
+
+  .mapa.is-cargado :global(.mapa__iframe) {
+    opacity: 1;
+  }
+
+  .mapa.is-google .mapa__accion {
+    visibility: hidden;
+  }
+
+  @media (hover: none) {
+    .mapa.is-google:not(.is-activo) :global(.mapa__iframe) {
+      pointer-events: none;
+    }
+  }
+
+  .mapa__activar {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    background: var(--tinta);
+    color: var(--blanco);
+    border-radius: var(--radio);
+  }
+</style>

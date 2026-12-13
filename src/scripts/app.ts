@@ -231,6 +231,8 @@ detalles();
 /* ------------------------------------------------------------------ */
 if (!reduce.matches) {
   const cargar = () => import('./movimiento').then((m) => m.iniciarMovimiento());
-  if ('requestIdleCallback' in window) window.requestIdleCallback(cargar, { timeout: 1200 });
-  else window.setTimeout(cargar, 200);
+  // Safari no tiene requestIdleCallback.
+  const ric = (window as Window & { requestIdleCallback?: Window['requestIdleCallback'] }).requestIdleCallback;
+  if (ric) ric(cargar, { timeout: 1200 });
+  else setTimeout(cargar, 200);
 }

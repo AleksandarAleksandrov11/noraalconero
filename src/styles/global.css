@@ -624,6 +624,12 @@ li {
   }
 }
 
+/* Máscaras de los titulares que suben por líneas: con aire para rabos, tildes y «¿» */
+.sl-mask {
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+}
+
 /* Transiciones entre páginas (navegador) */
 @view-transition {
   navigation: auto;

@@ -1,0 +1,120 @@
+---
+/**
+ * Cierre: la primera pregunta del formulario, ya viva.
+ * Cada respuesta es un enlace a /contacto/?tema=…, que sigue por la segunda pregunta.
+ */
+import { temas } from '../../data/formulario';
+import { urlCita } from '../../data/servicios';
+---
+
+<section class="ci seccion fondo-perla" aria-labelledby="titulo-ci" data-cita-portada>
+  <div class="contenedor rejilla">
+    <div class="ci__cabeza">
+      <p class="ci__paso t-mini t-acero">Pide cita en un minuto · 1 de 7</p>
+      <h2 id="titulo-ci" class="t-seccion" data-anima="lineas">¿Qué te ha <em>pasado?</em></h2>
+    </div>
+    <ul class="ci__opciones" role="list" data-anima="lista">
+      {
+        temas.map((t) => (
+          <li>
+            <a class="ci__opcion" href={urlCita(t.id)}>
+              {t.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="ci__nota t-peq t-acero">Al final se abre WhatsApp con tu mensaje ya escrito. Tú decides si lo envías.</p>
+  </div>
+</section>
+
+<style>
+  .ci__cabeza {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .ci__paso {
+    margin-bottom: 1rem;
+  }
+
+  .ci__opciones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 700px) {
+    .ci__opciones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .ci__cabeza {
+      grid-column: 1 / span 5;
+    }
+
+    .ci__opciones {
+      grid-column: 6 / -1;
+      grid-row: 1 / span 2;
+    }
+
+    .ci__nota {
+      grid-column: 1 / span 4;
+      align-self: end;
+    }
+  }
+
+  .ci__opcion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    height: 100%;
+    padding: 1rem 1.25rem;
+    background: var(--blanco);
+    border: 1px solid var(--gris);
+    border-radius: var(--radio);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      border-color var(--t-corta) var(--ease),
+      color var(--t-corta) var(--ease);
+  }
+
+  .ci__opcion::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--tinta);
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    transition: transform var(--t-media) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .ci__opcion:hover {
+      color: var(--blanco);
+      border-color: var(--tinta);
+    }
+
+    .ci__opcion:hover::before {
+      transform: scaleY(1);
+    }
+  }
+
+  .ci__opcion:focus-visible {
+    border-color: var(--tinta);
+  }
+
+  .ci__nota {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 36ch;
+  }
+</style>
