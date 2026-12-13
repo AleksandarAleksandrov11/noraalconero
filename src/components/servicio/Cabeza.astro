@@ -1,0 +1,83 @@
+---
+/** Cabeza de una página de servicio: migas, título, una frase y los dos botones. */
+import Migas from '../Migas.astro';
+import Flecha from '../Flecha.astro';
+import { cursiva } from '../../lib/texto';
+
+interface Props {
+  titulo: string;
+  frase: string;
+  slug: string;
+  cita: string;
+  whatsapp: string;
+  migas: { nombre: string; url: string }[];
+}
+const { titulo, frase, slug, cita, whatsapp, migas } = Astro.props;
+---
+
+<section class="svc contenedor rejilla">
+  <div class="svc__migas"><Migas items={migas} /></div>
+  <h1 class="svc__titulo" set:html={cursiva(titulo, `srv-${slug}`)} />
+  <svg class="hilo svc__hilo trazo-entra" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M0 40 C 160 52, 300 14, 470 30 S 760 54, 1000 18"></path>
+  </svg>
+  <div class="svc__entrada">
+    <p class="svc__frase t-grande">{frase}</p>
+    <div class="botones">
+      <a class="boton" href={cita}>Pedir cita <Flecha /></a>
+      <a class="boton boton--linea" href={whatsapp} target="_blank" rel="noopener">
+        Escribir por WhatsApp<span class="solo-lector"> (se abre WhatsApp con el mensaje escrito)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc {
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
+    padding-bottom: clamp(3.5rem, 8vw, 7rem);
+    position: relative;
+  }
+
+  .svc__titulo {
+    margin-top: clamp(1.25rem, 3vw, 2.25rem);
+    font-size: clamp(2.5rem, 1.45rem + 4.3vw, 6.75rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    max-width: 15ch;
+  }
+
+  /* La palabra en cursiva viaja desde la lista de servicios: no se puede partir en trozos */
+  .svc__titulo :global(em) {
+    display: inline-block;
+  }
+
+  .svc__hilo {
+    position: relative;
+    width: 100%;
+    height: clamp(1.75rem, 3vw, 3rem);
+    margin-top: clamp(0.75rem, 2vw, 1.5rem);
+    color: var(--plata);
+  }
+
+  .svc__entrada {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    max-width: 40rem;
+  }
+
+  .svc__frase {
+    max-width: 36ch;
+  }
+
+  @media (min-width: 1000px) {
+    .svc__titulo {
+      grid-column: 1 / span 11;
+    }
+
+    .svc__entrada {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

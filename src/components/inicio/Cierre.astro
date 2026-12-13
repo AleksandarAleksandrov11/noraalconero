@@ -5,9 +5,14 @@
  */
 import { temas } from '../../data/formulario';
 import { urlCita } from '../../data/servicios';
+
+interface Props {
+  fondo?: 'perla' | 'blanco';
+}
+const { fondo = 'perla' } = Astro.props;
 ---
 
-<section class="ci seccion fondo-perla" aria-labelledby="titulo-ci" data-cita-portada>
+<section class:list={['ci seccion', { 'fondo-perla': fondo === 'perla' }]} aria-labelledby="titulo-ci" data-cita-portada>
   <div class="contenedor rejilla">
     <div class="ci__cabeza">
       <p class="ci__paso t-mini t-acero">Pide cita en un minuto · 1 de 7</p>

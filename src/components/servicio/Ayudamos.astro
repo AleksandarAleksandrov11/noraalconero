@@ -1,0 +1,66 @@
+---
+/** «En qué te ayudamos»: lista corta y numerada. */
+interface Props {
+  puntos: string[];
+  fondo: boolean;
+}
+const { puntos, fondo } = Astro.props;
+---
+
+<section class:list={['ayu seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-ayu">
+  <div class="contenedor rejilla dos-col">
+    <h2 id="titulo-ayu" class="t-seccion dos-col__cabeza" data-anima="lineas">En qué te <em>ayudamos</em></h2>
+    <ol class="ayu__lista dos-col__cuerpo" role="list" data-anima="lista">
+      {
+        puntos.map((p, i) => (
+          <li class="ayu__punto">
+            <span class="ayu__num cifras" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p>{p}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ayu__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    border-top: 1px solid var(--gris);
+  }
+
+  .ayu__punto {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--gris);
+  }
+
+  .ayu__num {
+    font-family: var(--f-titular);
+    font-size: 1.125rem;
+    color: var(--acero);
+  }
+
+  .ayu__punto p {
+    max-width: 52ch;
+  }
+
+  @media (min-width: 1300px) {
+    .ayu__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--hueco);
+    }
+
+    .ayu__lista:has(> :nth-child(odd):last-child) .ayu__punto:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+/** «¿Te suena?»: situaciones reales, con las palabras de la gente. */
+interface Props {
+  frases: string[];
+  fondo: boolean;
+}
+const { frases, fondo } = Astro.props;
+---
+
+<section class:list={['sue seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-sue">
+  <div class="contenedor rejilla dos-col">
+    <h2 id="titulo-sue" class="t-seccion dos-col__cabeza" data-anima="lineas">¿Te <em>suena?</em></h2>
+    <ul class="sue__lista dos-col__cuerpo" role="list" data-filas>
+      {
+        frases.map((f) => (
+          <li class="sue__fila" data-fila>
+            <span class="sue__raya" data-fila-raya aria-hidden="true" />
+            <p class="sue__frase" data-fila-texto>«{f}»</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sue__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sue__fila {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(1rem, 2.2vw, 1.6rem);
+  }
+
+  .sue__raya {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--plata);
+  }
+
+  .sue__frase {
+    font-family: var(--f-titular);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 26ch;
+    text-wrap: balance;
+    transition: color var(--t-corta) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sue__lista:hover .sue__frase {
+      color: var(--acero);
+    }
+
+    .sue__lista .sue__fila:hover .sue__frase {
+      color: var(--tinta);
+    }
+  }
+</style>

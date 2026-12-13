@@ -1,0 +1,117 @@
+---
+/** Artículos del blog sobre el tema y servicios cercanos. */
+import Flecha from '../Flecha.astro';
+import ListaArticulos from '../ListaArticulos.astro';
+import type { Articulo } from '../../lib/blog';
+import { type ServicioIndice, urlServicio } from '../../data/servicios';
+
+interface Props {
+  articulos: Articulo[];
+  servicios: ServicioIndice[];
+  fondo: boolean;
+}
+const { articulos, servicios, fondo } = Astro.props;
+---
+
+<section class:list={['rel seccion', { 'fondo-perla': fondo }]} aria-label="Para seguir leyendo">
+  <div class="contenedor rejilla">
+    {
+      articulos.length > 0 && (
+        <div class="rel__bloque rel__articulos">
+          <h2 class="rel__titulo">
+            Sobre esto, en el <em>blog</em>
+          </h2>
+          <ListaArticulos lista={articulos} />
+        </div>
+      )
+    }
+    {
+      servicios.length > 0 && (
+        <div class="rel__bloque rel__servicios">
+          <h2 class="rel__titulo">
+            También te puede <em>interesar</em>
+          </h2>
+          <ul class="rel__lista" role="list">
+            {servicios.map((s) => (
+              <li>
+                <a class="rel__enlace con-flecha" href={urlServicio(s.slug)}>
+                  <span class="rel__nombre">{s.nombre}</span>
+                  <span class="rel__linea t-peq t-acero">{s.linea}</span>
+                  <Flecha dibujar class="rel__flecha" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .rel .rejilla {
+    row-gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .rel__titulo {
+    font-size: var(--fs-h3);
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .rel__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--gris);
+  }
+
+  .rel__lista li {
+    border-bottom: 1px solid var(--gris);
+  }
+
+  .rel__enlace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    align-items: center;
+    padding-block: 1.1rem;
+    text-decoration: none;
+  }
+
+  .rel__nombre {
+    font-family: var(--f-titular);
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .rel__linea {
+    grid-column: 1;
+  }
+
+  .rel__flecha {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .rel__enlace:focus-visible {
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1000px) {
+    .rel__articulos {
+      grid-column: 1 / span 7;
+    }
+
+    .rel__servicios {
+      grid-column: 9 / -1;
+    }
+
+    .rel__articulos:only-child,
+    .rel__servicios:only-child {
+      grid-column: 1 / span 8;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+/** «Cómo va»: los pasos del trámite, unidos por el trazo que se dibuja al bajar. */
+import type { Paso } from '../../data/contenido/tipos';
+
+interface Props {
+  pasos: Paso[];
+  fondo: boolean;
+}
+const { pasos, fondo } = Astro.props;
+---
+
+<section class:list={['pas seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-pas">
+  <div class="contenedor rejilla dos-col">
+    <h2 id="titulo-pas" class="t-seccion dos-col__cabeza" data-anima="lineas">Cómo <em>va</em></h2>
+    <div class="pas__cuerpo dos-col__cuerpo">
+      <svg class="hilo pas__hilo" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" data-hilo d="M20 0 C 6 160, 34 320, 20 500 S 6 840, 20 1000"></path>
+      </svg>
+      <ol class="pas__lista" role="list">
+        {
+          pasos.map((p, i) => (
+            <li class="pas__paso">
+              <span class="pas__punto" aria-hidden="true" />
+              <span class="pas__num cifras" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div class="pas__texto">
+                <h3 class="pas__titulo">{p.titulo}</h3>
+                <p class="t-acero">{p.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pas__cuerpo {
+    position: relative;
+  }
+
+  .pas__hilo {
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 0;
+    width: 1.5rem;
+    height: calc(100% - 1.2rem);
+    color: var(--medio);
+  }
+
+  .pas__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 3.75rem);
+  }
+
+  .pas__paso {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5rem 3rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .pas__punto {
+    align-self: start;
+    justify-self: center;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.55rem;
+    border-radius: 50%;
+    background: var(--tinta);
+    box-shadow: 0 0 0 5px var(--fondo-pas, var(--blanco));
+  }
+
+  .fondo-perla .pas__punto {
+    --fondo-pas: var(--perla);
+  }
+
+  .pas__num {
+    font-family: var(--f-titular);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    line-height: 1;
+    color: var(--acero);
+  }
+
+  .pas__titulo {
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .pas__texto p {
+    margin-top: 0.4rem;
+    max-width: 44ch;
+  }
+</style>

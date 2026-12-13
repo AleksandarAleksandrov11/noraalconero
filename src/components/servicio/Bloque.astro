@@ -1,0 +1,119 @@
+---
+/** Bloque propio de cada servicio: tipos, grados, plazos o caminos, en filas. */
+import type { Bloque } from '../../data/contenido/tipos';
+import { cursiva } from '../../lib/texto';
+
+interface Props {
+  bloque: Bloque;
+  fondo: boolean;
+}
+const { bloque, fondo } = Astro.props;
+---
+
+<section class:list={['blq seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-blq">
+  <div class="contenedor rejilla">
+    <div class="blq__cabeza">
+      <h2 id="titulo-blq" class="t-seccion" data-anima="lineas" set:html={cursiva(bloque.titulo)} />
+      {bloque.entrada && <p class="blq__entrada t-grande t-acero">{bloque.entrada}</p>}
+    </div>
+    {
+      bloque.filas && (
+        <dl class="blq__filas" data-filas>
+          {bloque.filas.map((f) => (
+            <div class="blq__fila" data-fila>
+              <span class="blq__raya" data-fila-raya aria-hidden="true" />
+              <dt class="blq__nombre cifras" data-fila-texto>
+                {f.nombre}
+              </dt>
+              <dd class="blq__texto">{f.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    {bloque.remate && <p class="blq__remate">{bloque.remate}</p>}
+  </div>
+</section>
+
+<style>
+  .blq__cabeza {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .blq__entrada {
+    max-width: 38ch;
+  }
+
+  .blq__filas {
+    margin: 0;
+    border-top: 1px solid var(--gris);
+  }
+
+  .blq__fila {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    padding-block: clamp(1.1rem, 2.4vw, 1.9rem);
+    overflow: hidden;
+  }
+
+  .blq__raya {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--gris);
+  }
+
+  .blq__nombre {
+    font-family: var(--f-titular);
+    font-size: clamp(1.625rem, 1.1rem + 2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    transition: color var(--t-corta) var(--ease);
+  }
+
+  .blq__texto {
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  .blq__remate {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    font-family: var(--f-titular);
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    max-width: 26ch;
+  }
+
+  @media (min-width: 900px) {
+    .blq__cabeza {
+      grid-column: 1 / span 8;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blq__filas,
+    .blq__remate {
+      grid-column: 1 / -1;
+    }
+
+    .blq__fila {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--hueco);
+      align-items: baseline;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .blq__filas:hover .blq__nombre {
+      color: var(--acero);
+    }
+
+    .blq__filas .blq__fila:hover .blq__nombre {
+      color: var(--tinta);
+    }
+  }
+</style>

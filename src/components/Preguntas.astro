@@ -1,0 +1,122 @@
+---
+/** Preguntas frecuentes, plegadas. Funcionan sin JavaScript (details/summary). */
+interface Props {
+  preguntas: { pregunta: string; respuesta: string }[];
+  titulo?: string;
+  fondo?: boolean;
+}
+const { preguntas, titulo = 'Preguntas <em>frecuentes</em>', fondo = false } = Astro.props;
+---
+
+<section class:list={['faq seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-faq">
+  <div class="contenedor rejilla dos-col">
+    <h2 id="titulo-faq" class="t-seccion dos-col__cabeza" data-anima="lineas" set:html={titulo} />
+    <div class="faq__lista dos-col__cuerpo">
+      {
+        preguntas.map((p) => (
+          <details class="faq__item">
+            <summary class="faq__pregunta">
+              <h3 class="faq__texto">{p.pregunta}</h3>
+              <span class="faq__signo" aria-hidden="true" />
+            </summary>
+            <div class="faq__respuesta">
+              <p>{p.respuesta}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__lista {
+    border-top: 1px solid var(--plata);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--plata);
+  }
+
+  .faq__pregunta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 44px;
+    padding-block: clamp(1rem, 2vw, 1.5rem);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .faq__pregunta::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__pregunta:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .faq__texto {
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    line-height: 1.22;
+    max-width: 34ch;
+    transition: color var(--t-corta) var(--ease);
+  }
+
+  .faq__signo {
+    position: relative;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .faq__signo::before,
+  .faq__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--t-media) var(--ease);
+  }
+
+  .faq__signo::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__signo::after {
+    transform: rotate(0deg) scaleX(0);
+  }
+
+  .faq__respuesta {
+    padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+    max-width: 56ch;
+  }
+
+  .faq__item[open] .faq__respuesta {
+    animation: faq-abre var(--t-media) var(--ease) both;
+  }
+
+  @keyframes faq-abre {
+    from {
+      opacity: 0;
+      transform: translateY(-0.4rem);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq__pregunta:hover .faq__texto {
+      color: var(--carbon);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__item[open] .faq__respuesta {
+      animation: none;
+    }
+  }
+</style>

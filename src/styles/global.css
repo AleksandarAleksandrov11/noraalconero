@@ -678,3 +678,34 @@ li {
     stroke-dashoffset: 0;
   }
 }
+
+/* Dos columnas: la cabeza a un lado (se queda fija al bajar) y el cuerpo al otro */
+.dos-col {
+  row-gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 1000px) {
+  .dos-col__cabeza {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--cabecera) + 2.5rem);
+  }
+
+  .dos-col__cuerpo {
+    grid-column: 6 / -1;
+  }
+}
+
+/* Trazo que se dibuja solo al cargar (sin esperar a JavaScript) */
+.trazo-entra path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+  animation: trazo-entra 1.6s var(--ease-pluma) 0.25s forwards;
+}
+
+@keyframes trazo-entra {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

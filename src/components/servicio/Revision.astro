@@ -1,0 +1,48 @@
+---
+/** Nota final: fecha de revisión, aviso y fuentes oficiales. */
+import type { Fuente } from '../../data/contenido/tipos';
+import { mesTexto } from '../../lib/texto';
+
+interface Props {
+  revisado: string;
+  fuentes: Fuente[];
+}
+const { revisado, fuentes } = Astro.props;
+---
+
+<aside class="rev contenedor t-mini t-acero" aria-label="Revisión y fuentes">
+  <p>
+    Información general, revisada en <time datetime={revisado}>{mesTexto(revisado)}</time>. Cada caso necesita su propio estudio.
+  </p>
+  <p class="rev__fuentes">
+    Fuentes oficiales:{' '}
+    {
+      fuentes.map((f, i) => (
+        <><a href={f.url} target="_blank" rel="noopener">{f.texto}</a>{i < fuentes.length - 1 ? ' · ' : '.'}</>
+      ))
+    }
+  </p>
+</aside>
+
+<style>
+  .rev {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    gap: 0.5rem;
+    max-width: min(100% - 2 * var(--margen), var(--max));
+  }
+
+  .rev p {
+    max-width: 90ch;
+  }
+
+  .rev a {
+    text-decoration: underline;
+    text-decoration-color: var(--medio);
+    text-underline-offset: 0.18em;
+  }
+
+  .rev a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

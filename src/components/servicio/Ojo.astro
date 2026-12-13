@@ -1,0 +1,56 @@
+---
+/** «Ojo con esto»: el plazo o el error más importante, en grande. Sección oscura. */
+interface Props {
+  grande: string;
+  texto: string;
+}
+const { grande, texto } = Astro.props;
+---
+
+<section class="ojo seccion oscuro" data-tono="oscuro" aria-labelledby="titulo-ojo">
+  <div class="contenedor rejilla">
+    <h2 id="titulo-ojo" class="ojo__titulo">Ojo con <em>esto</em></h2>
+    <p class="ojo__grande cifras" data-anima="lineas">{grande}</p>
+    <svg class="hilo ojo__trazo" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-anima="trazos">
+      <path pathLength="1" d="M2 26 C 120 34, 230 8, 340 20 S 520 36, 598 12"></path>
+    </svg>
+    <p class="ojo__texto t-grande">{texto}</p>
+  </div>
+</section>
+
+<style>
+  .ojo__titulo {
+    font-size: var(--fs-h3);
+    color: var(--plata);
+  }
+
+  .ojo__grande {
+    margin-top: clamp(1.25rem, 3vw, 2.25rem);
+    font-family: var(--f-titular);
+    font-size: clamp(3rem, 1.4rem + 7.2vw, 10rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .ojo__trazo {
+    position: relative;
+    display: block;
+    width: min(100%, 36rem);
+    height: 1.75rem;
+    margin-top: 0.75rem;
+    color: var(--medio);
+  }
+
+  .ojo__texto {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 44ch;
+    color: var(--plata);
+  }
+
+  @media (min-width: 1000px) {
+    .ojo__texto {
+      grid-column: 6 / -1;
+    }
+  }
+</style>
