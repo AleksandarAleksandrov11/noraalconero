@@ -218,6 +218,40 @@ const datos = [migas(ruta), persona(retrato.src)];
     }
   }
 
+  /* Móvil en horizontal: a todo el ancho la foto sería una franja que le corta la cabeza. Va al lado, como en ordenador. */
+  @media (max-width: 899px) and (orientation: landscape) and (max-height: 560px) {
+    .nr__migas,
+    .nr__titulo,
+    .nr__intro {
+      grid-column: 1 / span 7;
+    }
+
+    .nr__nombre {
+      font-size: clamp(2.75rem, 1rem + 9vh, 4.5rem);
+    }
+
+    .nr__titulo {
+      grid-row: 2;
+      align-self: end;
+    }
+
+    .nr__intro {
+      grid-row: 3;
+      align-self: start;
+    }
+
+    .nr__foto-marco {
+      grid-column: 8 / -1;
+      grid-row: 1 / span 3;
+      margin-left: 0;
+      align-self: start;
+    }
+
+    .nr__foto {
+      height: 84svh;
+    }
+  }
+
   /* Su camino */
   .cam__titulo {
     max-width: 14ch;
