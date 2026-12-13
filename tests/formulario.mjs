@@ -31,7 +31,12 @@ async function escribir(texto) {
   await page.waitForTimeout(800);
 }
 async function pasoActual() {
-  return page.evaluate(() => [...document.querySelectorAll('[data-paso]')].filter((p) => !p.hidden).map((p) => p.dataset.paso).pop());
+  return page.evaluate(() =>
+    [...document.querySelectorAll('[data-paso]')]
+      .filter((p) => !p.hidden)
+      .map((p) => p.dataset.paso)
+      .pop(),
+  );
 }
 async function enlaceWa() {
   return page.locator('[data-whatsapp]').getAttribute('href');
@@ -63,7 +68,10 @@ for (const [i, r] of ramas.entries()) {
   if (r.libre) await escribir(r.libre);
   else await elegir(r.det);
   if (i === 0) {
-    ok(await page.locator('[data-paso="carta"] [data-aviso-despido]').isVisible(), 'aviso de 20 días hábiles en despido');
+    ok(
+      await page.locator('[data-paso="carta"] [data-aviso-despido]').isVisible(),
+      'aviso de 20 días hábiles en despido',
+    );
   }
   // Carta: rama 1 con fecha; rama 2 sin fecha a mano; resto «No» o «No lo sé»
   if (i === 0) {
@@ -87,7 +95,8 @@ for (const [i, r] of ramas.entries()) {
   const href = await enlaceWa();
   ok(href.startsWith('https://wa.me/34657199517?text='), 'enlace a wa.me del despacho');
   const t = texto(href);
-  const cartaEsperada = i === 0 ? 'Sí, con fecha 10/12/2026' : i === 1 ? 'Sí, no tengo la fecha a mano' : i % 2 ? 'No lo sé' : 'No';
+  const cartaEsperada =
+    i === 0 ? 'Sí, con fecha 10/12/2026' : i === 1 ? 'Sí, no tengo la fecha a mano' : i % 2 ? 'No lo sé' : 'No';
   const esperado =
     'Hola, me gustaría pedir cita con el despacho.\n\n' +
     `Tema: ${r.tema}\n` +
@@ -103,14 +112,20 @@ for (const [i, r] of ramas.entries()) {
   ok(href.includes('%0A'), 'saltos de línea codificados');
   // Privacidad sin marcar: no deja salir
   ok((await page.locator('[data-privacidad]').isChecked()) === false, 'privacidad sin marcar');
-  ok((await page.locator('[data-whatsapp]').getAttribute('aria-disabled')) === 'true', 'botón desactivado sin privacidad');
+  ok(
+    (await page.locator('[data-whatsapp]').getAttribute('aria-disabled')) === 'true',
+    'botón desactivado sin privacidad',
+  );
   if (i === 0) {
     let abierta = false;
     page.once('popup', () => (abierta = true));
     await page.locator('[data-whatsapp]').click({ force: true });
     await page.waitForTimeout(500);
     ok(!abierta, 'no abre WhatsApp sin la casilla');
-    ok((await page.locator('[data-error-privacidad]').textContent()).includes('Marca la casilla'), 'error de privacidad en texto');
+    ok(
+      (await page.locator('[data-error-privacidad]').textContent()).includes('Marca la casilla'),
+      'error de privacidad en texto',
+    );
     // Correo
     const correo = await page.locator('[data-correo]').getAttribute('href');
     ok(correo.startsWith('mailto:administracion@noraalconeroasociados.es?subject='), 'correo con asunto');
@@ -146,8 +161,14 @@ await empezar('?tema=herencias');
 ok((await pasoActual()) === 'detalle-herencia', '?tema=herencias entra en la segunda pregunta');
 await page.locator('[data-cita-atras]').click();
 await page.waitForTimeout(800);
-ok((await pasoActual()) === 'tema' && page.url().includes('/contacto/'), 'Atrás desde ahí vuelve a la primera sin salir de la página');
-ok((await page.locator('[data-paso="tema"] [aria-pressed="true"]').textContent())?.trim() === 'Una herencia', 'la primera respuesta queda marcada');
+ok(
+  (await pasoActual()) === 'tema' && page.url().includes('/contacto/'),
+  'Atrás desde ahí vuelve a la primera sin salir de la página',
+);
+ok(
+  (await page.locator('[data-paso="tema"] [aria-pressed="true"]').textContent())?.trim() === 'Una herencia',
+  'la primera respuesta queda marcada',
+);
 await empezar('?tema=despidos');
 ok((await pasoActual()) === 'carta', '?tema=despidos entra en la tercera pregunta');
 await empezar('?tema=civil');

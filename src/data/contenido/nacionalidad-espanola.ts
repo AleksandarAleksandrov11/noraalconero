@@ -23,8 +23,14 @@ export const nacionalidadEspanola: ContenidoServicio = {
     filas: [
       { nombre: '10 años', texto: 'Lo general.' },
       { nombre: '5 años', texto: 'Si tienes reconocido el estatuto de refugiado.' },
-      { nombre: '2 años', texto: 'Si eres de un país iberoamericano, de Andorra, Filipinas, Guinea Ecuatorial o Portugal, o sefardí.' },
-      { nombre: '1 año', texto: 'En casos como haber nacido en España o llevar un año casado con una persona española.' },
+      {
+        nombre: '2 años',
+        texto: 'Si eres de un país iberoamericano, de Andorra, Filipinas, Guinea Ecuatorial o Portugal, o sefardí.',
+      },
+      {
+        nombre: '1 año',
+        texto: 'En casos como haber nacido en España o llevar un año casado con una persona española.',
+      },
     ],
   },
   pasos: [

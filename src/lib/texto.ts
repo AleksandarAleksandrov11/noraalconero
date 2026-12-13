@@ -20,7 +20,20 @@ export function sinMarcas(t: string): string {
   return t.replace(/\*/g, '');
 }
 
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MESES = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
 
 /** '2026-12' → 'diciembre de 2026' */
 export function mesTexto(aaaamm: string): string {

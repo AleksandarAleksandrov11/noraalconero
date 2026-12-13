@@ -23,15 +23,28 @@ export const despidos: ContenidoServicio = {
     titulo: 'Cuatro palabras que *vas a oír*',
     filas: [
       { nombre: 'Disciplinario', texto: 'La empresa dice que has incumplido. Tiene que probarlo.' },
-      { nombre: 'Objetivo', texto: 'La empresa alega causas económicas, técnicas, organizativas o de producción, u otras que fija la ley.' },
-      { nombre: 'Improcedente', texto: 'El despido no se sostiene. La empresa elige: volver a contratarte o pagarte la indemnización.' },
-      { nombre: 'Nulo', texto: 'El despido vulnera un derecho o una protección especial. Vuelves a tu puesto y cobras lo que dejaste de ganar.' },
+      {
+        nombre: 'Objetivo',
+        texto: 'La empresa alega causas económicas, técnicas, organizativas o de producción, u otras que fija la ley.',
+      },
+      {
+        nombre: 'Improcedente',
+        texto: 'El despido no se sostiene. La empresa elige: volver a contratarte o pagarte la indemnización.',
+      },
+      {
+        nombre: 'Nulo',
+        texto:
+          'El despido vulnera un derecho o una protección especial. Vuelves a tu puesto y cobras lo que dejaste de ganar.',
+      },
     ],
   },
   pasos: [
     { titulo: 'Recibes la carta.', texto: 'Firma «recibí, no conforme» y la fecha. Nada más.' },
     { titulo: 'Nos la traes.', texto: 'Con el finiquito, el contrato y tus últimas nóminas.' },
-    { titulo: 'Papeleta de conciliación.', texto: 'El primer intento de acuerdo. Para el plazo, pero no lo devuelve a cero.' },
+    {
+      titulo: 'Papeleta de conciliación.',
+      texto: 'El primer intento de acuerdo. Para el plazo, pero no lo devuelve a cero.',
+    },
     { titulo: 'Acuerdo o juicio.', texto: 'Si en la conciliación no hay trato, presentamos la demanda.' },
   ],
   ojo: {

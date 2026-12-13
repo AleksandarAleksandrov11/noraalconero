@@ -211,7 +211,8 @@ function detalles() {
     if (el.textContent !== anio) el.textContent = anio;
   });
   // «Cómo llegar» abre Apple Mapas en iPhone y iPad
-  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ios =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (ios) {
     const destino = encodeURIComponent('Calle Velázquez 3, 09500 Medina de Pomar, Burgos');
     document.querySelectorAll<HTMLAnchorElement>('[data-como-llegar]').forEach((a) => {

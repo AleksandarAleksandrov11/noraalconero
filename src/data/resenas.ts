@@ -19,8 +19,7 @@ export interface Resena {
 
 export const resenas: Resena[] = [
   {
-    texto:
-      'Nora es una especialista en derecho laboral muy recomendable por su gran profesionalidad y trato cercano.',
+    texto: 'Nora es una especialista en derecho laboral muy recomendable por su gran profesionalidad y trato cercano.',
     autor: null,
     servicio: 'derecho-laboral',
     fecha: null,
@@ -29,4 +28,3 @@ export const resenas: Resena[] = [
     permiso: 'La publicó el propio despacho, sin nombre. Pendiente de confirmar con Nora.',
   },
 ];
-

@@ -145,8 +145,7 @@ const todos: ServicioIndice[] = [
     destacado: true,
     seo: {
       titulo: 'Abogada de herencias en Medina de Pomar y Burgos',
-      descripcion:
-        'Aceptar, repartir o desbloquear una herencia. También cuando los herederos no se ponen de acuerdo.',
+      descripcion: 'Aceptar, repartir o desbloquear una herencia. También cuando los herederos no se ponen de acuerdo.',
     },
   },
   {
@@ -179,8 +178,7 @@ const todos: ServicioIndice[] = [
     destacado: true,
     seo: {
       titulo: 'Abogada de divorcios en Medina de Pomar',
-      descripcion:
-        'De mutuo acuerdo o no, con hijos o sin ellos. Te explicamos los pasos con calma y claridad.',
+      descripcion: 'De mutuo acuerdo o no, con hijos o sin ellos. Te explicamos los pasos con calma y claridad.',
     },
   },
   {
@@ -196,8 +194,7 @@ const todos: ServicioIndice[] = [
     destacado: true,
     seo: {
       titulo: 'Reclamar salarios y deudas · Abogada en Burgos',
-      descripcion:
-        'Tu empresa no te paga o alguien te debe dinero. Te decimos cómo reclamarlo y qué necesitas.',
+      descripcion: 'Tu empresa no te paga o alguien te debe dinero. Te decimos cómo reclamarlo y qué necesitas.',
     },
   },
   {

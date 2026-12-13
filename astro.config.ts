@@ -11,8 +11,7 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/404') && (PENAL_ACTIVO || !page.includes('/servicios/derecho-penal/')),
+      filter: (page) => !page.includes('/404') && (PENAL_ACTIVO || !page.includes('/servicios/derecho-penal/')),
     }),
   ],
   fonts: [

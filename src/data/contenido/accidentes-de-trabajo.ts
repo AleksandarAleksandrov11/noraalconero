@@ -23,9 +23,16 @@ export const accidentesDeTrabajo: ContenidoServicio = {
     entrada:
       'Una baja por accidente de trabajo y otra por enfermedad común no tienen las mismas reglas. Por accidente, por ejemplo, no se exige haber cotizado un tiempo mínimo.',
     filas: [
-      { nombre: 'Accidente de trabajo', texto: 'Una lesión con ocasión o por consecuencia de tu trabajo. Si ocurre en tu horario y en tu puesto, se presume.' },
+      {
+        nombre: 'Accidente de trabajo',
+        texto:
+          'Una lesión con ocasión o por consecuencia de tu trabajo. Si ocurre en tu horario y en tu puesto, se presume.',
+      },
       { nombre: 'In itinere', texto: 'El accidente al ir o al volver del trabajo. También cuenta.' },
-      { nombre: 'Enfermedad profesional', texto: 'La que aparece en la lista oficial, por la actividad que la provoca.' },
+      {
+        nombre: 'Enfermedad profesional',
+        texto: 'La que aparece en la lista oficial, por la actividad que la provoca.',
+      },
     ],
   },
   pasos: [

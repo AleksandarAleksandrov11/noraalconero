@@ -26,7 +26,11 @@ const nueva = async (w, h, movil) => {
   const foco = await p.evaluate(() => document.activeElement?.textContent?.trim());
   console.log('Foco tras cerrar menú:', foco);
   // Fila abierta
-  await p.locator('.que summary, [data-que] summary').first().scrollIntoViewIfNeeded().catch(() => {});
+  await p
+    .locator('.que summary, [data-que] summary')
+    .first()
+    .scrollIntoViewIfNeeded()
+    .catch(() => {});
   const fila = p.locator('details summary').first();
   await fila.scrollIntoViewIfNeeded();
   await fila.click();

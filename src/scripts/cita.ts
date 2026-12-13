@@ -215,7 +215,9 @@ function iniciar(raiz: HTMLElement) {
     });
 
     if (enfocar) {
-      const objetivo = nuevo.querySelector<HTMLElement>('input:not([type="checkbox"])') ?? nuevo.querySelector<HTMLElement>('.cita__pregunta');
+      const objetivo =
+        nuevo.querySelector<HTMLElement>('input:not([type="checkbox"])') ??
+        nuevo.querySelector<HTMLElement>('.cita__pregunta');
       requestAnimationFrame(() => {
         objetivo?.focus({ preventScroll: true });
         asegurarVisible(nuevo);
@@ -305,10 +307,13 @@ function iniciar(raiz: HTMLElement) {
     pintarElegidas();
     guardar();
     ocupado = true;
-    setTimeout(() => {
-      ocupado = false;
-      ir(siguiente(paso));
-    }, quieto.matches ? 60 : PAUSA);
+    setTimeout(
+      () => {
+        ocupado = false;
+        ir(siguiente(paso));
+      },
+      quieto.matches ? 60 : PAUSA,
+    );
   });
 
   raiz.querySelectorAll<HTMLFormElement>('form[data-campo-texto]').forEach((f) => {
@@ -338,7 +343,11 @@ function iniciar(raiz: HTMLElement) {
         const max = campo === 'nombre' ? 60 : 160;
         const v = limpiar(input.value, max);
         if (!v) {
-          poner(campo === 'nombre' ? 'Escribe tu nombre para saber cómo llamarte.' : 'Cuéntanoslo en pocas palabras para seguir.');
+          poner(
+            campo === 'nombre'
+              ? 'Escribe tu nombre para saber cómo llamarte.'
+              : 'Cuéntanoslo en pocas palabras para seguir.',
+          );
           return;
         }
         input.value = v;
@@ -434,4 +443,3 @@ function aIso(dma: string): string {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dma);
   return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
 }
-

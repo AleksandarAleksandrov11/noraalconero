@@ -20,14 +20,23 @@ function html(dir) {
 }
 
 const archivos = html(DIST);
-const ruta = (f) => '/' + relative(DIST, f).replace(/index\.html$/, '').replace(/\\/g, '/');
+const ruta = (f) =>
+  '/' +
+  relative(DIST, f)
+    .replace(/index\.html$/, '')
+    .replace(/\\/g, '/');
 const paginas = new Map();
 const titulos = new Map();
 const descripciones = new Map();
 const tipos = new Map();
 
 const decodificar = (s) =>
-  s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  s
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
 
 for (const f of archivos) {
   const r = ruta(f);
@@ -81,7 +90,8 @@ for (const f of archivos) {
         }
         if (n['@type'] === 'FAQPage') {
           const visibles = (s.match(/<summary/g) || []).length;
-          if (n.mainEntity.length !== visibles) falla(`${r}: FAQPage con ${n.mainEntity.length} preguntas y ${visibles} visibles`);
+          if (n.mainEntity.length !== visibles)
+            falla(`${r}: FAQPage con ${n.mainEntity.length} preguntas y ${visibles} visibles`);
         }
         if (n['@type'] === 'LegalService') {
           for (const k of ['name', 'address', 'telephone', 'email', 'openingHoursSpecification', 'areaServed']) {
@@ -89,7 +99,8 @@ for (const f of archivos) {
           }
         }
         if (n['@type'] === 'BlogPosting') {
-          for (const k of ['headline', 'datePublished', 'author', 'image']) if (!n[k]) falla(`${r}: BlogPosting sin ${k}`);
+          for (const k of ['headline', 'datePublished', 'author', 'image'])
+            if (!n[k]) falla(`${r}: BlogPosting sin ${k}`);
         }
       }
     } catch (e) {

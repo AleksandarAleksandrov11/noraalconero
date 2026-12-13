@@ -23,8 +23,14 @@ export const derechoLaboral: ContenidoServicio = {
   bloque: {
     titulo: 'Una sanción *no es la última palabra*',
     filas: [
-      { nombre: 'Por escrito', texto: 'Si es grave o muy grave, te la tienen que dar por escrito, con la fecha y los hechos.' },
-      { nombre: 'Con límites', texto: 'No pueden sancionarte quitándote vacaciones o descanso, ni con una multa en la nómina.' },
+      {
+        nombre: 'Por escrito',
+        texto: 'Si es grave o muy grave, te la tienen que dar por escrito, con la fecha y los hechos.',
+      },
+      {
+        nombre: 'Con límites',
+        texto: 'No pueden sancionarte quitándote vacaciones o descanso, ni con una multa en la nómina.',
+      },
       { nombre: 'Con plazo', texto: 'Para impugnarla tienes 20 días hábiles, como en un despido.' },
       { nombre: 'Con pruebas', texto: 'En el juicio, es la empresa la que tiene que probar lo que dice.' },
     ],
@@ -33,15 +39,17 @@ export const derechoLaboral: ContenidoServicio = {
     { titulo: 'Nos cuentas qué pasa.', texto: 'Con tu contrato, tus nóminas y lo que tengas por escrito.' },
     { titulo: 'Leemos tu convenio.', texto: 'Muchas respuestas están ahí, no sólo en la ley.' },
     { titulo: 'Intentamos arreglarlo hablando.', texto: 'Una carta bien escrita resuelve más de lo que parece.' },
-    { titulo: 'Si no hay acuerdo, reclamamos.', texto: 'Primero la conciliación, que es obligatoria. Después, el juzgado.' },
+    {
+      titulo: 'Si no hay acuerdo, reclamamos.',
+      texto: 'Primero la conciliación, que es obligatoria. Después, el juzgado.',
+    },
   ],
   ojo: {
     grande: 'Apúntalo todo.',
     texto:
       'Horas, cambios, mensajes, quién estaba delante. Tu empresa tiene que registrar tu jornada cada día y guardar ese registro cuatro años. Puedes pedirlo: es tu mejor prueba.',
   },
-  caso:
-    'Un trabajador hacía las tareas de una categoría superior a la suya. Se le reconoció esa categoría y se le pagaron las diferencias de sueldo.',
+  caso: 'Un trabajador hacía las tareas de una categoría superior a la suya. Se le reconoció esa categoría y se le pagaron las diferencias de sueldo.',
   preguntas: [
     {
       pregunta: '¿Qué hago si mi empresa no me paga?',

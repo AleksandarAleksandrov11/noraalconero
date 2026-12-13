@@ -21,10 +21,16 @@ export const incapacidadPermanente: ContenidoServicio = {
     titulo: 'Los cuatro *grados*',
     entrada: 'Dependen de cuánto te afectan las lesiones en tu trabajo habitual.',
     filas: [
-      { nombre: 'Parcial', texto: 'Rindes al menos un 33 % menos en tu profesión, pero puedes seguir con lo fundamental.' },
+      {
+        nombre: 'Parcial',
+        texto: 'Rindes al menos un 33 % menos en tu profesión, pero puedes seguir con lo fundamental.',
+      },
       { nombre: 'Total', texto: 'Ya no puedes hacer tu profesión, pero sí otra distinta.' },
       { nombre: 'Absoluta', texto: 'No puedes hacer ningún trabajo.' },
-      { nombre: 'Gran incapacidad', texto: 'Además, necesitas a otra persona para lo esencial: vestirte, comer, moverte.' },
+      {
+        nombre: 'Gran incapacidad',
+        texto: 'Además, necesitas a otra persona para lo esencial: vestirte, comer, moverte.',
+      },
     ],
   },
   pasos: [
@@ -70,7 +76,10 @@ export const incapacidadPermanente: ContenidoServicio = {
   relacionados: ['accidentes-de-trabajo', 'despidos', 'derecho-laboral'],
   revisado: '2026-12',
   fuentes: [
-    { texto: 'Ley General de la Seguridad Social, arts. 169, 170, 174 y 194, y disposición transitoria vigesimosexta', url: BOE.lgss },
+    {
+      texto: 'Ley General de la Seguridad Social, arts. 169, 170, 174 y 194, y disposición transitoria vigesimosexta',
+      url: BOE.lgss,
+    },
     { texto: 'Ley reguladora de la jurisdicción social, art. 71', url: BOE.lrjs },
   ],
   orden: ['suena', 'bloque', 'pasos', 'ojo', 'ayudamos', 'caso', 'preguntas'],

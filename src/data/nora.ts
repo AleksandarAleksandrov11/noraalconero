@@ -42,7 +42,8 @@ export const trayectoria: Momento[] = [
   },
 ];
 
-export const filosofia = 'Que entiendas tu asunto, que se defienda con rigor y que te traten con implicación y respeto.';
+export const filosofia =
+  'Que entiendas tu asunto, que se defienda con rigor y que te traten con implicación y respeto.';
 
 export const comoTrabaja = [
   { verbo: 'Escucha', texto: 'Primero quiere saber qué te pasa y qué te preocupa.' },

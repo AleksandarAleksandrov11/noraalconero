@@ -230,7 +230,9 @@ h3 em,
 
 .cifras,
 time {
-  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-feature-settings:
+    'lnum' 1,
+    'tnum' 1;
 }
 
 p,

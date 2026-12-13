@@ -12,7 +12,9 @@ const BLANCO = '#ffffff';
 const piezas = [0, 2, 3, 6, 7].map((i) => trazos.relleno[i]).join('');
 // Caja de las letras (unidades del monograma), recortada en cuadrado.
 // Letras: x 382–2003, y 267–1271. Cuadrado centrado y recorte en la línea base.
-const X0 = 362, LADO = 1660, Y0 = 769 - LADO / 2;
+const X0 = 362,
+  LADO = 1660,
+  Y0 = 769 - LADO / 2;
 const vb = `${X0} ${Y0} ${LADO} ${LADO}`;
 const clip = `<clipPath id="c"><rect x="${X0}" y="230" width="${LADO}" height="1062"/></clipPath>`;
 
@@ -23,7 +25,9 @@ function svg({ color = TINTA, fondo = null, grosor = 0, margen = 0, oscuroAuto =
   const estilo = oscuroAuto
     ? `<style>path{fill:${TINTA};stroke:${TINTA}}@media (prefers-color-scheme:dark){path{fill:${BLANCO};stroke:${BLANCO}}}</style>`
     : '';
-  const bg = fondo ? `<rect x="${X0 - m}" y="${Y0 - m}" width="${LADO + 2 * m}" height="${LADO + 2 * m}" fill="${fondo}"/>` : '';
+  const bg = fondo
+    ? `<rect x="${X0 - m}" y="${Y0 - m}" width="${LADO + 2 * m}" height="${LADO + 2 * m}" fill="${fondo}"/>`
+    : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbm}">${estilo}<defs>${clip}</defs>${bg}<g clip-path="url(#c)"><path d="${piezas}" fill="${color}" stroke="${color}" stroke-width="${grosor}" stroke-linejoin="round"/></g></svg>`;
 }
 

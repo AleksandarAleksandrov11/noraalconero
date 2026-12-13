@@ -9,7 +9,12 @@ fs.mkdirSync(S, { recursive: true });
 const browser = await chromium.launch();
 const errores = [];
 async function abrir(w, h, movil) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: movil, isMobile: movil });
+  const ctx = await browser.newContext({
+    viewport: { width: w, height: h },
+    deviceScaleFactor: 2,
+    hasTouch: movil,
+    isMobile: movil,
+  });
   const p = await ctx.newPage();
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errores.push(m.text()));
   p.on('pageerror', (e) => errores.push(e.message));

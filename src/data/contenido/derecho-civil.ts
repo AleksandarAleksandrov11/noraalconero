@@ -20,10 +20,19 @@ export const derechoCivil: ContenidoServicio = {
   bloque: {
     titulo: 'Alquiler de vivienda, *lo básico*',
     filas: [
-      { nombre: 'Duración', texto: 'Si es tu casa habitual, puedes quedarte al menos cinco años, o siete si el casero es una empresa.' },
+      {
+        nombre: 'Duración',
+        texto: 'Si es tu casa habitual, puedes quedarte al menos cinco años, o siete si el casero es una empresa.',
+      },
       { nombre: 'Fianza', texto: 'Un mes de renta.' },
-      { nombre: 'Devolución', texto: 'Si tardan más de un mes desde que entregas las llaves, lo que te deben genera intereses.' },
-      { nombre: 'Entrega', texto: 'Al acabar, se firma el estado de la vivienda. Si no se firma, se presume que la dejaste bien.' },
+      {
+        nombre: 'Devolución',
+        texto: 'Si tardan más de un mes desde que entregas las llaves, lo que te deben genera intereses.',
+      },
+      {
+        nombre: 'Entrega',
+        texto: 'Al acabar, se firma el estado de la vivienda. Si no se firma, se presume que la dejaste bien.',
+      },
     ],
   },
   pasos: [

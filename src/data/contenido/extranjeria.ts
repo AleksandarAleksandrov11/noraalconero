@@ -23,8 +23,14 @@ export const extranjeria: ContenidoServicio = {
     titulo: 'Los cinco *arraigos*',
     entrada: 'Los cuatro primeros piden haber vivido dos años seguidos en España. El familiar, no.',
     filas: [
-      { nombre: 'Sociolaboral', texto: 'Con uno o varios contratos de trabajo que sumen al menos 20 horas a la semana.' },
-      { nombre: 'Social', texto: 'Con familia que ya tiene residencia y medios para vivir, o con un informe de integración.' },
+      {
+        nombre: 'Sociolaboral',
+        texto: 'Con uno o varios contratos de trabajo que sumen al menos 20 horas a la semana.',
+      },
+      {
+        nombre: 'Social',
+        texto: 'Con familia que ya tiene residencia y medios para vivir, o con un informe de integración.',
+      },
       { nombre: 'Socioformativo', texto: 'Si estás matriculado en una formación de las que admite la ley.' },
       { nombre: 'Segunda oportunidad', texto: 'Si tuviste residencia en los dos últimos años y no se renovó.' },
       { nombre: 'Familiar', texto: 'Para padre, madre o tutor de un menor de otro país de la UE, del EEE o de Suiza.' },
@@ -76,7 +82,10 @@ export const extranjeria: ContenidoServicio = {
   relacionados: ['nacionalidad-espanola', 'derecho-laboral'],
   revisado: '2026-12',
   fuentes: [
-    { texto: 'Reglamento de extranjería (Real Decreto 1155/2024), arts. 65 a 68, 78, 80, 94 y 125 a 131', url: BOE.extranjeria },
+    {
+      texto: 'Reglamento de extranjería (Real Decreto 1155/2024), arts. 65 a 68, 78, 80, 94 y 125 a 131',
+      url: BOE.extranjeria,
+    },
   ],
   orden: ['suena', 'ojo', 'bloque', 'pasos', 'ayudamos', 'preguntas'],
 };

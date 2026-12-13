@@ -159,7 +159,13 @@ function revelados(movil: boolean) {
         break;
       }
       case 'raya': {
-        gsap.from(el, { scaleX: 0, transformOrigin: 'left center', duration: dur * 1.1, ease: PLUMA, scrollTrigger: st });
+        gsap.from(el, {
+          scaleX: 0,
+          transformOrigin: 'left center',
+          duration: dur * 1.1,
+          ease: PLUMA,
+          scrollTrigger: st,
+        });
         break;
       }
       case 'barrido': {
@@ -225,7 +231,13 @@ function pasos(movil: boolean) {
   if (movil) {
     items.forEach((p) => {
       if (yaVisto(p)) return;
-      gsap.from(p, { opacity: 0, y: 18, duration: 0.7, ease: EASE, scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
+      gsap.from(p, {
+        opacity: 0,
+        y: 18,
+        duration: 0.7,
+        ease: EASE,
+        scrollTrigger: { trigger: p, start: 'top 88%', once: true },
+      });
     });
     return;
   }

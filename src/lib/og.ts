@@ -11,9 +11,24 @@ import { Resvg } from '@resvg/resvg-js';
 const raiz = process.cwd();
 const fuente = (ruta: string) => readFileSync(join(raiz, 'node_modules', ruta));
 const fuentes = [
-  { name: 'Playfair', data: fuente('@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
-  { name: 'Playfair', data: fuente('@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff'), weight: 400 as const, style: 'italic' as const },
-  { name: 'Poppins', data: fuente('@fontsource/poppins/files/poppins-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
+  {
+    name: 'Playfair',
+    data: fuente('@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff'),
+    weight: 400 as const,
+    style: 'normal' as const,
+  },
+  {
+    name: 'Playfair',
+    data: fuente('@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff'),
+    weight: 400 as const,
+    style: 'italic' as const,
+  },
+  {
+    name: 'Poppins',
+    data: fuente('@fontsource/poppins/files/poppins-latin-400-normal.woff'),
+    weight: 400 as const,
+    style: 'normal' as const,
+  },
 ];
 
 const svg = (archivo: string) => readFileSync(join(raiz, 'src/assets/logo', archivo), 'utf8');
@@ -33,7 +48,12 @@ export interface DatosOg {
 }
 
 type Nodo = { type: string; props: Record<string, unknown> };
-const h = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): Nodo => ({
+const h = (
+  type: string,
+  style: Record<string, unknown>,
+  children?: unknown,
+  extra: Record<string, unknown> = {},
+): Nodo => ({
   type,
   props: { style, children, ...extra },
 });
@@ -84,21 +104,50 @@ export async function imagenOg({ titulo, antetitulo, tono = 'claro' }: DatosOg):
       h(
         'div',
         // satori suma el relleno al tamaño: 1040 + 2 × 80 = 1200 y 506 + 64 + 60 = 630.
-        { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 1040, height: 506, padding: '64px 80px 60px' },
+        {
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          width: 1040,
+          height: 506,
+          padding: '64px 80px 60px',
+        },
         [
-          h('img', { width: 118, height: 75 }, undefined, { src: dataUri(pintar(monograma, tinta)), width: 118, height: 75 }),
+          h('img', { width: 118, height: 75 }, undefined, {
+            src: dataUri(pintar(monograma, tinta)),
+            width: 118,
+            height: 75,
+          }),
           h('div', { display: 'flex', flexDirection: 'column', maxWidth: 900 }, [
             ...(antetitulo
-              ? [h('div', { display: 'flex', fontFamily: 'Poppins', fontSize: 26, color: suave, marginBottom: 18 }, antetitulo)]
+              ? [
+                  h(
+                    'div',
+                    { display: 'flex', fontFamily: 'Poppins', fontSize: 26, color: suave, marginBottom: 18 },
+                    antetitulo,
+                  ),
+                ]
               : []),
             h(
               'div',
-              { display: 'flex', flexWrap: 'wrap', fontFamily: 'Playfair', fontSize: tam, lineHeight: 1.06, letterSpacing: -1, color: tinta },
+              {
+                display: 'flex',
+                flexWrap: 'wrap',
+                fontFamily: 'Playfair',
+                fontSize: tam,
+                lineHeight: 1.06,
+                letterSpacing: -1,
+                color: tinta,
+              },
               trozos(titulo),
             ),
           ]),
           h('div', { display: 'flex', alignItems: 'center' }, [
-            h('img', { width: 440, height: 40 }, undefined, { src: dataUri(pintar(nombre, tinta)), width: 440, height: 40 }),
+            h('img', { width: 440, height: 40 }, undefined, {
+              src: dataUri(pintar(nombre, tinta)),
+              width: 440,
+              height: 40,
+            }),
           ]),
         ],
       ),

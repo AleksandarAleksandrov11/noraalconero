@@ -1,0 +1,15 @@
+dist/
+.astro/
+.tmp/
+node_modules/
+material/
+public/
+src/content/
+docs/
+tests/salida/
+package-lock.json
+*.md
+
+# Las plantillas .astro no se formatean: el plugin mete espacios visibles
+# junto a las expresiones {…} (por ejemplo «Asociados .»). Comprobado al compilar.
+*.astro

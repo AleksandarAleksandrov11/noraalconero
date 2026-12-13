@@ -40,8 +40,7 @@ export const situaciones: Situacion[] = [
   },
   {
     frase: 'Quiero la nacionalidad',
-    respuesta:
-      'Depende de tu país y de tus años de residencia legal. Te decimos cuándo puedes pedirla y qué te falta.',
+    respuesta: 'Depende de tu país y de tus años de residencia legal. Te decimos cuándo puedes pedirla y qué te falta.',
     servicio: 'nacionalidad-espanola',
     enlace: 'Nacionalidad paso a paso',
   },

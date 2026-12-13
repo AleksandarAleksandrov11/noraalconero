@@ -72,11 +72,7 @@ export function estadoDespacho(d: Date = new Date()): Estado {
     const primero = tramos[0];
     if (primero) {
       const cuando =
-        k === 1
-          ? 'mañana'
-          : k < 7
-            ? `el ${NOMBRES[dia]}`
-            : `el ${NOMBRES[dia]} ${Number(fecha.slice(8, 10))}`;
+        k === 1 ? 'mañana' : k < 7 ? `el ${NOMBRES[dia]}` : `el ${NOMBRES[dia]} ${Number(fecha.slice(8, 10))}`;
       return { abierto: false, texto: `Cerrado, abre ${cuando} a las ${primero[0]}` };
     }
   }

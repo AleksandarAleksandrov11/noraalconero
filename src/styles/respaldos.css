@@ -9,7 +9,9 @@
 
 @font-face {
   font-family: 'Playfair respaldo';
-  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('LiberationSerif'), local('Tinos'), local('Tinos Regular'), local('Tinos-Regular');
+  src:
+    local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('LiberationSerif'),
+    local('Tinos'), local('Tinos Regular'), local('Tinos-Regular');
   font-style: normal;
   font-weight: 400 500;
   font-display: swap;
@@ -21,7 +23,9 @@
 
 @font-face {
   font-family: 'Playfair respaldo';
-  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('LiberationSerif-Italic'), local('Tinos Italic'), local('Tinos-Italic');
+  src:
+    local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'),
+    local('LiberationSerif-Italic'), local('Tinos Italic'), local('Tinos-Italic');
   font-style: italic;
   font-weight: 400 500;
   font-display: swap;
@@ -57,7 +61,9 @@
 
 @font-face {
   font-family: 'Poppins respaldo';
-  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'),
+    local('Arimo Regular'), local('Arimo-Regular');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -69,7 +75,9 @@
 
 @font-face {
   font-family: 'Poppins respaldo';
-  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'),
+    local('Arimo Regular'), local('Arimo-Regular');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -81,7 +89,9 @@
 
 @font-face {
   font-family: 'Poppins respaldo';
-  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold');
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'),
+    local('Arimo Bold'), local('Arimo-Bold');
   font-style: normal;
   font-weight: 600;
   font-display: swap;
