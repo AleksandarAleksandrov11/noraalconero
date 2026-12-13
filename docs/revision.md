@@ -1,0 +1,110 @@
+# Revisión final (sección 16 del encargo)
+
+Resultados reales, con lo que falló y cómo se arregló. Fecha: 13-12-2026.
+Todo se ha probado sobre la versión compilada (`npm run build` + `npm run preview`) con Chromium.
+
+**No se ha podido probar en WebKit (Safari) ni en Firefox.** En este ordenador sólo está Chromium y el encargo no deja instalar
+nada más. Lo que más depende del navegador, y conviene mirar en un iPhone y en Firefox antes de publicar: las transiciones entre
+páginas (en Firefox no hay; se cambia de página sin más), el teclado del móvil sobre el formulario y las letras de respaldo.
+
+## Compilación y código
+
+| Prueba | Resultado |
+|---|---|
+| `npm run build` | 30 páginas y 30 imágenes para compartir. 0 errores, 0 avisos |
+| `npm run check` (tipos) | 0 errores, 0 avisos, 0 sugerencias |
+| `npx prettier --check .` | Todo con el mismo estilo. Las plantillas `.astro` se dejan fuera: el formateador metía espacios visibles («Asociados .») |
+| Consola del navegador | Vacía en las 30 páginas, en móvil y en ordenador (`tests/interaccion.mjs`) |
+| Política de seguridad (CSP) con las cabeceras reales | Ninguna infracción en inicio, contacto, un servicio, un artículo y cookies |
+
+## Todos los anchos (`tests/anchos.mjs`)
+
+30 páginas (con la 404) × 12 anchos: 320, 360, 390, 430, 768, 820, 1024, 1280, 1440, 1920 y 2560 px, y el móvil en horizontal (844×390).
+Busca scroll lateral, texto que se sale o se corta, palabras cortas solas en la última línea de un título y zonas de toque de menos de 44 px.
+
+| Falló | Arreglo |
+|---|---|
+| Enlaces del pie, migas, índices de las páginas legales y de los artículos, datos de contacto y enlace al servicio en reseñas: de 35 a 40 px de alto | Clase `toque` (44 px de alto y de ancho) con el subrayado pegado al texto |
+| «Nora» y «Blog» en la cabecera de ordenador: menos de 44 px de ancho | Ancho mínimo de 44 px |
+| Scroll lateral a 320 y 360 px en las páginas legales: el correo no partía de línea | Los enlaces `mailto:` parten de línea si no caben |
+| Scroll lateral a 320 px en «Los 5 tipos de arraigo»: la tabla no cabía | Tablas con letra un punto menor y menos relleno por debajo de 420 px |
+| Botón «Borrar lo guardado en este navegador» más ancho que la pantalla hasta 390 px | Texto del botón: «Borrar lo guardado» (la frase de encima ya dice «en este navegador») |
+| «¿Qué es la incapacidad / permanente?», «Si no hay acuerdo, / reclamamos.» | Vistos en captura: son palabras largas en un corte natural, no una palabra corta colgando. La prueba sólo marca ya palabras de menos de 8 letras |
+
+Resultado final: **30 de 30 páginas sin problemas en los 12 anchos.**
+
+## Enlaces y botones
+
+| Prueba | Resultado |
+|---|---|
+| Enlaces internos y anclas (`npm run seo`) | 30 páginas, 2.195 enlaces, ninguno roto. Se probó también con una copia rota a propósito: encontró el H1 doble y el enlace roto |
+| Enlaces externos (curl, uno por uno) | 36 direcciones distintas: todas responden 200. Instagram responde 429 a los robots (frena las comprobaciones automáticas); el enlace es el que da el encargo. WhatsApp no se ha abierto: sólo se comprueba la dirección |
+| Anclas de los enlaces al BOE | **Fallaban 34 de 85**: el BOE no usa el mismo formato en todas las leyes (en el Código Civil es `#art1003`, no `#a1003`; en la LOPDGDD el art. 88 es `#a8-10`). Corregidas y comprobadas una a una: las 85 llevan a su artículo |
+| Botones, menús, preguntas y filtros (`tests/interaccion.mjs`) | Panel de Servicios con ratón, toque y teclado (y Escape); cabecera que se estrecha, se esconde y vuelve; línea de progreso; «Saltar al contenido»; menú del móvil (bloquea el scroll, Escape, devuelve el foco); barra inferior; «¿Qué te pasa?» 8 de 8 con ratón, toque y teclado; 55 de 55 preguntas frecuentes; 3 botones de copiar. Todo bien |
+
+## Formulario
+
+| Prueba | Resultado |
+|---|---|
+| Las ocho ramas enteras (`tests/formulario.mjs`) | 68 de 68 comprobaciones. Mensaje final exacto letra a letra, con tildes, eñes, emojis y saltos de línea, y bien codificado en la dirección de WhatsApp. No se abre WhatsApp |
+| Atrás, recarga, tema ya elegido (`?tema=`), privacidad sin marcar, correo | Dentro de la misma prueba. Bien |
+| Sólo con teclado hasta pedir cita, llamar, copiar el mensaje (`tests/formulario-extra.mjs`) | Bien |
+| Aviso al volver | **Fallaba**: decía siempre «en WhatsApp», también si se había salido por correo. Ahora nombra el canal por el que se salió |
+| Teclado del móvil abierto (390, 360 y 320 px) | **Fallaba** a 360 y 320: el botón «Seguir» quedaba debajo del teclado. Ahora la página sube lo justo y el botón queda encima |
+| Barra inferior del móvil | **Fallaba**: no se escondía ante la primera pregunta del formulario en inicio y servicios. Arreglado |
+
+## Horario en directo (`tests/horario.mjs`)
+
+Lunes 08:59, 09:00, 14:30, 15:00 y 18:00; viernes 13:59 y 14:00; sábado; domingo; el jueves 24 de diciembre por la tarde (el 25
+es festivo) y un lunes de junio (horario de verano). Cada uno con el ordenador en Madrid, Canarias, Nueva York y Tokio: la hora que
+cuenta es siempre la de la península. Cambio en directo a las 09:00 sin recargar.
+Sin JavaScript se ve el horario fijo. **47 de 47.**
+
+## Mapa
+
+Antes de pulsar «Ver mapa»: 0 peticiones a Google. Después: carga el iframe, en grises, y el punto cae en la calle Velázquez, 3.
+La elección se recuerda y se borra desde la página de cookies.
+
+## Sin JavaScript, movimiento reducido y conexión lenta
+
+| Prueba | Resultado |
+|---|---|
+| Nada invisible esperando una animación (`tests/visibilidad.mjs`) | 29 de 29 páginas en cuatro modos (sin JavaScript, movimiento reducido, script de movimiento bloqueado y normal tras recorrerla), a 390 y 1440 px |
+| Sin JavaScript | Se ven los botones normales de WhatsApp, llamar y correo en lugar del formulario; los filtros y los botones de copiar no salen |
+| Conexión lenta (400 kbps, 400 ms, procesador 4 veces más lento) | Primer contenido en 1,6–1,8 s, contenido principal en 2,3 s como mucho, sin saltos |
+
+## Accesibilidad
+
+| Prueba | Resultado |
+|---|---|
+| axe (WCAG 2.2 AA y buenas prácticas), 30 páginas × 390 y 1440 px | **Fallaba**: párrafos animados con `aria-label` (no se permite en `<p>`), regiones repetidas en el pie y una cabecera de tabla vacía. Arreglado: 0 fallos |
+| Titulares animados | Se leen enteros y una sola vez con lector de pantalla (comprobado en el árbol de accesibilidad) |
+
+## Velocidad (Lighthouse móvil, con el interruptor de lanzamiento puesto, en local)
+
+29 páginas: 100 / 100 / 100 / 100 (rendimiento, accesibilidad, buenas prácticas, SEO). La 404 saca 66 en SEO porque no debe indexarse.
+Contenido principal: inicio 1,88 s, Nora 1,73 s, el resto unos 0,9 s. Saltos (CLS): 0,000–0,001. JavaScript inicial: 52–59 KB comprimido.
+
+| Falló | Arreglo |
+|---|---|
+| Saltos de 0,19–0,23 en el blog: las letras de respaldo sólo existían en Windows y Mac, no en Android ni Linux | Respaldos con medidas para Liberation, Tinos, Arimo, Noto Serif y Roboto (`src/styles/respaldos.css`) |
+| El filtro del blog aparecía tarde y empujaba la lista | Se esconde con `<noscript>`, no con `hidden` hasta que carga JavaScript |
+| El índice del artículo venía abierto y se cerraba en el móvil | Se abre con JavaScript sólo en pantallas anchas |
+| 226 KB de HTML por página por el nombre en Houston | El nombre va en un archivo aparte que el navegador guarda: 75 KB por página |
+
+## SEO
+
+Títulos y descripciones únicos y sin cortarse, un solo H1, canónica con barra final, datos estructurados (LegalService, Person, WebSite,
+BreadcrumbList, Service, BlogPosting, FAQPage) sin AggregateRating ni Review, imagen de compartir en cada página, mapa del sitio con
+todas las páginas (y sin penal si se apaga), 404 de verdad y ninguna página huérfana: `npm run seo` sin fallos.
+
+## Textos
+
+| Prueba | Resultado |
+|---|---|
+| Palabras de cada servicio (450–800) | Entre 465 (penal) y 795 (laboral). Penal tenía 430: se añadió «¿Y si no hablo bien español?», comprobada en la LECrim |
+| Palabras de cada artículo (600–1.000) | Entre 676 y 817 |
+| Frases prohibidas, emojis, exclamaciones | Ninguna |
+| NIF | Sólo en aviso legal y privacidad |
+| Teléfono, WhatsApp, correo, dirección, Instagram | Iguales en todas partes y letra a letra como en el encargo (tel:+34657199517 ×95, wa.me/34657199517 ×74, correo ×40, Instagram ×30) |
+| Afirmaciones legales | Cada una con su artículo, enlace y fecha en `docs/fuentes-legales.md` |
