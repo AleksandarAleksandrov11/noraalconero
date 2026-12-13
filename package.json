@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/pendientes.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "seo": "node tests/seo.mjs",
     "pendientes": "node scripts/pendientes.mjs",
     "iconos": "node scripts/iconos.mjs",
     "fotos": "node scripts/fotos.mjs"

@@ -22,7 +22,7 @@ const ruta = [
 ];
 ---
 
-<Base titulo={seoTitulo} descripcion={descripcion} imagen={imagen ?? '/og/inicio.png'} datos={[migas(ruta)]}>
+<Base titulo={seoTitulo} descripcion={descripcion} imagen={imagen ?? `/og${url.replace(/\/$/, '')}.png`} datos={[migas(ruta)]}>
   <article class="lg">
     <header class="lg-cabeza contenedor rejilla">
       <div class="lg-cabeza__migas"><Migas items={ruta} /></div>
