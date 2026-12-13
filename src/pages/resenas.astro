@@ -9,7 +9,7 @@ import Migas from '../components/Migas.astro';
 import Estrellas from '../components/Estrellas.astro';
 import Flecha from '../components/Flecha.astro';
 import Cierre from '../components/inicio/Cierre.astro';
-import { resenas, type Resena } from '../data/resenas';
+import { resenas, parrafos, COPIADAS_EL, type Resena } from '../data/resenas';
 import { servicioPorSlug, urlServicio } from '../data/servicios';
 import { despacho } from '../config/despacho';
 import { migas } from '../lib/seo';
@@ -36,7 +36,10 @@ const serviciosConResena = [...new Set(resenas.map((r) => r.servicio).filter((s)
   .filter((s) => s !== undefined);
 const conFiltro = !pocas && serviciosConResena.length > 1;
 
-// Tamaño según lo larga que sea: las cortas, más grandes.
+const copiadas = fecha(COPIADAS_EL)!;
+const dia = Number(COPIADAS_EL.split('-')[2]);
+
+// Tamaño según lo larga que sea: las cortas, más grandes. En las largas, cada salto de línea es un párrafo; en las cortas, sólo un salto.
 const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media' : 'peq');
 ---
 
@@ -62,7 +65,9 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
               <p class="rs-gran__fuente t-acero">{r.fuente}</p>
             </div>
             <blockquote class="rs-gran__cita">
-              <p data-anima="lineas">{r.texto}</p>
+              {parrafos(r.texto).map((p) => (
+                <p data-anima="lineas">{p}</p>
+              ))}
             </blockquote>
             <figcaption class="rs-gran__pie t-peq">
               <span>{r.autor ?? 'Sin nombre'}</span>
@@ -105,7 +110,18 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
                 <figure>
                   {r.estrellas && <Estrellas n={r.estrellas} />}
                   <blockquote class="rs-tarjeta__cita">
-                    <p>{r.texto}</p>
+                    {tam(r.texto) === 'peq' ? (
+                      parrafos(r.texto).map((p) => <p>{p}</p>)
+                    ) : (
+                      <p>
+                        {parrafos(r.texto).map((l, i) => (
+                          <Fragment>
+                            {i > 0 && <br />}
+                            {l}
+                          </Fragment>
+                        ))}
+                      </p>
+                    )}
                   </blockquote>
                   <figcaption class="rs-tarjeta__pie t-mini">
                     <span>{r.autor ?? 'Sin nombre'}</span>
@@ -126,15 +142,19 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
     <div class="contenedor rejilla">
       <h2 id="titulo-origen" class="rs-origen__titulo">De dónde <em>salen</em></h2>
       <div class="rs-origen__texto">
-        <p>Son opiniones de clientes del despacho, copiadas tal cual. Al lado de cada una se dice dónde se publicó.</p>
-        <p>Antes de ponerla aquí, el despacho comprueba que esa persona es o ha sido cliente y le pide permiso.</p>
-        <p>Nadie recibe nada a cambio de una reseña.</p>
+        <p>
+          Son reseñas que clientes del despacho han dejado en su ficha de Google, copiadas tal cual el {dia} de {copiadas}. Sólo se pone el nombre
+          y la inicial del apellido.
+        </p>
+        <p>Es una selección. Todas las reseñas se pueden leer en la ficha de Google.</p>
+        <p>Antes de ponerla aquí, el despacho comprueba que esa persona es o ha sido cliente. Nadie recibe nada a cambio de una reseña.</p>
+        <p>Cada caso es distinto y un resultado anterior no garantiza otro.</p>
         {
           (despacho.google.ficha || despacho.google.dejarResena) && (
             <div class="botones rs-origen__botones">
               {despacho.google.ficha && (
                 <a class="boton boton--linea" href={despacho.google.ficha} target="_blank" rel="noopener">
-                  Ver en Google <Flecha />
+                  Ver todas en Google <Flecha />
                 </a>
               )}
               {despacho.google.dejarResena && (
@@ -198,12 +218,17 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
     text-wrap: pretty;
   }
 
-  .rs-gran__cita p::before {
+  .rs-gran__cita p:first-child::before {
     content: '«';
   }
 
-  .rs-gran__cita p::after {
+  .rs-gran__cita p:last-child::after {
     content: '»';
+  }
+
+  .rs-gran__cita p + p,
+  .rs-tarjeta__cita p + p {
+    margin-top: 0.6em;
   }
 
   .rs-gran__pie {

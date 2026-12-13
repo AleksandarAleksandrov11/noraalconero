@@ -2,9 +2,7 @@
 /** Una reseña real, muy grande. Si no hubiera ninguna, la sección no se pinta. */
 import Estrellas from '../Estrellas.astro';
 import Flecha from '../Flecha.astro';
-import { resenas } from '../../data/resenas';
-
-const r = resenas[0];
+import { resenaDestacada as r, parrafos } from '../../data/resenas';
 ---
 
 {
@@ -20,7 +18,9 @@ const r = resenas[0];
             <path pathLength="1" d="M106 12 C 80 22, 68 44, 72 70 C 74 82, 88 86, 96 78 C 104 70, 100 56, 88 54" />
           </svg>
           <blockquote class="rd__cita">
-            <p data-anima="lineas">{r.texto}</p>
+            {parrafos(r.texto).map((p) => (
+              <p data-anima="lineas">{p}</p>
+            ))}
           </blockquote>
           <figcaption class="rd__pie">
             {r.estrellas && <Estrellas n={r.estrellas} />}
