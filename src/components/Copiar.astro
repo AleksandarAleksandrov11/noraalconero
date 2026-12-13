@@ -7,7 +7,7 @@ interface Props {
 const { texto, que } = Astro.props;
 ---
 
-<button type="button" class="copiar" data-copiar-texto={texto} aria-label={`Copiar ${que}`}>
+<button type="button" class="copiar" data-copiar-texto={texto} aria-label={`Copiar ${que}`} data-con-js>
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <rect x="8.5" y="8.5" width="11" height="11" rx="1"></rect>
     <path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"></path>
@@ -26,12 +26,6 @@ const { texto, que } = Astro.props;
     color: var(--acero);
     border-radius: var(--radio);
     transition: color var(--t-corta) var(--ease);
-  }
-
-  @media (scripting: none) {
-    .copiar {
-      display: none;
-    }
   }
 
   .copiar:hover {

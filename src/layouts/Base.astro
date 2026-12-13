@@ -43,9 +43,10 @@ const ld = grafo([legalService(), sitioWeb(), ...datos]);
     <link rel="canonical" href={canonica} />
     {!indexar && <meta name="robots" content="noindex, nofollow" />}
 
-    <!-- Lo que sólo funciona con JavaScript (filtros, botón de borrar) se esconde si no lo hay.
+    <!-- Lo que sólo funciona con JavaScript (formulario, filtros, botón de borrar) se esconde si no lo hay,
+         y lo de repuesto (data-sin-js) aparece.
          Va así, y no oculto hasta que cargue el script, para que nada empuje al contenido al aparecer. -->
-    <noscript><style>[data-con-js] { display: none !important; }</style></noscript>
+    <noscript><style>[data-con-js] { display: none !important; } [data-sin-js] { display: block !important; }</style></noscript>
     <Font cssVariable="--font-titular" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-texto" preload={[{ weight: '400', style: 'normal' }]} />
 

@@ -19,7 +19,7 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
   <h2 id="cita-titulo" class="solo-lector">Pide cita en siete preguntas</h2>
 
   <!-- Con JavaScript -->
-  <div class="cita__app" data-cita>
+  <div class="cita__app" data-cita data-con-js>
     <div class="cita__barra">
       <button type="button" class="cita__atras" data-cita-atras hidden>
         <Flecha class="cita__atras-flecha" /> Atrás
@@ -223,7 +223,7 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
   </div>
 
   <!-- Sin JavaScript -->
-  <div class="cita__sin-js">
+  <div class="cita__sin-js" data-sin-js>
     <p class="t-sub">Pide cita por <em>WhatsApp</em>, por teléfono o por correo.</p>
     <div class="botones">
       <a class="boton" href={waGenerico}>WhatsApp <Flecha /></a>
@@ -242,19 +242,10 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
     position: relative;
   }
 
-  /* Con JavaScript se ve el formulario; sin él, los botones de siempre. */
-  .cita__app {
+  /* Con JavaScript se ve el formulario; sin él, los botones de siempre.
+     El cambio lo hace el <noscript> de Base.astro (data-con-js / data-sin-js), que vale en todos los navegadores. */
+  .cita__sin-js {
     display: none;
-  }
-
-  @media (scripting: enabled) {
-    .cita__app {
-      display: block;
-    }
-
-    .cita__sin-js {
-      display: none;
-    }
   }
 
   .cita__sin-js .botones {
