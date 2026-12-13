@@ -48,7 +48,8 @@ function iniciar(raiz: HTMLElement) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
   let estado: Estado = cargar() ?? { r: {}, pila: ['tema'] };
-  let abiertoFuera = false;
+  /** Por dónde ha salido la persona: así el aviso a la vuelta nombra el sitio correcto. */
+  let abiertoFuera: '' | 'whatsapp' | 'correo' = '';
   let ocupado = false;
   /** Entradas del historial creadas en esta visita: «Atrás» sólo usa el del navegador si son nuestras. */
   let empujadas = 0;
@@ -386,28 +387,49 @@ function iniciar(raiz: HTMLElement) {
     return false;
   }
 
-  function alSalir() {
-    abiertoFuera = true;
+  function alSalir(por: 'whatsapp' | 'correo') {
+    abiertoFuera = por;
     borrar();
   }
 
   whatsapp?.addEventListener('click', (e) => {
     if (!exigirPrivacidad(e)) return;
     actualizarEnlaces();
-    alSalir();
+    alSalir('whatsapp');
   });
 
   correo?.addEventListener('click', (e) => {
     if (!exigirPrivacidad(e)) return;
     actualizarEnlaces();
-    alSalir();
+    alSalir('correo');
   });
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && abiertoFuera && vuelta) {
-      vuelta.textContent = 'Sólo falta que pulses enviar en WhatsApp.';
+      vuelta.textContent =
+        abiertoFuera === 'correo'
+          ? 'Sólo falta que pulses enviar en tu correo.'
+          : 'Sólo falta que pulses enviar en WhatsApp.';
     }
   });
+
+  // Teclado del móvil: al abrirse encoge la zona visible. Si tapa el botón «Seguir»,
+  // se baja la página lo justo para que quede encima. Si no lo tapa, nada se mueve.
+  const vv = window.visualViewport;
+  if (vv) {
+    let marco = 0;
+    vv.addEventListener('resize', () => {
+      cancelAnimationFrame(marco);
+      marco = requestAnimationFrame(() => {
+        const activo = document.activeElement;
+        if (!(activo instanceof HTMLInputElement) || activo.type === 'checkbox' || !raiz.contains(activo)) return;
+        const boton = activo.closest('form')?.querySelector<HTMLElement>('.cita__seguir') ?? activo;
+        const abajo = boton.getBoundingClientRect().bottom;
+        const visible = vv.offsetTop + vv.height;
+        if (abajo > visible - 8) window.scrollBy({ top: abajo - visible + 16 });
+      });
+    });
+  }
 
   copiar?.addEventListener('click', async () => {
     let ok = false;
