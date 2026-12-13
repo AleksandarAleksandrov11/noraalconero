@@ -1,0 +1,225 @@
+---
+import Flecha from '../Flecha.astro';
+import { situaciones } from '../../data/situaciones';
+import { urlServicio } from '../../data/servicios';
+---
+
+<section class="qtp seccion fondo-perla" aria-labelledby="titulo-qtp" data-qtp>
+  <div class="contenedor">
+    <div class="qtp__cabeza">
+      <h2 id="titulo-qtp" class="titular t-seccion">¿Qué te <em>pasa?</em></h2>
+      <p class="qtp__ayuda t-acero">Elige lo que más se parezca. Te contamos por dónde empezar.</p>
+    </div>
+
+    <div class="qtp__lista" data-qtp-lista>
+      {
+        situaciones.map((s, i) => (
+          <details class="qtp__fila" name="que-te-pasa" data-qtp-fila>
+            <summary class="qtp__frase">
+              <span class="qtp__texto">«{s.frase}»</span>
+              <span class="qtp__signo" aria-hidden="true" />
+            </summary>
+            <div class="qtp__respuesta">
+              <p>{s.respuesta}</p>
+              <a class="enlace qtp__enlace" href={urlServicio(s.servicio)}>
+                {s.enlace} <Flecha />
+              </a>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .qtp__cabeza {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .qtp__ayuda {
+    max-width: 34ch;
+  }
+
+  @media (min-width: 900px) {
+    .qtp__cabeza {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+
+  .qtp__lista {
+    border-top: 1px solid var(--plata);
+  }
+
+  .qtp__fila {
+    position: relative;
+    border-bottom: 1px solid var(--plata);
+  }
+
+  .qtp__frase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: clamp(1rem, 2.2vw, 1.75rem);
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--f-titular);
+    font-size: clamp(1.75rem, 1rem + 3.4vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    transition: color var(--t-corta) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .qtp__frase::-webkit-details-marker {
+    display: none;
+  }
+
+  .qtp__frase:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .qtp__texto {
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  /* Más y menos dibujados en trazo */
+  .qtp__signo {
+    position: relative;
+    flex: none;
+    width: clamp(1.25rem, 2vw, 1.75rem);
+    height: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .qtp__signo::before,
+  .qtp__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--t-media) var(--ease);
+  }
+
+  .qtp__signo::after {
+    transform: rotate(90deg);
+  }
+
+  .qtp__fila[open] .qtp__signo::after {
+    transform: rotate(0deg) scaleX(0);
+  }
+
+  .qtp__fila[open] .qtp__texto {
+    font-style: italic;
+  }
+
+  .qtp__respuesta {
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    max-width: 44ch;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .qtp__fila[open] .qtp__respuesta {
+    animation: qtp-abre var(--t-media) var(--ease) both;
+  }
+
+  @keyframes qtp-abre {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  .qtp__enlace {
+    justify-self: start;
+    font-weight: 500;
+  }
+
+  /* Al pasar el ratón por la lista, las demás filas se apartan a gris */
+  @media (hover: hover) and (pointer: fine) {
+    .qtp__lista:hover .qtp__frase {
+      color: var(--acero);
+    }
+
+    .qtp__lista:hover .qtp__fila:hover .qtp__frase,
+    .qtp__fila[open] .qtp__frase {
+      color: var(--tinta);
+    }
+  }
+
+  /* Ordenador: la respuesta se abre al lado de la frase */
+  @media (min-width: 1100px) {
+    .qtp__frase {
+      padding-right: 46%;
+    }
+
+    .qtp__signo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .qtp__respuesta {
+      position: absolute;
+      top: 50%;
+      left: 58%;
+      right: 4.5rem;
+      transform: translateY(-50%);
+      padding: 0;
+      max-width: 40ch;
+    }
+
+    .qtp__fila[open] .qtp__respuesta {
+      animation-name: qtp-abre-lado;
+    }
+
+    @keyframes qtp-abre-lado {
+      from {
+        opacity: 0;
+        transform: translate(-1rem, -50%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(0, -50%);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qtp__fila[open] .qtp__respuesta {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Ordenador con ratón: pasar por encima abre la respuesta (las demás se cierran).
+  const lista = document.querySelector<HTMLElement>('[data-qtp-lista]');
+  const raton = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)');
+  if (lista) {
+    const filas = [...lista.querySelectorAll<HTMLDetailsElement>('[data-qtp-fila]')];
+    let t: number | undefined;
+    filas.forEach((fila) => {
+      fila.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !raton.matches) return;
+        window.clearTimeout(t);
+        t = window.setTimeout(() => {
+          filas.forEach((f) => {
+            if (f !== fila) f.open = false;
+          });
+          fila.open = true;
+        }, 90);
+      });
+    });
+    lista.addEventListener('pointerleave', () => window.clearTimeout(t));
+  }
+</script>

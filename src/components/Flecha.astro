@@ -1,0 +1,13 @@
+---
+/** Flecha de trazo fino. `dibujar`: se traza al pasar el ratón por el padre (.con-flecha). */
+interface Props {
+  class?: string;
+  dibujar?: boolean;
+}
+const { class: clase = '', dibujar = false, ...resto } = Astro.props;
+---
+
+<svg class:list={['flecha', { 'flecha--dibujar': dibujar }, clase]} viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...resto}>
+  <path pathLength="1" d="M3 12h17.5"></path>
+  <path pathLength="1" d="M14 5.5l6.5 6.5-6.5 6.5"></path>
+</svg>

@@ -1,0 +1,302 @@
+---
+import Monograma from './Monograma.astro';
+import Nombre from './Nombre.astro';
+import Flecha from './Flecha.astro';
+import { despacho, horarioFilas, mapa, correoHref, whatsappCon, MENSAJE_WEB } from '../config/despacho';
+import { serviciosDestacados, urlServicio } from '../data/servicios';
+
+const anio = new Date().getFullYear();
+const d = despacho.direccion;
+const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MENSAJE_WEB}`);
+const redes = [
+  { nombre: 'Instagram', url: despacho.redes.instagram },
+  { nombre: 'Facebook', url: despacho.redes.facebook },
+  { nombre: 'YouTube', url: despacho.redes.youtube },
+  { nombre: 'LinkedIn', url: despacho.redes.linkedin },
+].filter((r): r is { nombre: string; url: string } => Boolean(r.url));
+---
+
+<footer class="pie oscuro" data-tono="oscuro" data-pie>
+  <div class="pie__fondo" aria-hidden="true">
+    <Monograma id="mono-pie" dibujar class="pie__mono" />
+  </div>
+
+  <div class="contenedor pie__dentro">
+    <div class="pie__llamada">
+      <p class="titular pie__frase">El primer paso<br /> es <em>contarlo.</em></p>
+      <a class="boton pie__boton" href="/contacto/#cita">Pedir cita <Flecha /></a>
+    </div>
+
+    <div class="pie__rejilla">
+      <section class="pie__bloque" aria-labelledby="pie-despacho">
+        <h2 class="pie__titulo" id="pie-despacho">El despacho</h2>
+        <address>
+          {d.calle}<br />
+          {d.cp} {d.localidad} ({d.provincia})
+        </address>
+        <a class="enlace-sutil pie__enlace" href={mapa.comoLlegar} data-como-llegar rel="noopener" target="_blank">
+          Cómo llegar<span class="solo-lector"> (se abre en otra pestaña)</span>
+        </a>
+      </section>
+
+      <section class="pie__bloque" aria-labelledby="pie-contacto">
+        <h2 class="pie__titulo" id="pie-contacto">Contacto</h2>
+        <ul role="list">
+          <li><a class="enlace-sutil pie__enlace" href={despacho.telefono.href}>{despacho.telefono.visible}</a></li>
+          <li><a class="enlace-sutil pie__enlace" href={waCita}>WhatsApp para citas</a></li>
+          <li><a class="enlace-sutil pie__enlace pie__correo" href={correoHref}>{despacho.correo}</a></li>
+        </ul>
+        <p class="t-mini pie__nota">Teléfono y WhatsApp, sólo para citas. Lo urgente, por correo.</p>
+      </section>
+
+      <section class="pie__bloque" aria-labelledby="pie-horario">
+        <h2 class="pie__titulo" id="pie-horario">Horario</h2>
+        <dl class="pie__horario">
+          {
+            horarioFilas.map((f) => (
+              <div>
+                <dt>{f.dias}</dt>
+                <dd class="cifras">
+                  {f.manana === 'Cerrado' ? (
+                    'Cerrado'
+                  ) : (
+                    <>
+                      <span>{f.manana}</span>
+                      {f.tarde !== 'Cerrado' && <span>{f.tarde}</span>}
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <nav class="pie__bloque pie__bloque--servicios" aria-labelledby="pie-servicios">
+        <h2 class="pie__titulo" id="pie-servicios">Servicios</h2>
+        <ul role="list" class="pie__servicios">
+          {
+            serviciosDestacados.map((s) => (
+              <li>
+                <a class="enlace-sutil pie__enlace" href={urlServicio(s.slug)}>
+                  {s.nombre}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="pie__bloque" aria-labelledby="pie-paginas">
+        <h2 class="pie__titulo" id="pie-paginas">Páginas</h2>
+        <ul role="list">
+          <li><a class="enlace-sutil pie__enlace" href="/nora/">Nora</a></li>
+          <li><a class="enlace-sutil pie__enlace" href="/resenas/">Reseñas</a></li>
+          <li><a class="enlace-sutil pie__enlace" href="/blog/">Blog</a></li>
+          <li><a class="enlace-sutil pie__enlace" href="/contacto/">Contacto</a></li>
+        </ul>
+        {
+          redes.length > 0 && (
+            <ul role="list" class="pie__redes">
+              {redes.map((r) => (
+                <li>
+                  <a class="enlace-sutil pie__enlace" href={r.url} rel="noopener me" target="_blank">
+                    {r.nombre}
+                    <span class="solo-lector"> (se abre en otra pestaña)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </nav>
+    </div>
+
+    <div class="pie__firma">
+      <Nombre class="pie__nombre" />
+      <div class="pie__legal">
+        <p class="t-mini">© <span data-anio>{anio}</span> {despacho.nombre}</p>
+        <ul role="list" class="pie__legales t-mini">
+          <li><a class="enlace-sutil" href="/aviso-legal/">Aviso legal</a></li>
+          <li><a class="enlace-sutil" href="/privacidad/">Privacidad</a></li>
+          <li><a class="enlace-sutil" href="/cookies/">Cookies</a></li>
+          <li><a class="enlace-sutil" href="/accesibilidad/">Accesibilidad</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--seccion);
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  }
+
+  .pie__fondo {
+    position: absolute;
+    inset: auto -12vw -6vw auto;
+    width: max(110vw, 760px);
+    color: var(--blanco);
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  @media (min-width: 900px) {
+    .pie__fondo {
+      inset: 4% -6% auto auto;
+      width: 78vw;
+    }
+  }
+
+  .pie__dentro {
+    position: relative;
+  }
+
+  .pie__llamada {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .pie__frase {
+    font-size: var(--fs-h2);
+    max-width: 14ch;
+  }
+
+  .pie__rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem var(--hueco);
+    padding-block: clamp(3rem, 5vw, 5rem);
+  }
+
+  @media (min-width: 760px) {
+    .pie__rejilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pie__bloque:nth-child(2) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1180px) {
+    .pie__rejilla {
+      grid-template-columns: 1fr minmax(max-content, 1.35fr) 0.9fr 1fr 0.7fr;
+    }
+
+    .pie__bloque:nth-child(2) {
+      grid-column: auto;
+    }
+  }
+
+  .pie__bloque {
+    font-size: var(--fs-peq);
+    line-height: 1.6;
+    min-width: 0;
+  }
+
+  @media (max-width: 759px) {
+    .pie__bloque:nth-child(-n + 2) {
+      grid-column: 1 / -1;
+    }
+
+    .pie__bloque--servicios {
+      grid-row: span 2;
+    }
+  }
+
+  .pie__titulo {
+    font-family: var(--f-texto);
+    font-size: var(--fs-mini);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--plata);
+    margin-bottom: 0.9rem;
+  }
+
+  address {
+    font-style: normal;
+    padding-top: 0.35rem;
+  }
+
+  .pie__enlace {
+    display: inline-block;
+    padding-block: 0.35rem;
+    text-decoration: none;
+  }
+
+  .pie__correo {
+    overflow-wrap: anywhere;
+  }
+
+  .pie__nota {
+    margin-top: 0.75rem;
+    color: var(--plata);
+    max-width: 30ch;
+  }
+
+  .pie__horario div {
+    padding-block: 0.25rem;
+  }
+
+  .pie__horario dt {
+    color: var(--plata);
+  }
+
+  .pie__horario dd span {
+    display: block;
+  }
+
+  .pie__redes {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .pie__firma {
+    padding-top: 2.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .pie__nombre {
+    width: min(100%, 64rem);
+  }
+
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    color: var(--plata);
+  }
+
+  .pie__legales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem clamp(1rem, 2vw, 1.5rem);
+  }
+
+  @media (max-width: 519px) {
+    .pie__legales {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      column-gap: 2.5rem;
+    }
+  }
+
+  .pie__legales a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    text-decoration: none;
+  }
+</style>

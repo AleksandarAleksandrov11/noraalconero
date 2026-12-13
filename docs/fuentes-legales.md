@@ -1,0 +1,118 @@
+# Fuentes legales
+
+Cada afirmación legal de la web, con el artículo, el enlace al texto consolidado del BOE y la fecha en que se comprobó.
+Todas se abrieron en boe.es el **13-12-2026**. Si una norma cambia, se corrige aquí y en el texto que la usa.
+
+Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la jurisdicción social), LGSS (Ley General de la Seguridad Social), CC (Código Civil), LEC (Ley de Enjuiciamiento Civil), LECrim (Ley de Enjuiciamiento Criminal).
+
+## Trabajo y despidos
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| Para reclamar un despido hay 20 días hábiles; no cuentan sábados, domingos ni festivos | Art. 59.4 ET (renumerado el 19-11-2026; antes 59.3) y art. 103.1 LRJS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a59 · https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a103 | 13-12-2026 |
+| La papeleta de conciliación suspende el plazo (no lo pone a cero); se reanuda al día siguiente del acto o a los 15 días hábiles si no se celebra | Art. 65.1 LRJS | https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a65 | 13-12-2026 |
+| La carta de despido disciplinario va por escrito, con los hechos y la fecha de efectos | Art. 55.1 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a55 | 13-12-2026 |
+| Despido improcedente: 33 días por año, máximo 24 mensualidades | Art. 56.1 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a56 | 13-12-2026 |
+| Por lo trabajado antes del 12-2-2012, 45 días por año | Disposición transitoria undécima ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#dtundecima | 13-12-2026 |
+| Despido nulo de la trabajadora embarazada, salvo procedencia por motivos ajenos al embarazo | Art. 55.5.b ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a55 | 13-12-2026 |
+| Despido nulo: readmisión y salarios dejados de percibir | Art. 55.6 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a55 | 13-12-2026 |
+| Nadie puede ser discriminado por enfermedad o condición de salud (base para la nulidad del despido por estar enfermo) | Art. 2.1 Ley 15/2022 | https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589#a2 | 13-12-2026 |
+| Puedes pedir la extinción del contrato si no te pagan o te pagan tarde de forma continuada; se cobra la indemnización del despido improcedente. Hay retraso si se superan 15 días; la causa existe si se deben tres mensualidades en un año o hay retrasos durante seis meses | Art. 50.1.b y 50.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a50 | 13-12-2026 |
+| Interés por mora en el salario: 10 % de lo adeudado | Art. 29.3 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a29 | 13-12-2026 |
+| Reclamar salarios: un año desde que se pudieron exigir | Art. 59.1 y 59.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a59 | 13-12-2026 |
+| FOGASA paga salarios pendientes por insolvencia o concurso de la empresa | Art. 33.1 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a33 | 13-12-2026 |
+| Vacaciones: se fijan de común acuerdo | Art. 38.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38 | 13-12-2026 |
+| Fechas de vacaciones con dos meses de antelación | Art. 38.3 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38 | 13-12-2026 |
+| Si la empresa no te da trabajo por causa suya, cobras igual y no recuperas horas | Art. 30 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a30 | 13-12-2026 |
+| Horas extra voluntarias salvo pacto en convenio o contrato | Art. 35.4 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a35 | 13-12-2026 |
+| Horas extra obligatorias por urgencia extraordinaria (siniestros y daños) | Art. 35.3 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a35 | 13-12-2026 |
+| Pasar a tiempo parcial es siempre voluntario | Art. 12.4.e ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a12 | 13-12-2026 |
+| Registro diario de jornada obligatorio | Art. 34.9 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 | 13-12-2026 |
+| Distribución irregular: preaviso mínimo de 5 días | Art. 34.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34 | 13-12-2026 |
+| Modificación sustancial: notificación con 15 días | Art. 41.3 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a41 | 13-12-2026 |
+| Derecho a la desconexión digital | Art. 20 bis ET y art. 88 LOPDGDD | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a20bis · https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a88 | 13-12-2026 (ET); LOPDGDD citada por el encargo |
+
+## Baja, incapacidad y accidentes
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| La baja (incapacidad temporal) dura como máximo 365 días, prorrogables 180 | Art. 169.1.a LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a169 | 13-12-2026 |
+| El subsidio se extingue a los 545 días; la calificación de la incapacidad permanente puede retrasarse sin superar 730 días | Art. 174.1 y 174.2 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a174 | 13-12-2026 |
+| Pasados 365 días, sólo el INSS da el alta | Art. 170.2 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a170 | 13-12-2026 |
+| Contra el alta del INSS tras 365 días: disconformidad en 4 días naturales ante la inspección médica del servicio público de salud | Art. 170.3 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a170 | 13-12-2026 |
+| Grados: parcial, total, absoluta y gran incapacidad | Art. 194.1 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a194 | 13-12-2026 |
+| Reclamación previa ante el INSS en 30 días; respuesta en 45 días o se entiende denegada; demanda en 30 días | Art. 71.2, 71.5 y 71.6 LRJS | https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a71 | 13-12-2026 |
+| Otras altas médicas: reclamación previa en 11 días | Art. 71.2 LRJS | https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a71 | 13-12-2026 |
+| Accidente de trabajo: lesión con ocasión o por consecuencia del trabajo; incluye ir y volver del trabajo | Art. 156.1 y 156.2.a LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a156 | 13-12-2026 |
+| Lesiones en tiempo y lugar de trabajo: se presumen accidente de trabajo salvo prueba en contra | Art. 156.3 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a156 | 13-12-2026 |
+| Enfermedad profesional: la del cuadro oficial | Art. 157 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a157 | 13-12-2026 |
+| Recargo del 30 al 50 % por falta de medidas de seguridad; lo paga la empresa y no se puede asegurar | Art. 164.1 y 164.2 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a164 | 13-12-2026 |
+
+## Extranjería y nacionalidad
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| Cinco arraigos: segunda oportunidad, sociolaboral, social, socioformativo y familiar | Art. 125.1 RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099#a1-38 | 13-12-2026 |
+| Duran un año, salvo el familiar (cinco) | Art. 125.2 RD 1155/2024 | ídem | 13-12-2026 |
+| Dos años seguidos en España, salvo el familiar | Art. 126.b RD 1155/2024 | ídem | 13-12-2026 |
+| Sociolaboral: contrato(s) con al menos el salario mínimo y 20 horas semanales | Art. 127.b RD 1155/2024 | ídem | 13-12-2026 |
+| Arraigo familiar: sólo progenitores de ciudadanos de otro país de la UE, EEE o Suiza | Preámbulo y art. 127.e RD 1155/2024 | ídem | 13-12-2026 |
+| Padre, madre o tutor de menor español: autorización de familiar de persona con nacionalidad española | Art. 94.1.f RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
+| Cónyuge y pareja de español (estable: 12 meses de convivencia, salvo hijos en común) | Art. 94.1.a–c RD 1155/2024 | ídem | 13-12-2026 |
+| La residencia por arraigo permite trabajar; el socioformativo, sólo por cuenta ajena y hasta 30 horas | Art. 131 RD 1155/2024 | ídem | 13-12-2026 |
+| Antecedentes penales de los países de los últimos cinco años | Art. 126.d y 130.2 RD 1155/2024 | ídem | 13-12-2026 |
+| La regularización extraordinaria de 2026 está cerrada (30-6-2026): no se anuncia | Dato del encargo | — | no se publica |
+| Nacionalidad por residencia: 10 años; 5 refugiados; 2 iberoamericanos, Andorra, Filipinas, Guinea Ecuatorial, Portugal y sefardíes; 1 año en casos como nacer en España o llevar un año casado con español | Art. 22.1 y 22.2 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a22 | 13-12-2026 |
+| Residencia legal, continuada e inmediatamente anterior | Art. 22.3 CC | ídem | 13-12-2026 |
+| Buena conducta cívica y suficiente integración | Art. 22.4 CC | ídem | 13-12-2026 |
+| Exámenes DELE A2 y CCSE del Instituto Cervantes; exentos del DELE los nacionales de países hispanohablantes; exentos los menores de 18 | Disp. final 7.ª.3 Ley 19/2015 y art. 6 RD 1004/2015 | https://www.boe.es/buscar/act.php?id=BOE-A-2015-7851 · https://www.boe.es/buscar/act.php?id=BOE-A-2015-12047 | 13-12-2026 |
+| Tasa de 100 euros | Disp. final 7.ª.4 Ley 19/2015 | https://www.boe.es/buscar/act.php?id=BOE-A-2015-7851 | 13-12-2026 (no se publica la cifra, puede cambiar) |
+| Plazo para resolver: un año; sin respuesta, se entiende denegada | Art. 11.3 RD 1004/2015 | https://www.boe.es/buscar/act.php?id=BOE-A-2015-12047 | 13-12-2026 |
+| Concedida, caduca si no se jura en 180 días | Art. 21.4 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a21 | 13-12-2026 |
+| Contra la denegación, vía contencioso-administrativa | Art. 22.5 CC | ídem | 13-12-2026 |
+
+## Herencias y civil
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| Aceptar pura y simplemente: respondes de las deudas también con tus bienes | Art. 1003 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1003 | 13-12-2026 |
+| Aceptación a beneficio de inventario, y pedir inventario antes de decidir | Art. 1010 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1010 | 13-12-2026 |
+| La renuncia a la herencia se hace ante notario | Art. 1008 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1008 | 13-12-2026 |
+| Nadie está obligado a seguir en una copropiedad | Art. 400 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a400 | 13-12-2026 |
+| Ningún coheredero está obligado a seguir en la indivisión | Art. 1051 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1051 | 13-12-2026 |
+| Antes de demandar en lo civil hay que intentar un acuerdo (medio adecuado de solución de controversias), también en el monitorio y en los procesos de familia; excepciones tasadas | Art. 5 LO 1/2025 | https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#a5 | 13-12-2026 |
+| Impuesto de Sucesiones: seis meses desde el fallecimiento | Art. 67.1.a RD 1629/1991 | https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678#a67 | 13-12-2026 |
+| Castilla y León: bonificación del 99 % para cónyuge, descendientes y ascendientes en herencias | Decreto Legislativo 1/2013 de Castilla y León (consolidado en boe.es) | https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254 | 13-12-2026 |
+| Bizkaia tiene su propia norma foral: no se da plazo concreto en la web, sólo se avisa de que es distinto | — | — | no comprobado en BOE: no se publica cifra |
+| Deuda dineraria de cualquier importe con documento: proceso monitorio | Art. 812.1 LEC | https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a812 | 13-12-2026 |
+| La petición inicial del monitorio no necesita abogado ni procurador | Art. 814.2 LEC | https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a814 | 13-12-2026 |
+| Requerimiento al deudor: 20 días para pagar u oponerse | Art. 815.1 LEC | https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a815 | 13-12-2026 |
+| Acciones personales sin plazo especial: 5 años | Art. 1964.2 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1964 | 13-12-2026 |
+| Daños por culpa o negligencia: obligación de reparar; un año para reclamar desde que lo supo el perjudicado | Art. 1902 y 1968.2 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1902 | 13-12-2026 |
+
+## Divorcios y familia
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| Divorcio: a partir de tres meses de matrimonio, a petición de uno o de los dos | Art. 86 y 81 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a86 | 13-12-2026 |
+| Sin hijos menores (ni mayores con medidas de apoyo), divorcio de mutuo acuerdo ante notario o letrado de la Administración de Justicia, con abogado | Art. 87 y 82 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a87 | 13-12-2026 |
+| Contenido del convenio regulador: hijos, vivienda, cargas y alimentos, régimen económico, pensión compensatoria, animales de compañía | Art. 90.1 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a90 | 13-12-2026 |
+| Custodia compartida si la piden ambos o la acuerdan; el juez oye a los menores con suficiente juicio | Art. 92 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a92 | 13-12-2026 |
+| Alimentos de los hijos según necesidades y medios | Art. 93 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a93 | 13-12-2026 |
+| Vivienda familiar: a falta de acuerdo, para los hijos menores y el progenitor con quien conviven | Art. 96.1 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a96 | 13-12-2026 |
+| Pensión compensatoria por desequilibrio económico | Art. 97 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a97 | 13-12-2026 |
+| Modificar medidas cuando cambian sustancialmente las circunstancias | Art. 775 LEC | https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a775 | 13-12-2026 |
+
+## Penal
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| La persona detenida tiene derecho a designar abogado y a ser asistida sin demora; a ser informada por escrito y en una lengua que comprenda | Art. 520.2 LECrim | https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036#a520 | 13-12-2026 |
+
+## Páginas legales de la web
+
+| Afirmación | Norma | Enlace | Comprobado |
+|---|---|---|---|
+| Datos obligatorios del prestador (titular, NIF, contacto, colegio, número de colegiada, título, normas profesionales) | Art. 10 Ley 34/2002 (LSSI) | https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10 | ver docs/revision.md |
+| Protección de datos | RGPD (Reglamento UE 2016/679) y LOPDGDD | https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807 · https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673 | ver docs/revision.md |
+| Cookies: consentimiento para las no necesarias | Art. 22.2 LSSI | https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22 | ver docs/revision.md |

@@ -1,0 +1,52 @@
+---
+import { despacho } from '../config/despacho';
+---
+
+<div class="barra-movil" data-barra-movil aria-hidden="true">
+  <a class="barra-movil__llamar" href={despacho.telefono.href} tabindex="-1">Llamar</a>
+  <a class="boton barra-movil__cita" href="/contacto/#cita" tabindex="-1">Pedir cita</a>
+</div>
+
+<style>
+  .barra-movil {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 0.5rem;
+    padding: 0.6rem var(--margen) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--blanco);
+    border-top: 1px solid var(--gris);
+    transform: translateY(110%);
+    transition: transform var(--t-media) var(--ease);
+  }
+
+  .barra-movil.is-visible {
+    transform: translateY(0);
+  }
+
+  .barra-movil a {
+    min-height: 3rem;
+  }
+
+  .barra-movil__llamar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--tinta);
+    border-radius: var(--radio);
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--tinta);
+  }
+
+  @media (min-width: 960px) {
+    .barra-movil {
+      display: none;
+    }
+  }
+</style>

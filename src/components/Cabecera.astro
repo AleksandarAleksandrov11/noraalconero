@@ -1,0 +1,568 @@
+---
+import Monograma from './Monograma.astro';
+import Nombre from './Nombre.astro';
+import Flecha from './Flecha.astro';
+import { serviciosDestacados, grupos, urlServicio } from '../data/servicios';
+import { despacho, horarioFilas, whatsappCon, MENSAJE_WEB } from '../config/despacho';
+
+const ruta = Astro.url.pathname;
+const activo = (base: string) => (ruta === base || (base !== '/' && ruta.startsWith(base)) ? 'page' : undefined);
+const enlaces = [
+  { url: '/nora/', texto: 'Nora' },
+  { url: '/resenas/', texto: 'Reseñas' },
+  { url: '/blog/', texto: 'Blog' },
+  { url: '/contacto/', texto: 'Contacto' },
+];
+const porGrupo = grupos.map((g) => ({ grupo: g, items: serviciosDestacados.filter((s) => s.grupo === g) }));
+const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MENSAJE_WEB}`);
+---
+
+<header class="cabecera" data-cabecera>
+  <div class="cabecera__fondo" aria-hidden="true"></div>
+  <div class="cabecera__barra contenedor">
+    <a class="cabecera__logo" href="/" aria-label="Nora Alconero & Asociados, ir al inicio">
+      <Monograma id="logo-cabecera" class="cabecera__mono" />
+      <Nombre class="cabecera__nombre" decorativo />
+    </a>
+
+    <nav class="cabecera__nav" aria-label="Principal">
+      <ul role="list" class="cabecera__lista">
+        <li class="cabecera__item cabecera__item--servicios" data-servicios>
+          <a class="enlace cabecera__enlace" href="/servicios/" aria-current={activo('/servicios/')}>Servicios</a>
+          <button
+            class="cabecera__abrir"
+            type="button"
+            aria-expanded="false"
+            aria-controls="panel-servicios"
+            data-servicios-boton
+          >
+            <span class="solo-lector">Ver las áreas</span>
+            <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"></path></svg>
+          </button>
+          <div class="panel" id="panel-servicios" data-servicios-panel hidden>
+            <div class="panel__dentro contenedor">
+              {
+                porGrupo.map(({ grupo, items }) => (
+                  <div class="panel__grupo">
+                    <p class="panel__titulo t-mini">{grupo}</p>
+                    <ul role="list">
+                      {items.map((s) => (
+                        <li>
+                          <a class="panel__enlace" href={urlServicio(s.slug)} aria-current={activo(urlServicio(s.slug))}>
+                            {s.nombre}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+              <a class="enlace panel__todos" href="/servicios/">Todos los servicios <Flecha /></a>
+            </div>
+          </div>
+        </li>
+        {
+          enlaces.map((e) => (
+            <li class="cabecera__item">
+              <a class="enlace cabecera__enlace" href={e.url} aria-current={activo(e.url)}>
+                {e.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="boton cabecera__cita" href="/contacto/#cita">Pedir cita</a>
+
+    <button class="cabecera__menu" type="button" aria-haspopup="dialog" aria-controls="menu-movil" data-menu-abrir>
+      <span class="cabecera__menu-texto">Menú</span>
+      <span class="cabecera__menu-icono" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <div class="cabecera__progreso" aria-hidden="true"><span data-progreso></span></div>
+</header>
+
+<dialog class="menu-movil" id="menu-movil" aria-label="Menú" data-menu>
+  <div class="menu-movil__dentro">
+    <div class="menu-movil__barra">
+      <a class="cabecera__logo" href="/" aria-label="Nora Alconero & Asociados, ir al inicio">
+        <Monograma id="logo-menu" class="cabecera__mono" />
+      </a>
+      <button class="menu-movil__cerrar" type="button" data-menu-cerrar>
+        <span>Cerrar</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4 4 16"></path></svg>
+      </button>
+    </div>
+    <nav aria-label="Menú del móvil">
+      <ul role="list" class="menu-movil__lista">
+        <li><a href="/servicios/" aria-current={activo('/servicios/')}>Servicios</a></li>
+        {
+          enlaces.map((e) => (
+            <li>
+              <a href={e.url} aria-current={activo(e.url)}>
+                {e.texto}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/contacto/#cita" class="menu-movil__cita">Pedir cita <Flecha /></a></li>
+      </ul>
+    </nav>
+    <div class="menu-movil__pie">
+      <ul role="list" class="menu-movil__contacto">
+        <li><a href={despacho.telefono.href}>Llamar · {despacho.telefono.visible}</a></li>
+        <li><a href={waCita}>WhatsApp para citas</a></li>
+      </ul>
+      <dl class="menu-movil__horario t-peq">
+        {
+          horarioFilas.slice(0, 2).map((f) => (
+            <div>
+              <dt>{f.dias}</dt>
+              <dd>{f.tarde === 'Cerrado' ? f.manana : `${f.manana} y ${f.tarde}`}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  .cabecera {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--cabecera);
+    color: var(--tinta);
+    transition:
+      transform var(--t-media) var(--ease),
+      color var(--t-corta) var(--ease);
+    view-transition-name: cabecera;
+  }
+
+  .cabecera__fondo {
+    position: absolute;
+    inset: 0;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--gris);
+    opacity: 0;
+    transition: opacity var(--t-media) var(--ease);
+  }
+
+  .cabecera__barra {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2.5rem);
+    transform: translateY(0.6rem);
+    transition: transform var(--t-media) var(--ease);
+  }
+
+  .cabecera.is-plegada .cabecera__fondo,
+  .cabecera:has([data-servicios-boton][aria-expanded='true']) .cabecera__fondo {
+    opacity: 1;
+  }
+
+  .cabecera.is-plegada .cabecera__barra {
+    transform: translateY(0);
+  }
+
+  .cabecera.is-oculta {
+    transform: translateY(-105%);
+  }
+
+  .cabecera.is-oscura {
+    color: var(--blanco);
+  }
+
+  .cabecera.is-oscura .cabecera__fondo {
+    background: var(--tinta);
+    border-color: var(--carbon);
+  }
+
+  .cabecera.is-oscura .boton {
+    --b-fondo: var(--blanco);
+    --b-texto: var(--tinta);
+    --b-relleno: var(--gris);
+    --b-borde: var(--blanco);
+  }
+
+  .cabecera.is-oscura :focus-visible {
+    outline-color: var(--blanco);
+  }
+
+  .cabecera__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: inherit;
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 44px;
+  }
+
+  .cabecera__mono {
+    width: 3.1rem;
+    flex: none;
+  }
+
+  .cabecera__nombre {
+    width: 12.5rem;
+    display: none;
+  }
+
+  @media (min-width: 1180px) {
+    .cabecera__nombre {
+      display: block;
+    }
+  }
+
+  .cabecera__nav {
+    display: none;
+  }
+
+  .cabecera__lista {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2.25rem);
+  }
+
+  .cabecera__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .cabecera__enlace {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .cabecera__enlace::after {
+    transform: scaleX(0);
+  }
+
+  .cabecera__abrir {
+    width: 44px;
+    height: 44px;
+    margin-left: -0.4rem;
+    margin-right: -0.9rem;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radio);
+  }
+
+  .cabecera__abrir svg {
+    width: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    transition: transform var(--t-corta) var(--ease);
+  }
+
+  .cabecera__abrir[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .cabecera__cita {
+    display: none;
+    min-height: 2.9rem;
+    padding: 0.7em 1.3em;
+    font-size: 0.9375rem;
+  }
+
+  .cabecera__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .cabecera__menu-icono {
+    width: 1.6rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .cabecera__menu-icono span {
+    display: block;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .cabecera__menu-icono span:last-child {
+    width: 62%;
+    justify-self: end;
+  }
+
+  @media (min-width: 960px) {
+    .cabecera__nav,
+    .cabecera__cita {
+      display: flex;
+    }
+
+    .cabecera__menu {
+      display: none;
+    }
+  }
+
+  /* Progreso de lectura: sale del trazo del logo */
+  .cabecera__progreso {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .cabecera__progreso span {
+    position: absolute;
+    left: var(--margen);
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  /* Panel de servicios */
+  .panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--cabecera);
+    background: var(--blanco);
+    color: var(--tinta);
+    border-bottom: 1px solid var(--gris);
+    border-top: 1px solid var(--gris);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    animation: panel-entra var(--t-media) var(--ease);
+  }
+
+  .cabecera.is-plegada .panel {
+    top: var(--cabecera);
+  }
+
+  .panel__dentro {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--hueco);
+    align-items: start;
+  }
+
+  .panel__titulo {
+    color: var(--acero);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--gris);
+  }
+
+  .panel__enlace {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-family: var(--f-titular);
+    font-size: clamp(1.5rem, 1rem + 1vw, 2.125rem);
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color var(--t-corta) var(--ease);
+  }
+
+  .panel ul:hover .panel__enlace {
+    color: var(--acero);
+  }
+
+  .panel ul .panel__enlace:hover,
+  .panel ul .panel__enlace:focus-visible {
+    color: var(--tinta);
+  }
+
+  .panel__enlace[aria-current='page'] {
+    font-style: italic;
+  }
+
+  .panel__todos {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 1rem;
+    font-size: var(--fs-peq);
+    font-weight: 500;
+  }
+
+  @keyframes panel-entra {
+    from {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  /* Menú del móvil */
+  .menu-movil {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--blanco);
+    color: var(--tinta);
+    overscroll-behavior: contain;
+  }
+
+  .menu-movil::backdrop {
+    background: transparent;
+  }
+
+  .menu-movil[open] {
+    animation: menu-entra var(--t-media) var(--ease);
+  }
+
+  @keyframes menu-entra {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .menu-movil__dentro {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--margen) calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .menu-movil__barra {
+    height: var(--cabecera);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(0.6rem);
+  }
+
+  .menu-movil__cerrar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .menu-movil__cerrar svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+
+  .menu-movil__lista {
+    margin-top: clamp(1.5rem, 6vh, 3.5rem);
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .menu-movil__lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--f-titular);
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
+    line-height: 1.18;
+    text-decoration: none;
+    padding-block: 0.1rem;
+  }
+
+  .menu-movil__lista a[aria-current='page'] {
+    font-style: italic;
+  }
+
+  .menu-movil__lista .menu-movil__cita {
+    font-style: italic;
+  }
+
+  .menu-movil__lista .flecha {
+    width: 0.7em;
+  }
+
+  .menu-movil[open] .menu-movil__lista li {
+    animation: cascada 650ms var(--ease) both;
+  }
+
+  .menu-movil[open] .menu-movil__lista li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .menu-movil[open] .menu-movil__lista li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .menu-movil[open] .menu-movil__lista li:nth-child(4) {
+    animation-delay: 150ms;
+  }
+
+  .menu-movil[open] .menu-movil__lista li:nth-child(5) {
+    animation-delay: 200ms;
+  }
+
+  .menu-movil[open] .menu-movil__lista li:nth-child(6) {
+    animation-delay: 250ms;
+  }
+
+  @keyframes cascada {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+
+  .menu-movil__pie {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gris);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .menu-movil__contacto {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .menu-movil__contacto a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .menu-movil__horario {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--acero);
+  }
+
+  .menu-movil__horario div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+
+  .menu-movil__horario dt {
+    font-weight: 500;
+    color: var(--tinta);
+  }
+
+  html.menu-abierto {
+    overflow: hidden;
+  }
+</style>

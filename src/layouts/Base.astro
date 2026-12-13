@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { LANZAMIENTO, SITE_URL, despacho } from '../config/despacho';
+import { grafo, legalService, sitioWeb, absoluta } from '../lib/seo';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import BarraMovil from '../components/BarraMovil.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Imagen para compartir (ruta absoluta desde la raíz). */
+  imagen?: string;
+  tipo?: 'website' | 'article' | 'profile';
+  /** Nodos JSON-LD extra (se añaden al despacho y a la web). */
+  datos?: object[];
+  /** Fuerza noindex aunque se haya lanzado (p. ej. la 404). */
+  noindex?: boolean;
+  /** Oculta la barra inferior del móvil (contacto). */
+  sinBarra?: boolean;
+  clase?: string;
+}
+
+const { titulo, descripcion, imagen = '/og/inicio.png', tipo = 'website', datos = [], noindex = false, sinBarra = false, clase } =
+  Astro.props;
+
+const ruta = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonica = new URL(ruta, SITE_URL + '/').toString();
+const imagenAbs = absoluta(imagen);
+const indexar = LANZAMIENTO && !noindex;
+const ld = grafo([legalService(), sitioWeb(), ...datos]);
+---
+
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {!indexar && <meta name="robots" content="noindex, nofollow" />}
+
+    <Font cssVariable="--font-titular" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-texto" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={despacho.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titulo} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenAbs} />
+
+    <link rel="alternate" type="application/rss+xml" title={`Blog de ${despacho.nombre}`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
+  </head>
+  <body class={clase}>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+    {!sinBarra && <BarraMovil />}
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .saltar {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.85rem 1.25rem;
+    background: var(--tinta);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: var(--radio);
+    transform: translateY(-160%);
+    transition: transform var(--t-corta) var(--ease);
+  }
+
+  .saltar:focus-visible {
+    transform: translateY(0);
+    outline-color: var(--tinta);
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

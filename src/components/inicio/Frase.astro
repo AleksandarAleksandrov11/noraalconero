@@ -1,0 +1,59 @@
+---
+/** Una frase grande y sola que se tiñe de gris a negro, palabra a palabra, con el scroll. */
+---
+
+<section class="frase" aria-label="Cómo entiende Nora su trabajo">
+  <div class="contenedor frase__dentro">
+    <p class="titular frase__texto" data-tinta>
+      Detrás de cada asunto hay una persona. Y cada persona merece ser <em>escuchada.</em>
+    </p>
+    <p class="frase__firma t-peq t-acero">Nora Alconero</p>
+  </div>
+</section>
+
+<style>
+  .frase {
+    position: relative;
+    padding-block: clamp(5rem, 3rem + 8vw, 13rem) clamp(5rem, 3rem + 7vw, 11rem);
+  }
+
+  .frase__dentro {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .frase__texto {
+    font-size: clamp(2rem, 1.2rem + 3.6vw, 5.25rem);
+    line-height: 1.1;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 900px) {
+    .frase__dentro {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--hueco);
+    }
+
+    .frase__texto {
+      grid-column: 2 / span 10;
+    }
+
+    .frase__firma {
+      grid-column: 2 / span 4;
+    }
+  }
+
+  .frase__firma {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .frase__firma::before {
+    content: '';
+    width: 3rem;
+    height: 1px;
+    background: currentColor;
+  }
+</style>

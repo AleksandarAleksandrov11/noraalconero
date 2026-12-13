@@ -6,7 +6,8 @@ interface Props {
   class?: string;
   decorativo?: boolean;
 }
-const { class: clase = '', decorativo = false } = Astro.props;
+// `resto` lleva el atributo de ámbito del padre, para que sus estilos con alcance lleguen aquí.
+const { class: clase = '', decorativo = false, ...resto } = Astro.props;
 const vb = /viewBox="([^"]+)"/.exec(nombre)?.[1] ?? '0 0 1044 95';
 const d = /\sd="([^"]+)"/.exec(nombre)?.[1] ?? '';
 ---
@@ -18,12 +19,13 @@ const d = /\sd="([^"]+)"/.exec(nombre)?.[1] ?? '';
   aria-label={decorativo ? undefined : 'Nora Alconero & Asociados'}
   aria-hidden={decorativo ? 'true' : undefined}
   focusable="false"
+  {...resto}
 >
   <path d={d} fill="currentColor" fill-rule="evenodd" />
 </svg>
 
-<style>
-  .nombre-logo {
+<style is:global>
+  :where(.nombre-logo) {
     display: block;
     width: 100%;
     height: auto;

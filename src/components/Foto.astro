@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import type { FotoDatos } from '../data/fotos';
+
+interface Props {
+  foto: FotoDatos;
+  sizes: string;
+  /** La principal de la página: sin carga diferida y con prioridad. */
+  principal?: boolean;
+  class?: string;
+  anchos?: number[];
+}
+
+const { foto, sizes, principal = false, class: clase = '', anchos = [360, 540, 720, 960, 1200], ...resto } = Astro.props;
+const ancho = foto.src.width;
+const alto = foto.src.height;
+---
+
+<!-- El recorte lo hace CSS (object-fit + punto de enfoque), nunca el archivo. -->
+<div class:list={['foto', clase]} style={`--foco:${foto.foco}`} {...resto}>
+  <Picture
+    src={foto.src}
+    alt={foto.alt}
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    widths={anchos.filter((w) => w <= ancho)}
+    sizes={sizes}
+    width={ancho}
+    height={alto}
+    loading={principal ? 'eager' : 'lazy'}
+    decoding={principal ? 'sync' : 'async'}
+    fetchpriority={principal ? 'high' : 'auto'}
+    quality={52}
+  />
+</div>

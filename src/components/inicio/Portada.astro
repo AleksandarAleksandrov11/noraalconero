@@ -1,0 +1,236 @@
+---
+import Monograma from '../Monograma.astro';
+import Foto from '../Foto.astro';
+import Flecha from '../Flecha.astro';
+import { fotos } from '../../data/fotos';
+---
+
+<section class="portada" data-portada aria-labelledby="titulo-portada">
+  <div class="portada__mono" aria-hidden="true">
+    <Monograma id="mono-portada" dibujar auto retrasoInicial={0.15} class="portada__monograma" />
+  </div>
+
+  <div class="contenedor portada__rejilla">
+    <div class="portada__texto">
+      <h1 id="titulo-portada" class="titular t-portada portada__titulo">
+        <span class="portada__l">Entiende tus derechos.</span>
+        <span class="portada__l"><em>Y defiéndelos.</em></span>
+      </h1>
+      <p class="portada__sub">
+        Nora Alconero, abogada en Medina de Pomar. <span class="portada__sub2">Para toda España.</span>
+      </p>
+      <div class="botones portada__botones">
+        <a class="boton" href="/contacto/#cita">Pedir cita <Flecha /></a>
+        <a class="boton boton--linea" href="/servicios/">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="portada__foto-marco">
+      <Foto
+        foto={fotos.brazos}
+        principal
+        class="portada__foto"
+        sizes="(min-width: 900px) 34vw, 72vw"
+        anchos={[320, 480, 640, 800, 960, 1200]}
+      />
+    </div>
+  </div>
+
+  <svg class="hilo portada__hilo" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path data-hilo-portada pathLength="1" d="M58 0 C 58 120, 30 160, 34 260 S 52 360, 50 400"></path>
+  </svg>
+</section>
+
+<style>
+  .portada {
+    position: relative;
+    min-height: 100svh;
+    padding-top: calc(var(--cabecera) + clamp(1.75rem, 5vh, 3.5rem));
+    padding-bottom: clamp(3rem, 8vh, 5rem);
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Monograma enorme, como en la pared del despacho */
+  .portada__mono {
+    position: absolute;
+    color: var(--plata);
+    pointer-events: none;
+    width: 168vw;
+    left: -40vw;
+    top: auto;
+    bottom: 2svh;
+  }
+
+  .portada__rejilla {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: clamp(2.25rem, 6vh, 3rem);
+  }
+
+  .portada__titulo {
+    max-width: 11ch;
+  }
+
+  .portada__l {
+    display: block;
+    animation: portada-asienta var(--t-larga) var(--ease) both;
+  }
+
+  .portada__l + .portada__l {
+    animation-delay: 90ms;
+  }
+
+  @keyframes portada-asienta {
+    from {
+      transform: translateY(0.18em);
+    }
+  }
+
+  .portada__sub {
+    margin-top: clamp(1.25rem, 3vh, 2rem);
+    font-size: var(--fs-grande);
+    line-height: 1.45;
+    color: var(--acero);
+    max-width: 30ch;
+  }
+
+  .portada__sub2 {
+    color: var(--tinta);
+  }
+
+  .portada__botones {
+    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  }
+
+  .portada__foto-marco {
+    justify-self: end;
+    width: min(74%, 22rem);
+    margin-right: calc(var(--margen) * -0.25);
+  }
+
+  .portada__foto {
+    aspect-ratio: 4 / 5;
+    animation: portada-cortina 1.25s var(--ease) 0.55s both;
+  }
+
+  .portada__foto :global(img) {
+    animation: portada-zoom 1.6s var(--ease) 0.55s both;
+  }
+
+  @keyframes portada-cortina {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes portada-zoom {
+    from {
+      transform: scale(1.12);
+    }
+  }
+
+  .portada__hilo {
+    left: 50%;
+    bottom: -1px;
+    width: 120px;
+    height: clamp(5rem, 12vh, 8rem);
+    transform: translateX(-50%);
+  }
+
+  @media (min-width: 640px) and (max-width: 899px) {
+    .portada__mono {
+      width: 130vw;
+      left: -22vw;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .portada {
+      padding-bottom: clamp(3rem, 7vh, 6rem);
+    }
+
+    .portada__mono {
+      width: min(112vw, 2050px);
+      left: auto;
+      right: max(-16vw, -280px);
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-46%);
+    }
+
+    .portada__rejilla {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--hueco);
+      align-content: center;
+      align-items: center;
+    }
+
+    .portada__texto {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .portada__titulo {
+      max-width: 9.5ch;
+    }
+
+    .portada__foto-marco {
+      grid-column: 8 / span 4;
+      grid-row: 1;
+      width: 100%;
+      max-width: 30rem;
+      margin: 0;
+      justify-self: stretch;
+    }
+  }
+
+  @media (min-width: 900px) and (max-height: 760px) {
+    .portada__foto-marco {
+      max-width: min(30rem, 52svh);
+      justify-self: center;
+    }
+  }
+
+  @media (min-width: 1500px) {
+    .portada__foto-marco {
+      grid-column: 8 / span 4;
+    }
+  }
+
+  /* Móvil en horizontal: poco alto, foto al lado */
+  @media (max-width: 899px) and (orientation: landscape) and (max-height: 560px) {
+    .portada__rejilla {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+    }
+
+    .portada__foto-marco {
+      width: 100%;
+      max-width: 15rem;
+    }
+
+    .portada__mono {
+      width: 110vw;
+      left: -10vw;
+      bottom: -10svh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portada__l,
+    .portada__foto,
+    .portada__foto :global(img) {
+      animation: none;
+    }
+  }
+</style>
