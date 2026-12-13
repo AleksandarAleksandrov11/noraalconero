@@ -305,6 +305,28 @@ li {
   padding: 0.6em 0.8em 0.6em 0;
   border-bottom: var(--linea);
   vertical-align: top;
+  hyphens: auto;
+}
+
+.prosa :is(th, td):last-child {
+  padding-right: 0;
+}
+
+/* En el móvil más estrecho, la tabla cabe sin scroll lateral */
+@media (max-width: 420px) {
+  .prosa table {
+    font-size: var(--fs-mini);
+  }
+
+  .prosa th,
+  .prosa td {
+    padding-right: 0.5em;
+  }
+}
+
+/* Un correo largo parte de línea antes que salirse de la pantalla */
+a[href^='mailto:'] {
+  overflow-wrap: anywhere;
 }
 
 .prosa th {
@@ -412,7 +434,7 @@ li {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.1em;
+  bottom: calc(var(--bajo, 0px) - 0.1em);
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
@@ -424,6 +446,16 @@ li {
 .enlace-sutil:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+/* Enlaces sueltos (pie, migas, índices): 44 px de alto para el dedo.
+   El relleno es --bajo, y el subrayado de .enlace-sutil sigue pegado al texto. */
+.toque {
+  display: inline-block;
+  min-width: 44px;
+  line-height: 1.5;
+  --bajo: max(0px, (44px - 1.5em) / 2);
+  padding-block: var(--bajo);
 }
 
 /* Flecha dibujada en trazo */

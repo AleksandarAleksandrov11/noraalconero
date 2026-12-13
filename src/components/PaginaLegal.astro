@@ -41,7 +41,7 @@ const ruta = [
           {
             indice.map((s) => (
               <li>
-                <a class="enlace-sutil" href={`#${s.id}`}>
+                <a class="enlace-sutil toque" href={`#${s.id}`}>
                   {s.texto}
                 </a>
               </li>
@@ -86,7 +86,6 @@ const ruta = [
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.15rem;
     counter-reset: lg;
   }
 
@@ -98,16 +97,15 @@ const ruta = [
 
   .lg-indice li::before {
     content: counter(lg);
-    padding-block: 0.45rem;
+    line-height: 1.5;
+    padding-block: max(0px, (44px - 1.5em) / 2);
     font-family: var(--f-titular);
     font-feature-settings: 'lnum' 1;
     color: var(--acero);
   }
 
   .lg-indice a {
-    display: inline-block;
     justify-self: start;
-    padding-block: 0.45rem;
     color: var(--acero);
   }
 

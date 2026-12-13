@@ -13,7 +13,7 @@ const { items, tono = 'claro' } = Astro.props;
       items.map((m, i) => (
         <li>
           {i < items.length - 1 ? (
-            <a class="enlace-sutil" href={m.url}>
+            <a class="enlace-sutil toque" href={m.url}>
               {m.nombre}
             </a>
           ) : (
@@ -51,8 +51,6 @@ const { items, tono = 'claro' } = Astro.props;
   }
 
   .migas a {
-    display: inline-block;
-    padding-block: 0.6rem;
     text-decoration: none;
     color: var(--acero);
   }
