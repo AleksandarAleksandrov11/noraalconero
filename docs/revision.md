@@ -31,7 +31,7 @@ Busca scroll lateral, texto que se sale o se corta, palabras cortas solas en la 
 | Botón «Borrar lo guardado en este navegador» más ancho que la pantalla hasta 390 px | Texto del botón: «Borrar lo guardado» (la frase de encima ya dice «en este navegador») |
 | «¿Qué es la incapacidad / permanente?», «Si no hay acuerdo, / reclamamos.» | Vistos en captura: son palabras largas en un corte natural, no una palabra corta colgando. La prueba sólo marca ya palabras de menos de 8 letras |
 
-Resultado final: **30 de 30 páginas sin problemas en los 12 anchos.**
+Resultado final, pasada otra vez entera después de los arreglos de esta lista y de la de capturas (y la de Nora, otra vez tras el arreglo de su retrato): **30 de 30 páginas sin problemas en los 12 anchos.**
 
 ## Capturas, miradas una a una
 
@@ -54,9 +54,15 @@ Resultado final: **30 de 30 páginas sin problemas en los 12 anchos.**
 
 ## Fotos
 
-Las tres fotos, en los 12 anchos: ningún texto ni línea encima de la cara o el pelo, ninguna cabeza cortada (cada una tiene su punto de
-enfoque en `src/data/fotos.ts`), ningún papel ni pantalla que se lea. Sólo hay tres fotos, así que la página de Nora repite dos parecidas
-(la del espejo y la de los brazos cruzados); con más fotos se cambia en un minuto.
+Cada foto de Nora recortada con su margen en los 12 anchos, en inicio y en su página (48 recortes, `.tmp/fotos-anchos/`), ya terminada
+la animación. Cada una tiene su punto de enfoque en `src/data/fotos.ts`. Ningún papel ni pantalla se lee.
+
+| Falló | Arreglo |
+|---|---|
+| Página de Nora con el móvil en horizontal (844×390): el retrato iba a todo el ancho, una franja de 844×328 que le cortaba la parte de arriba de la cabeza | En pantallas bajas el retrato va al lado del título, como en ordenador. Se ve entera y en la primera pantalla |
+
+En el resto de anchos ningún texto ni línea pisa la cara o el pelo y ninguna cabeza queda cortada. Sólo hay tres fotos, así que la página
+de Nora repite dos parecidas (la del espejo y la de los brazos cruzados); con más fotos se cambia en un minuto.
 
 ## Enlaces y botones
 
