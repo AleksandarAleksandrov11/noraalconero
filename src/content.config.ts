@@ -35,6 +35,8 @@ const blog = defineCollection({
     relacionados: z.array(z.string()).default([]),
     fuentes: z.array(z.object({ texto: z.string(), url: z.url() })).min(1),
     borrador: z.boolean().default(false),
+    /** Desempate entre artículos con la misma fecha: menor, antes. */
+    orden: z.number().int().default(0),
   }),
 });
 

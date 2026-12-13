@@ -29,7 +29,7 @@ export const herencias: ContenidoServicio = {
   ojo: {
     grande: '6 meses',
     texto:
-      'Es el plazo del Impuesto de Sucesiones, desde el fallecimiento. En Castilla y León, entre padres, hijos y cónyuge hay una bonificación del 99 %, pero hay que presentarlo igual. Si la familia es de Bizkaia, el plazo es otro: lo comprobamos.',
+      'Es el plazo del Impuesto de Sucesiones, desde el fallecimiento. En Castilla y León, entre padres, hijos y cónyuge hay una bonificación del 99 %, pero hay que presentarlo igual. Si la persona fallecida vivía en Bizkaia u otro territorio con normas propias, las reglas pueden ser otras: lo comprobamos.',
   },
   preguntas: [
     {

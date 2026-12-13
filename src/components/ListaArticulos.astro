@@ -26,9 +26,7 @@ const Titulo = nivel;
           </Titulo>
           <p class="la__meta t-mini t-acero">
             <span>{a.data.area}</span>
-            <span aria-hidden="true">·</span>
             <time datetime={fechaIso(a.data.fecha)}>{fechaLarga(a.data.fecha)}</time>
-            <span aria-hidden="true">·</span>
             <span class="cifras">{minutos(a)} min de lectura</span>
           </p>
           <Flecha dibujar class="la__flecha" />
@@ -80,6 +78,12 @@ const Titulo = nivel;
     grid-row: 1;
   }
 
+  .la__meta > * + *::before {
+    content: '·';
+    content: '·' / '';
+    margin-right: 0.6rem;
+  }
+
   .la__titulo {
     grid-row: 2;
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
@@ -112,6 +116,37 @@ const Titulo = nivel;
     width: 1.75rem;
     height: 1.75rem;
     margin-bottom: 0.3rem;
+  }
+
+  /* En ordenador: los datos a la izquierda, el título ocupa el resto. */
+  @media (min-width: 1000px) {
+    .la__articulo {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) auto;
+      align-items: baseline;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .la__meta {
+      grid-column: 1;
+      grid-row: 1;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .la__meta > * + *::before {
+      content: none;
+    }
+
+    .la__titulo {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .la__flecha {
+      grid-column: 3;
+      grid-row: 1;
+      align-self: center;
+    }
   }
 
   @media (hover: hover) {

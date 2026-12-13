@@ -4,7 +4,7 @@ export type Articulo = CollectionEntry<'blog'>;
 
 export async function articulos(): Promise<Articulo[]> {
   const todos = await getCollection('blog', ({ data }) => !data.borrador);
-  return todos.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+  return todos.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || a.data.orden - b.data.orden);
 }
 
 export function urlArticulo(a: Articulo): string {

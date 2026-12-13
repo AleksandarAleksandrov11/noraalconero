@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import Cierre from '../../components/inicio/Cierre.astro';
+import { articulos } from '../../lib/blog';
+import { migas } from '../../lib/seo';
+
+const lista = await articulos();
+const areas = ['Trabajo', 'Extranjería', 'Familia y patrimonio'].filter((a) => lista.some((x) => x.data.area === a));
+const ruta = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: 'Blog', url: '/blog/' },
+];
+---
+
+<Base
+  titulo="Blog legal: tus derechos, explicados · Nora Alconero"
+  descripcion="Despidos, bajas, papeles y herencias explicados con palabras normales."
+  imagen="/og/blog.png"
+  datos={[migas(ruta)]}
+>
+  <section class="bl-cabeza contenedor rejilla">
+    <div class="bl-cabeza__migas"><Migas items={ruta} /></div>
+    <h1 class="t-portada bl-cabeza__titulo">Tus derechos, <em>explicados</em></h1>
+    <p class="t-grande t-acero bl-cabeza__sub">Con palabras normales. Primero, la respuesta; después, los detalles.</p>
+  </section>
+
+  <section class="bl-lista contenedor" aria-label="Artículos">
+    <div class="bl-filtro" role="group" aria-label="Filtrar por área" data-filtro hidden>
+      <button type="button" class="bl-filtro__boton" aria-pressed="true" data-area="">Todos</button>
+      {
+        areas.map((a) => (
+          <button type="button" class="bl-filtro__boton" aria-pressed="false" data-area={a}>
+            {a}
+          </button>
+        ))
+      }
+      <p class="solo-lector" aria-live="polite" data-filtro-estado></p>
+    </div>
+    <ListaArticulos lista={lista} nivel="h2" filtrable />
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .bl-cabeza {
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
+    padding-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .bl-cabeza__titulo {
+    margin-top: clamp(1rem, 3vw, 2rem);
+  }
+
+  .bl-cabeza__sub {
+    margin-top: 1rem;
+    max-width: 36ch;
+  }
+
+  @media (min-width: 1000px) {
+    .bl-cabeza__titulo {
+      grid-column: 1 / span 10;
+    }
+
+    .bl-cabeza__sub {
+      grid-column: 7 / -1;
+    }
+  }
+
+  .bl-lista {
+    padding-bottom: var(--seccion);
+  }
+
+  .bl-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .bl-filtro[hidden] {
+    display: none;
+  }
+
+  .bl-filtro__boton {
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--plata);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--tinta);
+    font: inherit;
+    font-size: var(--fs-peq);
+    cursor: pointer;
+    transition:
+      background-color var(--t-corta) var(--ease),
+      border-color var(--t-corta) var(--ease),
+      color var(--t-corta) var(--ease);
+  }
+
+  .bl-filtro__boton:hover {
+    border-color: var(--tinta);
+  }
+
+  .bl-filtro__boton[aria-pressed='true'] {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--blanco);
+  }
+</style>
+
+<script>
+  // Filtro por área. Sin JavaScript no se ve y la lista sale entera.
+  const filtro = document.querySelector<HTMLElement>('[data-filtro]');
+  if (filtro) {
+    filtro.hidden = false;
+    const botones = [...filtro.querySelectorAll<HTMLButtonElement>('button[data-area]')];
+    const filas = [...document.querySelectorAll<HTMLElement>('.la__fila[data-area]')];
+    const estado = filtro.querySelector<HTMLElement>('[data-filtro-estado]');
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        const area = b.dataset.area ?? '';
+        botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let n = 0;
+        filas.forEach((f) => {
+          const ver = !area || f.dataset.area === area;
+          f.hidden = !ver;
+          if (ver) n++;
+        });
+        if (estado) estado.textContent = `${n} ${n === 1 ? 'artículo' : 'artículos'}${area ? ` de ${area}` : ''}.`;
+      }),
+    );
+  }
+</script>

@@ -1,0 +1,407 @@
+---
+/** Artículo del blog: índice, texto cómodo, fuentes, su servicio, relacionados y cierre al formulario. */
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Flecha from '../../components/Flecha.astro';
+import ListaArticulos from '../../components/ListaArticulos.astro';
+import Cierre from '../../components/inicio/Cierre.astro';
+import { articulos, urlArticulo, minutos, fechaLarga, fechaIso, type Articulo } from '../../lib/blog';
+import { servicioPorSlug, urlServicio, urlCita } from '../../data/servicios';
+import { despacho } from '../../config/despacho';
+import { migas, articuloSchema } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const lista = await articulos();
+  return lista.map((a) => ({ params: { id: a.id }, props: { articulo: a } }));
+}
+
+interface Props {
+  articulo: Articulo;
+}
+const { articulo } = Astro.props;
+const d = articulo.data;
+const { Content, headings } = await render(articulo);
+const indice = headings.filter((h) => h.depth === 2);
+const url = urlArticulo(articulo);
+const servicio = servicioPorSlug(d.servicio);
+const imagen = `/og/blog/${articulo.id}.png`;
+
+// Relacionados: misma área primero, luego los que comparten servicio relacionado. Tres como mucho.
+const todos = (await articulos()).filter((a) => a.id !== articulo.id);
+const mismaArea = todos.filter((a) => a.data.area === d.area);
+const otros = todos.filter((a) => a.data.area !== d.area && a.data.relacionados.some((r) => r === d.servicio || d.relacionados.includes(r)));
+const relacionados = [...mismaArea, ...otros].slice(0, 3);
+
+const ruta = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: 'Blog', url: '/blog/' },
+  { nombre: d.titulo, url },
+];
+const datos = [
+  migas(ruta),
+  articuloSchema({ titulo: d.titulo, descripcion: d.descripcion, url, fecha: d.fecha, actualizado: d.revisado, imagen }),
+];
+---
+
+<Base titulo={d.seoTitulo ?? d.titulo} descripcion={d.descripcion} imagen={imagen} tipo="article" datos={datos}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={fechaIso(d.fecha)} />
+    <meta property="article:modified_time" content={fechaIso(d.revisado)} />
+    <meta property="article:section" content={d.area} />
+  </Fragment>
+
+  <article class="art">
+    <header class="art-cabeza contenedor rejilla">
+      <div class="art-cabeza__migas"><Migas items={ruta} /></div>
+      <p class="art-cabeza__meta t-mini t-acero">
+        <span>{d.area}</span>
+        <time datetime={fechaIso(d.fecha)}>{fechaLarga(d.fecha)}</time>
+        <span class="cifras">{minutos(articulo)} min de lectura</span>
+      </p>
+      <h1 class="art-cabeza__titulo">
+        <span style={`view-transition-name: art-${articulo.id}`}>{d.titulo}</span>
+      </h1>
+      <svg class="hilo art-cabeza__hilo trazo-entra" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M0 34 C 180 50, 320 12, 500 28 S 800 50, 1000 20"></path>
+      </svg>
+    </header>
+
+    <div class="art-cuerpo contenedor rejilla">
+      {
+        indice.length > 1 && (
+          <nav class="art-indice" aria-labelledby="titulo-indice">
+            <details class="art-indice__plegable" open data-indice>
+              <summary class="art-indice__titulo" id="titulo-indice">
+                En este artículo
+              </summary>
+              <ol role="list" class="art-indice__lista">
+                {indice.map((h) => (
+                  <li>
+                    <a class="art-indice__enlace" href={`#${h.slug}`} data-indice-enlace>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </nav>
+        )
+      }
+
+      <div class="art-texto prosa" data-texto>
+        <Content />
+      </div>
+
+      <footer class="art-pie">
+        <div class="art-firma t-peq">
+          <p>
+            <span class="t-acero">Escrito por</span>
+            {despacho.nombre}{d.revisadoPorNora ? ', revisado por Nora Alconero' : ''}.
+          </p>
+          <p class="t-acero">
+            Revisado el <time datetime={fechaIso(d.revisado)}>{fechaLarga(d.revisado)}</time>. Información general: cada caso necesita su
+            propio estudio.
+          </p>
+        </div>
+
+        <div class="art-fuentes">
+          <h2 class="art-pie__titulo">Fuentes oficiales</h2>
+          <ul role="list" class="art-fuentes__lista t-peq">
+            {
+              d.fuentes.map((f) => (
+                <li>
+                  <a href={f.url} target="_blank" rel="noopener">
+                    {f.texto}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        {
+          servicio && (
+            <aside class="art-servicio" aria-label="Servicio relacionado">
+              <p class="art-servicio__texto">
+                ¿Te pasa esto? Mira cómo te ayudamos con <a href={urlServicio(servicio.slug)}>{servicio.nombre.toLowerCase()}</a>.
+              </p>
+              <div class="botones">
+                <a class="boton" href={urlCita(servicio.tema)}>
+                  Pedir cita <Flecha />
+                </a>
+                <a class="enlace" href={urlServicio(servicio.slug)}>
+                  {servicio.nombre} <Flecha />
+                </a>
+              </div>
+            </aside>
+          )
+        }
+      </footer>
+    </div>
+  </article>
+
+  {
+    relacionados.length > 0 && (
+      <section class="art-rel seccion fondo-perla" aria-labelledby="titulo-rel">
+        <div class="contenedor">
+          <h2 id="titulo-rel" class="art-rel__titulo">
+            Sigue <em>leyendo</em>
+          </h2>
+          <ListaArticulos lista={relacionados} />
+        </div>
+      </section>
+    )
+  }
+
+  <Cierre fondo={relacionados.length > 0 ? 'blanco' : 'perla'} />
+</Base>
+
+<style>
+  .art-cabeza {
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .art-cabeza__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .art-cabeza__meta > * + *::before {
+    content: '·';
+    content: '·' / '';
+    margin-right: 0.6rem;
+  }
+
+  .art-cabeza__titulo {
+    margin-top: 1rem;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+
+  .art-cabeza__titulo > span {
+    display: inline-block;
+  }
+
+  .art-cabeza__hilo {
+    position: relative;
+    width: 100%;
+    height: clamp(1.5rem, 2.5vw, 2.5rem);
+    margin-top: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .art-cuerpo {
+    padding-bottom: var(--seccion);
+    row-gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Índice */
+  .art-indice__titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    font-family: var(--f-titular);
+    font-size: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    border-bottom: 1px solid var(--gris);
+  }
+
+  .art-indice__titulo::-webkit-details-marker {
+    display: none;
+  }
+
+  .art-indice__titulo::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--t-corta) var(--ease);
+  }
+
+  .art-indice__plegable[open] .art-indice__titulo::after {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .art-indice__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0;
+    display: grid;
+    counter-reset: indice;
+  }
+
+  .art-indice__lista li {
+    counter-increment: indice;
+  }
+
+  .art-indice__enlace {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    padding-block: 0.5rem;
+    font-size: var(--fs-peq);
+    line-height: 1.4;
+    color: var(--acero);
+    text-decoration: none;
+    transition: color var(--t-corta) var(--ease);
+  }
+
+  .art-indice__enlace::before {
+    content: counter(indice);
+    font-family: var(--f-titular);
+    font-feature-settings: 'lnum' 1;
+  }
+
+  .art-indice__enlace:hover,
+  .art-indice__enlace[aria-current='true'] {
+    color: var(--tinta);
+  }
+
+  /* Texto */
+  .art-texto {
+    font-size: var(--fs-texto);
+  }
+
+  .art-texto > :global(p:first-child) {
+    font-size: var(--fs-grande);
+    line-height: 1.5;
+    color: var(--tinta);
+  }
+
+  .art-texto :global(h2) {
+    scroll-margin-top: calc(var(--cabecera) + 1.5rem);
+  }
+
+  .art-texto :global(table) {
+    margin-block: 1.75em;
+  }
+
+  /* Pie del artículo */
+  .art-pie {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(1rem, 3vw, 2rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--gris);
+    max-width: var(--medida);
+  }
+
+  .art-firma {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .art-pie__titulo {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .art-fuentes__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .art-fuentes__lista a {
+    text-decoration: underline;
+    text-decoration-color: var(--medio);
+    text-underline-offset: 0.18em;
+  }
+
+  .art-servicio {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--perla);
+    border-radius: var(--radio);
+  }
+
+  .art-servicio__texto {
+    font-family: var(--f-titular);
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    line-height: 1.25;
+  }
+
+  .art-servicio__texto a {
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .art-servicio .botones {
+    align-items: center;
+  }
+
+  .art-rel__titulo {
+    font-size: var(--fs-h3);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  @media (min-width: 1000px) {
+    .art-cabeza__titulo,
+    .art-cabeza__meta {
+      grid-column: 1 / span 10;
+    }
+
+    .art-indice {
+      grid-column: 1 / span 3;
+      grid-row: 1 / span 2;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--cabecera) + 2rem);
+    }
+
+    .art-texto,
+    .art-pie {
+      grid-column: 5 / span 7;
+    }
+  }
+</style>
+
+<script>
+  // Índice: en ordenador, abierto y marcando la sección que se lee; en móvil, plegado al principio.
+  const indice = document.querySelector<HTMLDetailsElement>('[data-indice]');
+  if (indice) {
+    const ancho = window.matchMedia('(min-width: 1000px)');
+    const ajustar = () => {
+      indice.open = ancho.matches;
+    };
+    ajustar();
+    ancho.addEventListener('change', ajustar);
+
+    const enlaces = [...indice.querySelectorAll<HTMLAnchorElement>('[data-indice-enlace]')];
+    const secciones = enlaces
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((s): s is HTMLElement => Boolean(s));
+    const marcar = (id: string) =>
+      enlaces.forEach((a) => {
+        if (decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        const visibles = entradas.filter((e) => e.isIntersecting);
+        const primera = visibles[0];
+        if (primera) marcar(primera.target.id);
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    secciones.forEach((s) => obs.observe(s));
+    enlaces.forEach((a) =>
+      a.addEventListener('click', () => {
+        if (!ancho.matches) indice.open = false;
+      }),
+    );
+  }
+</script>

@@ -37,6 +37,13 @@ const { items, tono = 'claro' } = Astro.props;
     color: var(--acero);
   }
 
+  .migas li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .migas li + li::before {
     content: '/';
     margin-right: 0.6rem;
@@ -58,6 +65,10 @@ const { items, tono = 'claro' } = Astro.props;
     display: inline-block;
     padding-block: 0.6rem;
     color: var(--tinta);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .migas--oscuro ol,

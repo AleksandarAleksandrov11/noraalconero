@@ -70,7 +70,7 @@ export const extranjeria: ContenidoServicio = {
     {
       pregunta: '¿Qué necesito para conseguir los papeles?',
       respuesta:
-        'Depende de tu caso: tiempo en España, familia, trabajo o formación. Para los arraigos se piden, entre otras cosas, los antecedentes penales de los países donde has vivido los últimos cinco años. Te decimos cuál es tu vía antes de reunir nada.',
+        'Depende de tu caso: tiempo en España, familia, trabajo o formación. Para los arraigos se piden, entre otras cosas, no tener antecedentes penales en España ni en los países donde viviste los cinco años antes de llegar. Te decimos cuál es tu vía antes de reunir nada.',
     },
   ],
   relacionados: ['nacionalidad-espanola', 'derecho-laboral'],

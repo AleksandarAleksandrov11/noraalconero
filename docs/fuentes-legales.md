@@ -33,6 +33,9 @@ Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la juri
 | Vacaciones: si no hay acuerdo, fija la fecha el juzgado de lo social | Art. 38.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38 | 13-12-2026 |
 | Improcedente: la empresa elige entre readmitir o indemnizar | Art. 56.1 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a56 | 13-12-2026 |
 | FOGASA: salarios pendientes por insolvencia o concurso, e indemnizaciones reconocidas en sentencia, conciliación o resolución | Art. 33.1 y 33.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a33 | 13-12-2026 |
+| Si no se pacta, las horas extra se compensan con descanso en los cuatro meses siguientes | Art. 35.1 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a35 | 13-12-2026 |
+| Pasar a tiempo parcial o al revés es voluntario y no se puede despedir ni sancionar por negarse | Art. 12.4.e ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a12 | 13-12-2026 |
+| Desconexión digital: respeto del descanso, permisos y vacaciones; la empresa elabora una política interna | Art. 88.1 y 88.3 LOPDGDD | https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a88 | 13-12-2026 |
 | Vacaciones: se fijan de común acuerdo | Art. 38.2 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38 | 13-12-2026 |
 | Fechas de vacaciones con dos meses de antelación | Art. 38.3 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38 | 13-12-2026 |
 | Si la empresa no te da trabajo por causa suya, cobras igual y no recuperas horas | Art. 30 ET | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a30 | 13-12-2026 |
@@ -56,6 +59,12 @@ Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la juri
 | Por accidente (de trabajo o no) o enfermedad profesional no se exige tiempo cotizado previo | Art. 165.4 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a165 | 13-12-2026 |
 | Enfermedades no incluidas en el cuadro: accidente de trabajo si se prueba que la causa exclusiva fue el trabajo | Art. 156.2.e LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a156 | 13-12-2026 |
 | Determinación de contingencia: la puede pedir la persona trabajadora desde la baja; si se reconoce profesional, se abonan las diferencias | Art. 6.1.b y 6.3 RD 1430/2009 | https://www.boe.es/buscar/act.php?id=BOE-A-2009-15442#a6 | 13-12-2026 |
+| Prórroga de 180 días cuando se presume que en ese tiempo puede darse el alta por curación; las recaídas cuentan para el máximo | Art. 169.1.a y 169.2 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a169 | 13-12-2026 |
+| Agotados los 545 días, el INSS examina el estado en 90 días naturales; la calificación puede demorarse sin pasar de 730 días sumados; en esos periodos no subsiste la obligación de cotizar | Art. 174.2 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a174 | 13-12-2026 |
+| Denegada una incapacidad iniciada antes de los 545 días, sólo el INSS puede dar nueva baja por lo mismo en los 180 días siguientes | Art. 174.1 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a174 | 13-12-2026 |
+| Concepto de incapacidad permanente; la posibilidad incierta o a largo plazo de recuperación no impide calificarla; en general deriva de una baja, con excepciones | Art. 193 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a193 | 13-12-2026 |
+| Parcial: cantidad a tanto alzado; total: pensión vitalicia | Art. 196.1 y 196.2 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a196 | 13-12-2026 |
+| Paro: se pide en los 15 días siguientes con inscripción como demandante; pedirlo tarde hace perder esos días; reclamar el despido no impide cobrarlo; con vacaciones pendientes, empieza al acabar ese periodo | Art. 268 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a268 | 13-12-2026 |
 | Grados: parcial, total, absoluta y gran incapacidad | Art. 194.1 LGSS | https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a194 | 13-12-2026 |
 | Reclamación previa ante el INSS en 30 días; respuesta en 45 días o se entiende denegada; demanda en 30 días | Art. 71.2, 71.5 y 71.6 LRJS | https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a71 | 13-12-2026 |
 | Otras altas médicas: reclamación previa en 11 días | Art. 71.2 LRJS | https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a71 | 13-12-2026 |
@@ -86,6 +95,11 @@ Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la juri
 | Renovar con otro empleador: tres meses de actividad por año y nuevo contrato o alta; o paro sin culpa e inscripción como demandante | Art. 80.2.b RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
 | La denegación es motivada e indica recurso, órgano y plazo | Art. 78.2 RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
 | Para adquirir la nacionalidad se renuncia a la anterior, salvo iberoamericanos, Andorra, Filipinas, Guinea Ecuatorial, Portugal y sefardíes | Art. 23.b y 24.1 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a23 | 13-12-2026 |
+| Requisitos generales del arraigo: estar en España, no ser solicitante de protección internacional (ese tiempo no cuenta), dos años salvo el familiar, sin antecedentes en España ni en los países de residencia de los cinco años anteriores a la entrada, tasa | Art. 126 RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
+| El arraigo lleva autorización de trabajo por cuenta propia o ajena en toda España; el socioformativo, sólo ajena y hasta 30 horas | Art. 131 RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
+| El reglamento de extranjería entró en vigor el 20 de mayo de 2025 | RD 1155/2024 (texto original) | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
+| Nacionalidad: documentos (modelo, certificado de nacimiento legalizado y traducido, pasaporte, exámenes, tasa) y expediente electrónico | Art. 5 RD 1004/2015 | https://www.boe.es/buscar/act.php?id=BOE-A-2015-12047 | 13-12-2026 |
+| Nacionalidad: menores, solicitud por sus representantes; entre 14 y 18, con su firma; menores de 14, autorización previa | Art. 21.3 CC y art. 5.2 RD 1004/2015 | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a21 | 13-12-2026 |
 | La regularización extraordinaria de 2026 está cerrada (30-6-2026): no se anuncia | Dato del encargo | — | no se publica |
 | Nacionalidad por residencia: 10 años; 5 refugiados; 2 iberoamericanos, Andorra, Filipinas, Guinea Ecuatorial, Portugal y sefardíes; 1 año en casos como nacer en España o llevar un año casado con español | Art. 22.1 y 22.2 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a22 | 13-12-2026 |
 | Residencia legal, continuada e inmediatamente anterior | Art. 22.3 CC | ídem | 13-12-2026 |
@@ -111,7 +125,13 @@ Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la juri
 | Antes de demandar en lo civil hay que intentar un acuerdo (medio adecuado de solución de controversias), también en el monitorio y en los procesos de familia; excepciones tasadas | Art. 5 LO 1/2025 | https://www.boe.es/buscar/act.php?id=BOE-A-2025-76#a5 | 13-12-2026 |
 | Impuesto de Sucesiones: seis meses desde el fallecimiento | Art. 67.1.a RD 1629/1991 | https://www.boe.es/buscar/act.php?id=BOE-A-1991-27678#a67 | 13-12-2026 |
 | Castilla y León: bonificación del 99 % para cónyuge, descendientes y ascendientes en herencias | Decreto Legislativo 1/2013 de Castilla y León (consolidado en boe.es) | https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254 | 13-12-2026 |
-| Bizkaia tiene su propia norma foral: no se da plazo concreto en la web, sólo se avisa de que es distinto | — | — | no comprobado en BOE: no se publica cifra |
+| Bizkaia tiene su propia norma foral: no se da plazo concreto en la web, sólo se avisa de que las reglas pueden ser otras si la persona fallecida vivía allí | — | — | no comprobado en BOE: no se publica cifra |
+| Gastos de conservación: todos los copropietarios contribuyen | Art. 395 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a395 | 13-12-2026 |
+| Administración de la cosa común por mayoría de cuotas; si no hay mayoría, decide el juez | Art. 398 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a398 | 13-12-2026 |
+| Cada copropietario puede vender su parte | Art. 399 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a399 | 13-12-2026 |
+| Renunciar en beneficio de uno o varios coherederos equivale a aceptar | Art. 1000 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1000 | 13-12-2026 |
+| Si un heredero vende su derecho a un extraño antes de la partición, los demás pueden subrogarse en un mes | Art. 1067 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1067 | 13-12-2026 |
+| Para inscribir en el Registro de la Propiedad hace falta escritura pública o documento auténtico | Art. 3 Ley Hipotecaria | https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453#a3 | 13-12-2026 |
 | Sin testamento, la ley decide quién hereda | Art. 658 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a658 | 13-12-2026 |
 | A beneficio de inventario, sólo se pagan las deudas hasta donde llegan los bienes de la herencia | Art. 1023 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1023 | 13-12-2026 |
 | Si no cumplen un contrato, puedes exigir el cumplimiento o la resolución, con indemnización en ambos casos | Art. 1124 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#a1124 | 13-12-2026 |
