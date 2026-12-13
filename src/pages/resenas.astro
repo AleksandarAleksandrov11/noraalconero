@@ -1,0 +1,391 @@
+---
+/**
+ * Reseñas. Con pocas (hasta 4): citas enormes, una a una, con aire.
+ * Con muchas: alturas distintas y filtro por servicio.
+ * Nada de AggregateRating ni Review en los datos para Google.
+ */
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Estrellas from '../components/Estrellas.astro';
+import Flecha from '../components/Flecha.astro';
+import Cierre from '../components/inicio/Cierre.astro';
+import { resenas, type Resena } from '../data/resenas';
+import { servicioPorSlug, urlServicio } from '../data/servicios';
+import { despacho } from '../config/despacho';
+import { migas } from '../lib/seo';
+
+const POCAS = 4;
+const pocas = resenas.length <= POCAS;
+
+const ruta = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: 'Reseñas', url: '/resenas/' },
+];
+
+const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fecha = (f: string | null) => {
+  if (!f) return null;
+  const [a, m] = f.split('-');
+  return `${meses[Number(m) - 1]} de ${a}`;
+};
+const servicio = (r: Resena) => (r.servicio ? servicioPorSlug(r.servicio) : undefined);
+
+// Filtro: sólo con muchas reseñas y más de un servicio.
+const serviciosConResena = [...new Set(resenas.map((r) => r.servicio).filter((s): s is string => Boolean(s)))]
+  .map((s) => servicioPorSlug(s))
+  .filter((s) => s !== undefined);
+const conFiltro = !pocas && serviciosConResena.length > 1;
+
+// Tamaño según lo larga que sea: las cortas, más grandes.
+const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media' : 'peq');
+---
+
+<Base
+  titulo="Reseñas de clientes · Nora Alconero & Asociados"
+  descripcion="Lo que cuentan las personas que han confiado en el despacho de Nora Alconero en Medina de Pomar."
+  imagen="/og/resenas.png"
+  datos={[migas(ruta)]}
+>
+  <section class="rs-cabeza contenedor rejilla">
+    <div class="rs-cabeza__migas"><Migas items={ruta} /></div>
+    <h1 class="rs-cabeza__titulo">Lo que <em>cuentan</em></h1>
+    <p class="rs-cabeza__sub t-grande t-acero">Opiniones reales de clientes del despacho, tal y como las escribieron.</p>
+  </section>
+
+  {
+    resenas.length > 0 && pocas && (
+      <section class="rs-pocas" aria-label="Reseñas">
+        {resenas.map((r, i) => (
+          <figure class:list={['rs-gran contenedor rejilla', { 'rs-gran--dcha': i % 2 === 1 }]}>
+            <div class="rs-gran__datos t-peq">
+              {r.estrellas && <Estrellas n={r.estrellas} />}
+              <p class="rs-gran__fuente t-acero">{r.fuente}</p>
+            </div>
+            <blockquote class="rs-gran__cita">
+              <p data-anima="lineas">{r.texto}</p>
+            </blockquote>
+            <figcaption class="rs-gran__pie t-peq">
+              <span>{r.autor ?? 'Sin nombre'}</span>
+              {servicio(r) && (
+                <a class="enlace-sutil" href={urlServicio(servicio(r)!.slug)}>
+                  {servicio(r)!.nombre}
+                </a>
+              )}
+              {fecha(r.fecha) && <span class="t-acero">{fecha(r.fecha)}</span>}
+            </figcaption>
+            <svg class="hilo rs-gran__trazo" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-anima="trazos">
+              <path pathLength="1" d="M2 20 C 140 34, 260 6, 380 18 S 540 32, 598 14" />
+            </svg>
+          </figure>
+        ))}
+      </section>
+    )
+  }
+
+  {
+    resenas.length > 0 && !pocas && (
+      <section class="rs-muchas seccion" aria-label="Reseñas">
+        <div class="contenedor">
+          {conFiltro && (
+            <div class="rs-filtro" role="group" aria-label="Filtrar por servicio" data-filtro-resenas hidden>
+              <button type="button" class="rs-filtro__boton" aria-pressed="true" data-valor="">
+                Todas
+              </button>
+              {serviciosConResena.map((s) => (
+                <button type="button" class="rs-filtro__boton" aria-pressed="false" data-valor={s.slug}>
+                  {s.corto}
+                </button>
+              ))}
+              <p class="solo-lector" aria-live="polite" data-filtro-aviso />
+            </div>
+          )}
+          <ul class="rs-mosaico" role="list">
+            {resenas.map((r) => (
+              <li class:list={['rs-tarjeta', `rs-tarjeta--${tam(r.texto)}`]} data-servicio={r.servicio ?? ''} data-anima="subir">
+                <figure>
+                  {r.estrellas && <Estrellas n={r.estrellas} />}
+                  <blockquote class="rs-tarjeta__cita">
+                    <p>{r.texto}</p>
+                  </blockquote>
+                  <figcaption class="rs-tarjeta__pie t-mini">
+                    <span>{r.autor ?? 'Sin nombre'}</span>
+                    {servicio(r) && <span class="t-acero">{servicio(r)!.corto}</span>}
+                    {fecha(r.fecha) && <span class="t-acero">{fecha(r.fecha)}</span>}
+                    <span class="t-acero">{r.fuente}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="rs-origen seccion fondo-perla" aria-labelledby="titulo-origen">
+    <div class="contenedor rejilla">
+      <h2 id="titulo-origen" class="rs-origen__titulo">De dónde <em>salen</em></h2>
+      <div class="rs-origen__texto">
+        <p>Son opiniones de clientes del despacho, copiadas tal cual. Al lado de cada una se dice dónde se publicó.</p>
+        <p>Antes de ponerla aquí, el despacho comprueba que esa persona es o ha sido cliente y le pide permiso.</p>
+        <p>Nadie recibe nada a cambio de una reseña.</p>
+        {
+          (despacho.google.ficha || despacho.google.dejarResena) && (
+            <div class="botones rs-origen__botones">
+              {despacho.google.ficha && (
+                <a class="boton boton--linea" href={despacho.google.ficha} target="_blank" rel="noopener">
+                  Ver en Google <Flecha />
+                </a>
+              )}
+              {despacho.google.dejarResena && (
+                <a class="enlace" href={despacho.google.dejarResena} target="_blank" rel="noopener">
+                  Dejar una reseña <Flecha />
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <Cierre fondo="blanco" />
+</Base>
+
+<style>
+  .rs-cabeza {
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3rem));
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+    row-gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .rs-cabeza__titulo {
+    font-size: var(--fs-portada);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .rs-cabeza__sub {
+    max-width: 30ch;
+  }
+
+  @media (min-width: 900px) {
+    .rs-cabeza__sub {
+      grid-column: 7 / -1;
+    }
+  }
+
+  /* Pocas: una a una, enormes */
+  .rs-gran {
+    margin: 0 auto;
+    padding-block: clamp(3rem, 8vw, 7rem) var(--seccion);
+    row-gap: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  .rs-gran__datos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .rs-gran__cita {
+    margin: 0;
+    font-family: var(--f-titular);
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  .rs-gran__cita p::before {
+    content: '«';
+  }
+
+  .rs-gran__cita p::after {
+    content: '»';
+  }
+
+  .rs-gran__pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .rs-gran__trazo {
+    position: relative;
+    display: block;
+    width: min(60%, 22rem);
+    height: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .rs-gran__datos,
+    .rs-gran__pie,
+    .rs-gran__trazo {
+      grid-column: 1 / span 10;
+    }
+
+    .rs-gran__cita {
+      grid-column: 1 / span 11;
+    }
+
+    .rs-gran--dcha .rs-gran__datos,
+    .rs-gran--dcha .rs-gran__pie,
+    .rs-gran--dcha .rs-gran__trazo,
+    .rs-gran--dcha .rs-gran__cita {
+      grid-column: 3 / -1;
+    }
+  }
+
+  /* Muchas: alturas distintas */
+  .rs-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .rs-filtro[hidden] {
+    display: none;
+  }
+
+  .rs-filtro__boton {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--gris);
+    border-radius: var(--radio);
+    background: var(--blanco);
+    font: inherit;
+    font-size: var(--fs-peq);
+    color: var(--tinta);
+    cursor: pointer;
+    transition:
+      background-color var(--t-corta) var(--ease),
+      border-color var(--t-corta) var(--ease),
+      color var(--t-corta) var(--ease);
+  }
+
+  .rs-filtro__boton:hover {
+    border-color: var(--tinta);
+  }
+
+  .rs-filtro__boton[aria-pressed='true'] {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .rs-mosaico {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 1;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  @media (min-width: 700px) {
+    .rs-mosaico {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .rs-mosaico {
+      columns: 3;
+    }
+  }
+
+  .rs-tarjeta {
+    break-inside: avoid;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--gris);
+  }
+
+  .rs-tarjeta[hidden] {
+    display: none;
+  }
+
+  .rs-tarjeta figure {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .rs-tarjeta__cita {
+    margin: 0;
+    font-family: var(--f-titular);
+    line-height: 1.25;
+  }
+
+  .rs-tarjeta--grande .rs-tarjeta__cita {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  }
+
+  .rs-tarjeta--media .rs-tarjeta__cita {
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  }
+
+  .rs-tarjeta--peq .rs-tarjeta__cita {
+    font-size: var(--fs-grande);
+  }
+
+  .rs-tarjeta__pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+  }
+
+  /* De dónde salen */
+  .rs-origen .rejilla {
+    row-gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .rs-origen__titulo {
+    font-size: var(--fs-h3);
+  }
+
+  .rs-origen__texto {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 52ch;
+  }
+
+  .rs-origen__botones {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .rs-origen__titulo {
+      grid-column: 1 / span 4;
+    }
+
+    .rs-origen__texto {
+      grid-column: 6 / -1;
+    }
+  }
+</style>
+
+<script>
+  // Filtro por servicio (sólo existe con muchas reseñas). Sin JavaScript se ven todas.
+  const filtro = document.querySelector<HTMLElement>('[data-filtro-resenas]');
+  if (filtro) {
+    filtro.hidden = false;
+    const botones = [...filtro.querySelectorAll<HTMLButtonElement>('button[data-valor]')];
+    const tarjetas = [...document.querySelectorAll<HTMLElement>('.rs-tarjeta')];
+    const aviso = filtro.querySelector<HTMLElement>('[data-filtro-aviso]');
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        const valor = b.dataset.valor ?? '';
+        botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        let n = 0;
+        tarjetas.forEach((t) => {
+          const ver = !valor || t.dataset.servicio === valor;
+          t.hidden = !ver;
+          if (ver) n++;
+        });
+        if (aviso) aviso.textContent = `${n} ${n === 1 ? 'reseña' : 'reseñas'}${valor ? ` de ${b.textContent?.trim()}` : ''}.`;
+      }),
+    );
+  }
+</script>
