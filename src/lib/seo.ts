@@ -91,6 +91,15 @@ export function persona(foto?: string) {
       'Derecho de familia',
     ],
     workLocation: { '@type': 'Place', address: direccionCompleta },
+    ...(despacho.colegiacion.colegio
+      ? {
+          memberOf: {
+            '@type': 'Organization',
+            name: despacho.colegiacion.colegio,
+            ...(despacho.colegiacion.colegioUrl ? { url: despacho.colegiacion.colegioUrl } : {}),
+          },
+        }
+      : {}),
     ...(redesNora.length ? { sameAs: redesNora } : {}),
   };
 }
