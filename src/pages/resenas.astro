@@ -67,7 +67,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
             <figcaption class="rs-gran__pie t-peq">
               <span>{r.autor ?? 'Sin nombre'}</span>
               {servicio(r) && (
-                <a class="enlace-sutil" href={urlServicio(servicio(r)!.slug)}>
+                <a class="enlace-sutil toque" href={urlServicio(servicio(r)!.slug)}>
                   {servicio(r)!.nombre}
                 </a>
               )}
@@ -209,7 +209,8 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   .rs-gran__pie {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    align-items: center;
+    gap: 0 1.25rem;
   }
 
   .rs-gran__trazo {
