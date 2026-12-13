@@ -1,0 +1,128 @@
+/* =====================================================================
+   Letras de respaldo con las medidas de Playfair Display y Poppins.
+   Mientras llegan las de verdad, el texto se pinta con una letra del sistema
+   ajustada para ocupar lo mismo: así nada salta al cambiar.
+   Astro sólo prepara Times New Roman y Arial, que no existen en Android ni en Linux.
+   Aquí van también sus gemelas (Liberation, Tinos, Arimo) y las de Android
+   (Noto Serif, Roboto). Medidas calculadas con la fórmula de Capsize, la misma de Astro.
+   ===================================================================== */
+
+@font-face {
+  font-family: 'Playfair respaldo';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('LiberationSerif'), local('Tinos'), local('Tinos Regular'), local('Tinos-Regular');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  size-adjust: 111.2615%;
+  ascent-override: 97.2483%;
+  descent-override: 22.5595%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Playfair respaldo';
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('LiberationSerif-Italic'), local('Tinos Italic'), local('Tinos-Italic');
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  size-adjust: 105.0947%;
+  ascent-override: 102.9547%;
+  descent-override: 23.8832%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Playfair respaldo android';
+  src: local('Noto Serif'), local('Noto Serif Regular'), local('NotoSerif-Regular'), local('NotoSerif');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  size-adjust: 93.9709%;
+  ascent-override: 115.142%;
+  descent-override: 26.7104%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Playfair respaldo android';
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  size-adjust: 91.4712%;
+  ascent-override: 118.2886%;
+  descent-override: 27.4403%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Poppins respaldo';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112.1577%;
+  ascent-override: 93.6182%;
+  descent-override: 31.2061%;
+  line-gap-override: 8.916%;
+}
+
+@font-face {
+  font-family: 'Poppins respaldo';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'), local('Arimo Regular'), local('Arimo-Regular');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 113.5036%;
+  ascent-override: 92.5081%;
+  descent-override: 30.836%;
+  line-gap-override: 8.8103%;
+}
+
+@font-face {
+  font-family: 'Poppins respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 106.2543%;
+  ascent-override: 98.8195%;
+  descent-override: 32.9398%;
+  line-gap-override: 9.4114%;
+}
+
+@font-face {
+  font-family: 'Poppins respaldo android';
+  src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112.404%;
+  ascent-override: 93.4131%;
+  descent-override: 31.1377%;
+  line-gap-override: 8.8965%;
+}
+
+@font-face {
+  font-family: 'Poppins respaldo android';
+  src: local('Roboto Medium'), local('Roboto-Medium');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 112.7626%;
+  ascent-override: 93.116%;
+  descent-override: 31.0387%;
+  line-gap-override: 8.8682%;
+}
+
+@font-face {
+  font-family: 'Poppins respaldo android';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 112.7948%;
+  ascent-override: 93.0894%;
+  descent-override: 31.0298%;
+  line-gap-override: 8.8657%;
+}

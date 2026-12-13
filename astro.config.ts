@@ -20,7 +20,9 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Playfair Display',
       cssVariable: '--font-titular',
-      fallbacks: ['Georgia', 'serif'],
+      // Respaldos propios con medidas ajustadas: src/styles/respaldos.css
+      fallbacks: ['Playfair respaldo', 'Playfair respaldo android', 'serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           { weight: '400 900', style: 'normal', src: ['./src/assets/fonts/playfair-display-latin-wght-normal.woff2'] },
@@ -32,7 +34,8 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Poppins',
       cssVariable: '--font-texto',
-      fallbacks: ['Arial', 'sans-serif'],
+      fallbacks: ['Poppins respaldo', 'Poppins respaldo android', 'sans-serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           { weight: 400, style: 'normal', src: ['./src/assets/fonts/poppins-latin-400-normal.woff2'] },

@@ -87,7 +87,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
       <section class="rs-muchas seccion" aria-label="Reseñas">
         <div class="contenedor">
           {conFiltro && (
-            <div class="rs-filtro" role="group" aria-label="Filtrar por servicio" data-filtro-resenas hidden>
+            <div class="rs-filtro" role="group" aria-label="Filtrar por servicio" data-filtro-resenas data-con-js>
               <button type="button" class="rs-filtro__boton" aria-pressed="true" data-valor="">
                 Todas
               </button>

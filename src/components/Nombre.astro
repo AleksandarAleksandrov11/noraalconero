@@ -1,6 +1,10 @@
 ---
-/** «NORA ALCONERO & ASOCIADOS» en Houston (calco del logo). Hereda currentColor. */
-import nombre from '../assets/logo/nombre.svg?raw';
+/**
+ * «NORA ALCONERO & ASOCIADOS» en Houston (calco del logo).
+ * Va en un archivo aparte que el navegador guarda: así no pesa en cada página.
+ * Se pinta con el color del texto (currentColor) a través de una máscara.
+ */
+import nombreUrl from '../assets/logo/nombre.svg?url';
 
 interface Props {
   class?: string;
@@ -8,26 +12,30 @@ interface Props {
 }
 // `resto` lleva el atributo de ámbito del padre, para que sus estilos con alcance lleguen aquí.
 const { class: clase = '', decorativo = false, ...resto } = Astro.props;
-const vb = /viewBox="([^"]+)"/.exec(nombre)?.[1] ?? '0 0 1044 95';
-const d = /\sd="([^"]+)"/.exec(nombre)?.[1] ?? '';
 ---
 
-<svg
+<span
   class:list={['nombre-logo', clase]}
-  viewBox={vb}
   role={decorativo ? undefined : 'img'}
   aria-label={decorativo ? undefined : 'Nora Alconero & Asociados'}
   aria-hidden={decorativo ? 'true' : undefined}
-  focusable="false"
-  {...resto}
->
-  <path d={d} fill="currentColor" fill-rule="evenodd" />
-</svg>
+  style={`--nombre-url: url(${nombreUrl})`}
+  {...resto}></span>
 
 <style is:global>
   :where(.nombre-logo) {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1043.7 / 94.8;
+    background-color: currentColor;
+    -webkit-mask: var(--nombre-url) center / contain no-repeat;
+    mask: var(--nombre-url) center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    :where(.nombre-logo) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
   }
 </style>
