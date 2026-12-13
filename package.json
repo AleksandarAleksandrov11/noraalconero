@@ -11,8 +11,7 @@
     "check": "astro check",
     "seo": "node tests/seo.mjs",
     "pendientes": "node scripts/pendientes.mjs",
-    "iconos": "node scripts/iconos.mjs",
-    "fotos": "node scripts/fotos.mjs"
+    "iconos": "node scripts/iconos.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
