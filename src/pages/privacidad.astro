@@ -2,7 +2,7 @@
 /** Política de privacidad (RGPD y LOPDGDD). Primera capa arriba, resto debajo (art. 11 LOPDGDD). */
 import PaginaLegal from '../components/PaginaLegal.astro';
 import Correo from '../components/Correo.astro';
-import { despacho, direccionCompleta } from '../config/despacho';
+import { NIF, despacho, direccionCompleta } from '../config/despacho';
 
 const aloja = despacho.alojamiento;
 const RGPD = 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807';
@@ -59,7 +59,7 @@ const indice = [
     <dt>Titular</dt>
     <dd>{despacho.titular}</dd>
     <dt>NIF</dt>
-    <dd>{despacho.nif}</dd>
+    <dd>{NIF}</dd>
     <dt>Domicilio</dt>
     <dd>{direccionCompleta}</dd>
     <dt>Correo</dt>
@@ -137,6 +137,7 @@ const indice = [
           El enlace «Reservar en línea» lleva a Setmore, el servicio de otra empresa que usa el despacho para dar citas. Lo que escribas allí
           (nombre, teléfono, correo, día y hora) llega al despacho para darte la cita. Setmore lo trata por cuenta del despacho, según su
           <a href="https://www.setmore.com/privacy" target="_blank" rel="noopener">política de privacidad</a>, y puede hacerlo fuera de la Unión Europea.
+          Si quieres saber dónde se guardan y con qué garantías, pídelo en <Correo />.
         </p>
       </>
     )
@@ -144,7 +145,7 @@ const indice = [
 
   <h2 id="mapa">El mapa de Google</h2>
   <p>
-    En la página de contacto, el mapa de Google sólo se carga si pulsas «Ver mapa». Antes no se pide nada a Google. Si lo cargas, Google
+    En inicio y en contacto, el mapa de Google sólo se carga si pulsas «Ver mapa». Antes no se pide nada a Google. Si lo cargas, Google
     recibe datos de tu conexión y puede usar cookies, según su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
       >política de privacidad</a
     >.

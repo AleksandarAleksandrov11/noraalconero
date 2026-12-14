@@ -2,7 +2,7 @@
 /** Aviso legal (art. 10 LSSI). La línea de colegiación no sale mientras falte el dato: bloquea la publicación. */
 import PaginaLegal from '../components/PaginaLegal.astro';
 import Correo from '../components/Correo.astro';
-import { despacho, direccionCompleta } from '../config/despacho';
+import { NIF, despacho, direccionCompleta } from '../config/despacho';
 
 const c = despacho.colegiacion;
 const t = despacho.titulacion;
@@ -42,7 +42,7 @@ const indice = [
     <dt>Nombre comercial</dt>
     <dd>{despacho.nombre}</dd>
     <dt>NIF</dt>
-    <dd>{despacho.nif}</dd>
+    <dd>{NIF}</dd>
     <dt>Domicilio</dt>
     <dd>{direccionCompleta}</dd>
     <dt>Correo</dt>
@@ -105,8 +105,9 @@ const indice = [
 
   <h2 id="enlaces">Enlaces a otras webs</h2>
   <p>
-    Algunas páginas enlazan al Boletín Oficial del Estado, a Google Maps, a WhatsApp o a Instagram. Son webs de otras empresas u
-    organismos, con sus propias condiciones. El despacho no responde de su contenido.
+    Algunas páginas enlazan al Boletín Oficial del Estado, a Google Maps, a WhatsApp, a la reserva en línea (Setmore) o a las redes
+    sociales del despacho y de Nora (Instagram, TikTok, Facebook y LinkedIn). Son webs de otras empresas u organismos, con sus propias
+    condiciones. El despacho no responde de su contenido.
   </p>
 
   <h2 id="responsabilidad">Responsabilidad</h2>

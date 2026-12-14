@@ -24,12 +24,16 @@ export const PENAL_ACTIVO = true;
 /* Identidad                                                           */
 /* ------------------------------------------------------------------ */
 
+/**
+ * NIF: sólo en aviso legal y privacidad. Nunca en pie ni en contacto.
+ * Va fuera de `despacho` para que no acabe en el JavaScript que descarga el navegador (el formulario usa `despacho`).
+ */
+export const NIF = '13171984E';
+
 export const despacho = {
   nombre: 'Nora Alconero & Asociados',
   nombreCorto: 'Nora Alconero',
   titular: 'Nora Alconero Cuadrado',
-  /** Sólo en aviso legal y privacidad. Nunca en pie ni en contacto. */
-  nif: '13171984E',
 
   direccion: {
     calle: 'Calle Velázquez, 3, bajo',
