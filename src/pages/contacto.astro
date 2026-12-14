@@ -28,7 +28,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     <section class="ct-cabeza">
       <Migas items={ruta} />
       <h1 class="t-portada ct-cabeza__titulo">Pide <em>cita.</em></h1>
-      <p class="t-grande t-acero ct-cabeza__sub">Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
+      <p class="t-grande t-acero ct-cabeza__sub" data-con-js>Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
     </section>
 
     <div class="ct-cita">
@@ -64,7 +64,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
               <li>
                 <span class="ct-lista__etiqueta">Cita en línea</span>
                 <a class="ct-lista__valor" href={despacho.reservaEnLinea} target="_blank" rel="noopener">
-                  Reservar día y hora<span class="solo-lector"> (se abre en otra pestaña)</span>
+                  Reservar día y hora <Flecha /><span class="solo-lector"> (se abre en otra pestaña)</span>
                 </a>
               </li>
             )
@@ -82,7 +82,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
             {d.cp} {d.localidad} ({d.provincia})
           </address>
           <a class="enlace" href={mapa.comoLlegar} data-como-llegar target="_blank" rel="noopener">
-            Cómo llegar <Flecha /><span class="solo-lector"> (se abre la app de mapas)</span>
+            Cómo llegar <Flecha /><span class="solo-lector"> (abre la ruta en Google Maps)</span>
           </a>
         </div>
 
@@ -160,6 +160,14 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     line-height: 1.25;
     text-decoration: none;
     min-width: 0;
+  }
+
+  .ct-lista__valor :global(.flecha) {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.15em;
+    vertical-align: -0.05em;
   }
 
   .ct-lista__correo {

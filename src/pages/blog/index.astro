@@ -130,6 +130,7 @@ const ruta = [
           if (ver) n++;
         });
         if (estado) estado.textContent = `${n} ${n === 1 ? 'artículo' : 'artículos'}${area ? ` de ${area}` : ''}.`;
+        document.dispatchEvent(new Event('na:refrescar'));
       }),
     );
   }

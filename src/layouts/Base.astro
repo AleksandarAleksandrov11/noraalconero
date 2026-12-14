@@ -40,7 +40,7 @@ const ld = grafo([legalService(), sitioWeb(), ...datos]);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <link rel="canonical" href={canonica} />
+    {!noindex && <link rel="canonical" href={canonica} />}
     {!indexar && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Lo que sólo funciona con JavaScript (formulario, filtros, botón de borrar) se esconde si no lo hay,

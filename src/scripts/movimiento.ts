@@ -315,4 +315,6 @@ export function iniciarMovimiento() {
 
   // Las fuentes pueden cambiar alturas: recalcular cuando estén.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  // Un filtro que esconde filas mueve todo lo de debajo: recalcular, y lo que ya queda a la vista aparece.
+  document.addEventListener('na:refrescar', () => ScrollTrigger.refresh());
 }

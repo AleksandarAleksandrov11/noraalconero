@@ -36,7 +36,7 @@ const redes = [
           {d.cp} {d.localidad} ({d.provincia})
         </address>
         <a class="enlace-sutil toque pie__enlace" href={mapa.comoLlegar} data-como-llegar rel="noopener" target="_blank">
-          Cómo llegar<span class="solo-lector"> (se abre en otra pestaña)</span>
+          Cómo llegar<span class="solo-lector"> (abre la ruta en Google Maps)</span>
         </a>
       </div>
 
@@ -274,6 +274,7 @@ const redes = [
   .pie__legal {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem 2rem;
     color: var(--plata);
