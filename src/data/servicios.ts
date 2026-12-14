@@ -21,7 +21,7 @@ export interface ServicioIndice {
   clave: string;
   /** Valor de ?tema= que abre el formulario con la primera respuesta ya elegida. */
   tema: string;
-  /** Texto del botón directo de WhatsApp: «Hola, me gustaría pedir cita {motivo}. Escribo desde la web.» */
+  /** Texto del botón directo de WhatsApp: “Hola, me gustaría pedir cita {motivo}. Escribo desde la web.” */
   motivo: string;
   activo: boolean;
   /** Sale en portada y menú. */

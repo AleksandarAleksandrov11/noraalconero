@@ -49,8 +49,8 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
   y se esconde con un `<noscript>` en `Base.astro`. No usar `hidden` hasta que cargue: hace saltar la página.
 - **Ningún script en línea**: la política de seguridad sólo deja scripts propios (`assetsInlineLimit: 0`).
 - **Formulario de cita** (`src/components/Cita.astro` + `src/scripts/cita.ts`, preguntas en `src/data/formulario.ts`):
-  no envía nada a ningún servidor. Construye el mensaje y abre `https://wa.me/…?text=…`. Guarda el avance en
-  `sessionStorage` (`na-cita-v1`) y lo borra al abrir WhatsApp o el correo.
+  no envía nada a ningún servidor. Construye el mensaje y abre `https://wa.me/…?text=…`. No guarda el avance en
+  ningún sitio: cada vez que se abre la página empieza de cero.
 - **Mapa**: no se pide nada a Google hasta pulsar «Ver mapa». La elección se recuerda en `localStorage` (`na-mapa`).
 - **Analítica**: Vercel Web Analytics (`@vercel/analytics`), sólo si se acepta el aviso (`src/components/AvisoCookies.astro`,
   `src/scripts/analitica.ts`). La elección vive en `localStorage` (`na-analitica`) y se cambia en /cookies/. «Aceptar» y
@@ -59,8 +59,11 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 - **Líneas largas que acompañan al scroll** (`data-hilo`, pasos, camino de /nora/): se descubren con `clip-path`, no con
   `stroke-dashoffset`: con `vector-effect: non-scaling-stroke` el guion no funciona en Chromium.
 - **Sin blog**: Aleks lo quitó el 14-12-2026 (los artículos siguen en el historial de git). Sin migas de pan visibles.
-- **Páginas de servicio**: cabeza con foto de Nora a la derecha (se reparten las tres fotos), títulos encima de su
-  contenido unidos por una línea (`.dos-col__cabeza`), pasos con línea de punto a punto (`pasosServicio()`).
+- **Páginas de servicio**: cabeza sin foto, con el título y el monograma grande al lado, que se dibuja y nunca se corta.
+  Títulos encima de su contenido, sin línea al lado (`.dos-col__cabeza`). Pasos con línea de punto a punto
+  (`pasosServicio()`). Sin caso del despacho, sin fuentes a la vista y sin «revisada en» (Aleks, 14-12-2026); las
+  fuentes siguen en los datos y en `docs/fuentes-legales.md`.
+- **Comillas**: las de arriba, “así”, en toda la web (Aleks, 14-12-2026).
 - **Imágenes para compartir**: una por página, generadas al compilar con satori (`src/lib/og.ts`,
   `src/pages/og/[...ruta].png.ts`). Si se añade una página, añadirla allí.
 - **Datos estructurados** en `src/lib/seo.ts`. Nunca `AggregateRating` ni `Review` del propio negocio.
@@ -75,7 +78,7 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 | Dominio | `SITE_URL` en `src/config/despacho.ts` |
 | Quitar Derecho penal de todas partes | `PENAL_ACTIVO = false` en `src/config/despacho.ts` |
 | Lista de servicios, títulos y descripciones para Google | `src/data/servicios.ts` |
-| Texto de cada servicio (situaciones, pasos, «Ojo con esto», preguntas, caso) | `src/data/contenido/<servicio>.ts` |
+| Texto de cada servicio (situaciones, pasos, «Ojo con esto», preguntas) | `src/data/contenido/<servicio>.ts` |
 | «¿Qué te pasa?» de inicio | `src/data/situaciones.ts` |
 | Página de Nora | `src/data/nora.ts` |
 | Reseñas (sólo reales, copiadas tal cual; la ley pide que sean de clientes y sobre un servicio usado en los 30 días anteriores a escribirlas) | `src/data/resenas.ts` |

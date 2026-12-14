@@ -1,5 +1,5 @@
 /**
- * «¿Qué te pasa?»: situaciones con las palabras de la gente.
+ * “¿Qué te pasa?”: situaciones con las palabras de la gente.
  * Cada una lleva a la página de su servicio.
  */
 export interface Situacion {

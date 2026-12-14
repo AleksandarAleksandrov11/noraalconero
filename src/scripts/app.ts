@@ -201,7 +201,7 @@ function detalles() {
   document.querySelectorAll('[data-anio]').forEach((el) => {
     if (el.textContent !== anio) el.textContent = anio;
   });
-  // «Cómo llegar» abre Apple Mapas en iPhone y iPad
+  // “Cómo llegar” abre Apple Mapas en iPhone y iPad
   const ios =
     /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (ios) {

@@ -1,5 +1,5 @@
 /**
- * Estado del despacho en directo («Abierto ahora, hasta las 14:00»), siempre con la hora de España,
+ * Estado del despacho en directo (“Abierto ahora, hasta las 14:00”), siempre con la hora de España,
  * esté donde esté el ordenador de quien mira. Función pura: se prueba con cualquier fecha.
  */
 import { horario, diasCerrados, ZONA_HORARIA } from '../config/despacho';

@@ -1,5 +1,5 @@
 /**
- * Textos de la página «Nora». En tercera persona y con frases cortas.
+ * Textos de la página “Nora”. En tercera persona y con frases cortas.
  * Pendiente: Aleks tiene que pasárselos a Nora antes de publicar (ver PENDIENTE.md).
  */
 

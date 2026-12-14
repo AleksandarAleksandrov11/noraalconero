@@ -103,7 +103,7 @@ export const nombre = { pregunta: '¿Cómo te llamas?' };
 
 export const AVISO_DESPIDO = 'Para reclamar un despido hay 20 días hábiles. Pide la cita cuanto antes.';
 
-/** Pasos visibles para contar «3 de 7». La fecha es parte del paso 3. */
+/** Pasos visibles para contar “3 de 7”. La fecha es parte del paso 3. */
 export const PASOS = ['tema', 'detalle', 'carta', 'modo', 'cuando', 'nombre', 'resumen'] as const;
 export type Paso = (typeof PASOS)[number] | 'fecha';
 
@@ -154,7 +154,7 @@ export function esDespido(r: Respuestas): boolean {
   return r.tema === 'trabajo' && r.detalle === 'Me han despedido';
 }
 
-/** Texto de la línea «Carta o plazo». */
+/** Texto de la línea “Carta o plazo”. */
 export function textoCarta(r: Respuestas): string | undefined {
   if (!r.carta) return undefined;
   if (r.carta !== carta.si) return r.carta;

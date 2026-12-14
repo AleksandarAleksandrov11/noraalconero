@@ -1,5 +1,5 @@
 /**
- * Analítica con consentimiento. Vercel Web Analytics sólo se carga si la persona pulsa «Aceptar».
+ * Analítica con consentimiento. Vercel Web Analytics sólo se carga si la persona pulsa “Aceptar”.
  * La elección vive en localStorage (na-analitica = 'si' | 'no'). Sin elección, se enseña el aviso.
  * El script de Vercel se sirve desde el propio dominio (/_vercel/insights/), así que la política de
  * seguridad no cambia. En local (localhost) no se carga: allí no existe y daría un error en consola.
@@ -27,7 +27,7 @@ async function cargar() {
   const { inject } = await import('@vercel/analytics');
   inject({
     mode: 'production',
-    // Sin la parte de después de «?»: no hace falta para contar visitas.
+    // Sin la parte de después de “?”: no hace falta para contar visitas.
     beforeSend: (evento) => ({ ...evento, url: evento.url.split('?')[0] ?? evento.url }),
   });
 }

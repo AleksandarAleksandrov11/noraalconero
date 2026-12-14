@@ -105,9 +105,9 @@ export const despacho = {
     marcoPrivacidad: true,
   } as null | { empresa: string; pais: string; url: string; marcoPrivacidad: boolean },
 
-  /** Ficha de Google. Sin enlace, no salen los botones «Ver en Google» ni «Dejar una reseña». */
+  /** Ficha de Google. Sin enlace, no salen los botones “Ver en Google” ni “Dejar una reseña”. */
   google: {
-    /** Búsqueda en Google Maps que abre la ficha («Abogada Nora Alconero»). Si llega el enlace exacto, se cambia aquí. */
+    /** Búsqueda en Google Maps que abre la ficha (“Abogada Nora Alconero”). Si llega el enlace exacto, se cambia aquí. */
     ficha: 'https://www.google.com/maps/search/?api=1&query=Abogada%20Nora%20Alconero%2C%20Medina%20de%20Pomar' as
       string | null,
     dejarResena: null as string | null,

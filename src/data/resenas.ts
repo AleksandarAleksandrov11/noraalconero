@@ -1,5 +1,5 @@
 /**
- * Reseñas: sólo reales, con el texto literal. Nunca inventar una ni poner una «de ejemplo».
+ * Reseñas: sólo reales, con el texto literal. Nunca inventar una ni poner una “de ejemplo”.
  * No se marcan como valoraciones para Google (nada de AggregateRating ni Review del propio negocio).
  *
  * Copiadas de la ficha de Google del despacho el 13-12-2026: las de cinco estrellas que tienen texto.
@@ -13,7 +13,7 @@ export interface Resena {
   autor: string | null;
   /** slug del servicio, sólo si la reseña lo dice */
   servicio: string | null;
-  /** AAAA-MM-DD, si se sabe con exactitud (Google sólo da «hace 3 meses») */
+  /** AAAA-MM-DD, si se sabe con exactitud (Google sólo da “hace 3 meses”) */
   fecha: string | null;
   estrellas: 1 | 2 | 3 | 4 | 5 | null;
   /** De dónde sale, en palabras normales. */
