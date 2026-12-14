@@ -82,7 +82,7 @@ Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la juri
 | Dos años seguidos en España, salvo el familiar | Art. 126.b RD 1155/2024 | ídem | 13-12-2026 |
 | Sociolaboral: contrato(s) con al menos el salario mínimo y 20 horas semanales | Art. 127.b RD 1155/2024 | ídem | 13-12-2026 |
 | Social con familia: cónyuge, pareja registrada o familiares en primer grado con residencia, y medios de al menos el 100 % del IPREM, que pueden venir de esa familia; sin esos vínculos, informe de integración | Art. 127.c RD 1155/2024 | ídem | 13-12-2026 |
-| Arraigo familiar: sólo progenitores de ciudadanos de otro país de la UE, EEE o Suiza | Preámbulo y art. 127.e RD 1155/2024 | ídem | 13-12-2026 |
+| Arraigo familiar, dos casos: padre, madre o tutor de un menor de otro país de la UE, EEE o Suiza, a su cargo y con el que convive (o al corriente de sus obligaciones); o familiar que presta apoyo a una persona con discapacidad de esos países para ejercer su capacidad jurídica, a su cargo y con la que convive | Art. 127.e.1.º y 2.º RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
 | Padre, madre o tutor de menor español: autorización de familiar de persona con nacionalidad española | Art. 94.1.f RD 1155/2024 | https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099 | 13-12-2026 |
 | Cónyuge y pareja de español (estable: 12 meses de convivencia, salvo hijos en común) | Art. 94.1.a–c RD 1155/2024 | ídem | 13-12-2026 |
 | La residencia por arraigo permite trabajar; el socioformativo, sólo por cuenta ajena y hasta 30 horas | Art. 131 RD 1155/2024 | ídem | 13-12-2026 |
@@ -154,7 +154,7 @@ Abreviaturas: ET (Estatuto de los Trabajadores), LRJS (Ley reguladora de la juri
 | Sin hijos menores (ni mayores con medidas de apoyo), divorcio de mutuo acuerdo ante notario o letrado de la Administración de Justicia, con abogado | Art. 87 y 82 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art87 | 13-12-2026 |
 | Contenido del convenio regulador: hijos, vivienda, cargas y alimentos, régimen económico, pensión compensatoria, animales de compañía | Art. 90.1 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art90 | 13-12-2026 |
 | El juez aprueba el convenio salvo que sea dañoso para los hijos o gravemente perjudicial para uno de los cónyuges | Art. 90.2 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art90 | 13-12-2026 |
-| Custodia compartida si la piden ambos o la acuerdan; excepcionalmente, a petición de uno, si sólo así se protege el interés del menor; el juez oye a los menores con suficiente juicio | Art. 92 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art92 | 13-12-2026 |
+| Custodia compartida si la piden ambos o la acuerdan, salvo proceso penal o indicios de violencia doméstica o de género (art. 92.7); excepcionalmente, a petición de uno, si sólo así se protege el interés del menor; el juez oye a los menores con suficiente juicio | Art. 92 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art92 | 13-12-2026 |
 | Alimentos de los hijos según necesidades y medios | Art. 93 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art93 | 13-12-2026 |
 | Vivienda familiar: a falta de acuerdo, para los hijos menores y el progenitor con quien conviven | Art. 96.1 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art96 | 13-12-2026 |
 | Pensión compensatoria por desequilibrio económico | Art. 97 CC | https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art97 | 13-12-2026 |

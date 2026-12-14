@@ -33,7 +33,11 @@ export const extranjeria: ContenidoServicio = {
       },
       { nombre: 'Socioformativo', texto: 'Si estás matriculado en una formación de las que admite la ley.' },
       { nombre: 'Segunda oportunidad', texto: 'Si tuviste residencia en los dos últimos años y no se renovó.' },
-      { nombre: 'Familiar', texto: 'Para padre, madre o tutor de un menor de otro país de la UE, del EEE o de Suiza.' },
+      {
+        nombre: 'Familiar',
+        texto:
+          'Para padre, madre o tutor de un menor de otro país de la UE, del EEE o de Suiza, o para quien apoya a un familiar con discapacidad de esos países.',
+      },
     ],
   },
   pasos: [

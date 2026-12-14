@@ -19,7 +19,7 @@ fuentes:
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589'
 ---
 
-Si te acaban de despedir, haz tres cosas hoy: firma sólo «recibí, no conforme» con la fecha, guarda la carta y apunta el día. Desde mañana corren **20 días hábiles** para reclamar. Todo lo demás se puede preparar con calma, pero ese plazo no espera.
+Si te acaban de despedir, haz tres cosas hoy: firma sólo «recibí, no conforme» con la fecha, guarda la carta y apunta el día. Desde el día siguiente a la fecha del despido que pone la carta, corren **20 días hábiles** para reclamar. Todo lo demás se puede preparar con calma, pero ese plazo no espera.
 
 ## ¿Qué firmo cuando me dan la carta?
 

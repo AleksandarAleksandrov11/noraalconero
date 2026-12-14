@@ -74,4 +74,4 @@ Si la persona fallecida vivía en otra comunidad o en un territorio con normas p
 - **Pon las cosas por escrito.** Los acuerdos de palabra entre hermanos son de los que más problemas dan después.
 - **Pide una valoración de la casa.** Con un número objetivo delante, es más fácil hablar.
 
-Cada herencia es distinta: el testamento, las donaciones anteriores o los cuidados pueden cambiar mucho el reparto. Si estás en esta situación, revisamos tu caso con los papeles delante.
+Cada herencia es distinta: el testamento o las donaciones que se hicieron en vida pueden cambiar mucho el reparto. Si estás en esta situación, revisamos tu caso con los papeles delante.

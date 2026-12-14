@@ -20,7 +20,7 @@ export const situaciones: Situacion[] = [
   {
     frase: 'Llevo meses sin cobrar',
     respuesta:
-      'Tu sueldo se reclama con un 10 % de interés por el retraso. Si el impago es grave, puedes irte con indemnización.',
+      'Se reclama con un 10 % de interés por el retraso. Si es grave, un juez puede romper el contrato con indemnización: no te vayas sin más.',
     servicio: 'reclamacion-de-cantidad',
     enlace: 'Cómo reclamar lo que te deben',
   },

@@ -13,7 +13,7 @@ fuentes:
     url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099'
 ---
 
-En España hay cinco arraigos: sociolaboral, social, socioformativo, de segunda oportunidad y familiar. Los cuatro primeros piden haber vivido **dos años seguidos** en España. El familiar no pide un tiempo mínimo, pero sólo sirve en un caso muy concreto. Elegir bien la vía antes de presentar nada te ahorra meses.
+En España hay cinco arraigos: sociolaboral, social, socioformativo, de segunda oportunidad y familiar. Los cuatro primeros piden haber vivido **dos años seguidos** en España. El familiar no pide un tiempo mínimo, pero sólo sirve en dos casos muy concretos. Elegir bien la vía antes de presentar nada te ahorra meses.
 
 El arraigo es una autorización de residencia para personas que ya están en España y tienen aquí vínculos: trabajo, familia o formación. Están regulados en el reglamento de extranjería que entró en vigor en mayo de 2025.
 
@@ -56,7 +56,10 @@ Es la vía para quien tenía papeles y, por algún motivo, se quedó fuera.
 
 ## 5. Arraigo familiar
 
-Este es el que más confusión crea. Sirve para el **padre, la madre o el tutor de un menor que es ciudadano de otro país de la Unión Europea, del Espacio Económico Europeo o de Suiza**.
+Este es el que más confusión crea. Sirve en dos casos:
+
+- Para el **padre, la madre o el tutor de un menor que es ciudadano de otro país de la Unión Europea, del Espacio Económico Europeo o de Suiza**. Tienes que tenerlo a tu cargo y vivir con él, o estar al día con tus obligaciones de padre o madre.
+- Para el **familiar que da apoyo a una persona con discapacidad** de uno de esos países, para que pueda tomar sus decisiones legales. Tienes que tenerla a tu cargo y vivir con ella.
 
 Es el único que no pide tiempo mínimo en España. La autorización dura cinco años; los demás arraigos, uno.
 

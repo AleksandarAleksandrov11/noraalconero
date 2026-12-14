@@ -24,7 +24,7 @@ export const divorcios: ContenidoServicio = {
       {
         nombre: 'De mutuo acuerdo',
         texto:
-          'Firmáis un convenio con lo importante: hijos, casa, pensiones. El juez lo aprueba si no perjudica a los hijos ni es muy injusto para uno. Sin hijos menores, puede firmarse ante notario.',
+          'Firmáis un convenio con lo importante: hijos, casa, pensiones. El juez lo aprueba si no perjudica a los hijos ni es muy injusto para uno. Sin hijos menores ni hijos mayores con medidas de apoyo, puede firmarse ante notario.',
       },
       {
         nombre: 'Sin acuerdo',
@@ -57,7 +57,7 @@ export const divorcios: ContenidoServicio = {
     {
       pregunta: '¿Quién se queda con la custodia?',
       respuesta:
-        'Lo primero es lo que mejor protege a los hijos. Si los dos pedís la custodia compartida, o la acordáis, se concede. Si no, decide el juez, que escucha a los hijos con madurez suficiente.',
+        'Lo primero es lo que mejor protege a los hijos. Si los dos pedís la custodia compartida, o la acordáis, se concede, salvo que haya violencia. Si no, decide el juez, que escucha a los hijos con madurez suficiente.',
     },
     {
       pregunta: '¿Qué pasa con la casa?',
