@@ -105,15 +105,18 @@ const datos = [persona(retrato.src)];
 
   <!-- Divulgación -->
   <section class="dv seccion oscuro" data-tono="oscuro" aria-labelledby="titulo-dv">
-    <div class="contenedor rejilla">
-      <h2 id="titulo-dv" class="dv__titulo" data-anima="lineas">
-        «Con todas <em>las de la ley</em>»
-      </h2>
-      <svg class="hilo dv__trazo" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-anima="trazos">
-        <path pathLength="1" d="M2 26 C 120 34, 230 8, 340 20 S 520 36, 598 12"></path>
-      </svg>
-      <div class="dv__texto t-grande">
-        {divulgacion.texto.map((t) => <p>{t}</p>)}
+    <div class="contenedor">
+      <div class="dv__caja">
+        <p class="dv__medio">En <em>{divulgacion.medio}</em></p>
+        <h2 id="titulo-dv" class="dv__titulo" data-anima="lineas">
+          “Con todas <em>las de la ley</em>”
+        </h2>
+        <svg class="hilo dv__trazo" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-anima="trazos">
+          <path pathLength="1" d="M2 26 C 120 34, 230 8, 340 20 S 520 36, 598 12"></path>
+        </svg>
+        <div class="dv__texto">
+          {divulgacion.texto.map((t) => <p>{t}</p>)}
+        </div>
       </div>
     </div>
   </section>
@@ -475,40 +478,84 @@ const datos = [persona(retrato.src)];
     }
   }
 
-  /* Divulgación */
+  /* Divulgación: una columna de periódico enmarcada */
+  .dv__caja {
+    position: relative;
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(1.5rem, 0.5rem + 4vw, 4.5rem);
+    border: 1px solid var(--carbon);
+    border-radius: var(--radio-suave);
+    text-align: center;
+  }
+
+  .dv__caja::before,
+  .dv__caja::after {
+    content: '';
+    position: absolute;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--blanco);
+    pointer-events: none;
+  }
+
+  .dv__caja::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: var(--radio-suave);
+  }
+
+  .dv__caja::after {
+    right: -1px;
+    bottom: -1px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: var(--radio-suave);
+  }
+
+  .dv__medio {
+    font-family: var(--f-titular);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+    color: var(--plata);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  }
+
   .dv__titulo {
-    font-size: clamp(2.25rem, 1.6rem + 3.2vw, 4.875rem);
-    line-height: 1.02;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+    line-height: 1.04;
     letter-spacing: -0.025em;
-    max-width: 12ch;
+    max-width: 14ch;
+    margin-inline: auto;
   }
 
   .dv__trazo {
     position: relative;
     display: block;
-    width: min(100%, 30rem);
-    height: 1.5rem;
-    margin-top: clamp(1rem, 2.5vw, 2rem);
+    width: min(70%, 22rem);
+    height: 1.25rem;
+    margin: clamp(1.25rem, 2.5vw, 2rem) auto 0;
   }
 
   .dv__texto {
     display: grid;
-    gap: 0.9rem;
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    gap: 1.25rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+    text-align: left;
+  }
+
+  .dv__texto p {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--carbon);
+    color: var(--plata);
     max-width: 38ch;
   }
 
-  @media (min-width: 1000px) {
-    .dv__titulo,
-    .dv__trazo {
-      grid-column: 1 / span 7;
-    }
-
+  @media (min-width: 760px) {
     .dv__texto {
-      grid-column: 8 / -1;
-      grid-row: 1 / span 2;
-      align-self: end;
-      margin-top: 0;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
     }
   }
 </style>

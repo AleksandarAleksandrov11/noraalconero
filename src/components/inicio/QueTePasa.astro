@@ -1,6 +1,6 @@
 ---
 /**
- * «¿Qué te pasa?»: situaciones con las palabras de la gente. Cada una lleva directa a su servicio.
+ * “¿Qué te pasa?”: situaciones con las palabras de la gente. Cada una lleva directa a su servicio.
  * Hace también de lista de servicios de inicio: al final, el enlace a todos.
  */
 import Flecha from '../Flecha.astro';
@@ -12,7 +12,6 @@ import { servicioPorSlug, urlServicio } from '../../data/servicios';
   <div class="contenedor">
     <div class="qtp__cabeza">
       <h2 id="titulo-qtp" class="titular t-seccion" data-anima="lineas">¿Qué te <em>pasa?</em></h2>
-      <p class="qtp__ayuda t-acero">Elige lo que más se parezca.</p>
     </div>
 
     <ul class="qtp__lista" role="list" data-filas>
@@ -22,7 +21,7 @@ import { servicioPorSlug, urlServicio } from '../../data/servicios';
             <span class="qtp__raya" data-fila-raya aria-hidden="true" />
             <a class="qtp__enlace con-flecha" href={urlServicio(s.servicio)}>
               <span class="qtp__texto" data-fila-texto>
-                «{s.frase}»
+                “{s.frase}”
               </span>
               <span class="qtp__area t-mini">{servicioPorSlug(s.servicio)?.corto}</span>
               <Flecha dibujar class="qtp__flecha" />
@@ -38,20 +37,7 @@ import { servicioPorSlug, urlServicio } from '../../data/servicios';
 
 <style>
   .qtp__cabeza {
-    display: grid;
-    gap: 0.75rem;
     margin-bottom: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  .qtp__ayuda {
-    max-width: 34ch;
-  }
-
-  @media (min-width: 900px) {
-    .qtp__cabeza {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-    }
   }
 
   .qtp__lista {

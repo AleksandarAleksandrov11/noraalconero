@@ -1,8 +1,8 @@
 ---
 /**
  * Mapa: antes de pulsar se ve un plano propio dibujado en trazo; Google Maps (que pone cookies)
- * sólo se carga si la persona pulsa «Ver mapa». La elección se recuerda en este navegador.
- * Sin JavaScript, «Ver mapa» abre Google Maps en otra pestaña.
+ * sólo se carga si la persona pulsa “Ver mapa”. La elección se recuerda en este navegador.
+ * Sin JavaScript, “Ver mapa” abre Google Maps en otra pestaña.
  */
 import { despacho, mapa } from '../config/despacho';
 import Flecha from './Flecha.astro';
@@ -96,7 +96,7 @@ const d = despacho.direccion;
 
   document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((caja) => {
     const ver = caja.querySelector<HTMLAnchorElement>('[data-mapa-ver]');
-    // Con JavaScript, «Ver mapa» carga el mapa aquí mismo (ya no abre otra pestaña).
+    // Con JavaScript, “Ver mapa” carga el mapa aquí mismo (ya no abre otra pestaña).
     if (ver) {
       ver.removeAttribute('target');
       ver.setAttribute('role', 'button');
@@ -227,7 +227,6 @@ const d = despacho.direccion;
     width: 100%;
     height: 100%;
     border: 0;
-    filter: grayscale(1) contrast(1.05);
     opacity: 0;
     transition: opacity var(--t-media) var(--ease);
   }
