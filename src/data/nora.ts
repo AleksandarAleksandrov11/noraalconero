@@ -11,9 +11,8 @@ export interface Momento {
 }
 
 export const intro = [
-  'Abogada ejerciente desde 2020.',
-  'Empezó en el Derecho laboral y hoy lleva también extranjería, herencias y familia.',
-  'Tiene su despacho en Medina de Pomar y atiende en toda España por teléfono y videollamada.',
+  'Abogada ejerciente desde 2020. Empezó en el Derecho laboral y hoy lleva también extranjería, herencias y familia.',
+  'Atiende en Medina de Pomar y, por teléfono o videollamada, en toda España.',
 ];
 
 export const trayectoria: Momento[] = [
@@ -29,8 +28,8 @@ export const trayectoria: Momento[] = [
   {
     lugar: 'Burgos',
     texto: [
-      'En un despacho laboralista lleva juicios, despidos, reclamaciones de cantidad, Seguridad Social e incapacidades.',
-      'Después dirige el equipo jurídico de Burgos y Soria de un despacho especializado en herencias.',
+      'En un despacho laboralista lleva juicios, despidos e incapacidades.',
+      'Después dirige el equipo jurídico de Burgos y Soria de un despacho de herencias.',
     ],
   },
   {
@@ -48,19 +47,15 @@ export const filosofia =
 export const comoTrabaja = [
   { verbo: 'Escucha', texto: 'Primero quiere saber qué te pasa y qué te preocupa.' },
   { verbo: 'Estudia', texto: 'Lee tu caso y tus papeles antes de opinar.' },
-  { verbo: 'Explica', texto: 'Te cuenta las opciones y las dificultades, sin rodeos.' },
-  { verbo: 'Informa', texto: 'Sabes en qué punto está tu asunto durante todo el proceso.' },
-  { verbo: 'Negocia', texto: 'Si se puede llegar a un acuerdo, se intenta. No todo acaba en un juicio.' },
+  { verbo: 'Explica', texto: 'Opciones y dificultades, sin rodeos. Y te tiene al día.' },
+  { verbo: 'Negocia', texto: 'Si hay acuerdo posible, se intenta. No todo acaba en juicio.' },
 ];
-
-export const asociados = '«Asociados» es la red de profesionales con la que colabora.';
 
 export const divulgacion = {
   seccion: 'Con todas las de la ley',
   medio: 'Merindades Digital',
   texto: [
-    'Así se llama la sección que dirige en Merindades Digital.',
-    'Allí explica temas legales con palabras normales. Ha hablado de despidos y de incapacidad permanente.',
+    'Su sección en Merindades Digital: temas legales con palabras normales, como los despidos o la incapacidad permanente.',
     'También ha dado una charla en Medina de Pomar sobre la mujer en la abogacía.',
   ],
 };

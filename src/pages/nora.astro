@@ -7,7 +7,7 @@ import Foto from '../components/Foto.astro';
 import Flecha from '../components/Flecha.astro';
 import Cierre from '../components/inicio/Cierre.astro';
 import { fotos } from '../data/fotos';
-import { intro, trayectoria, filosofia, comoTrabaja, asociados, divulgacion } from '../data/nora';
+import { intro, trayectoria, filosofia, comoTrabaja, divulgacion } from '../data/nora';
 import { urlCita } from '../data/servicios';
 import { migas, persona } from '../lib/seo';
 
@@ -33,12 +33,12 @@ const datos = [migas(ruta), persona(retrato.src)];
       <span class="nr__nombre">Nora <em>Alconero</em><span class="solo-lector">.</span></span>
       <span class="nr__oficio">Abogada en Medina de Pomar</span>
     </h1>
-    <div class="nr__foto-marco">
+    <div class="nr__foto-marco marco">
       <Foto
         foto={fotos.espejo}
         class="nr__foto"
         principal
-        sizes="(min-width: 900px) 48vw, 100vw"
+        sizes="(min-width: 900px) 27rem, 86vw"
         anchos={[480, 720, 960, 1200]}
       />
     </div>
@@ -86,7 +86,7 @@ const datos = [migas(ruta), persona(retrato.src)];
   <!-- Cómo trabaja -->
   <section class="ct seccion" aria-labelledby="titulo-ct">
     <div class="contenedor rejilla">
-      <div class="ct__foto-marco">
+      <div class="ct__foto-marco marco marco--izq">
         <Foto foto={fotos.brazos} class="ct__foto" sizes="(min-width: 900px) 34vw, 80vw" anchos={[480, 720, 960]} data-anima="cortina" />
       </div>
       <div class="ct__texto">
@@ -105,7 +105,6 @@ const datos = [migas(ruta), persona(retrato.src)];
             ))
           }
         </dl>
-        <p class="ct__asociados t-peq t-acero">{asociados}</p>
       </div>
     </div>
   </section>
@@ -143,7 +142,7 @@ const datos = [migas(ruta), persona(retrato.src)];
 
   .nr__nombre {
     display: block;
-    font-size: clamp(3.5rem, 1.6rem + 8.6vw, 10.5rem);
+    font-size: clamp(3rem, 2.1rem + 3.8vw, 5.5rem);
     line-height: 0.98;
     letter-spacing: -0.03em;
   }
@@ -159,13 +158,11 @@ const datos = [migas(ruta), persona(retrato.src)];
   }
 
   .nr__foto-marco {
-    margin-inline: calc(var(--margen) * -1);
+    width: min(86%, 24rem);
   }
 
-  /* Alto fijo y ancho completo: con aspect-ratio y max-height el navegador estrecharía la foto. */
   .nr__foto {
-    width: 100%;
-    height: min(125vw, 84svh);
+    aspect-ratio: 4 / 5;
   }
 
   .nr__intro {
@@ -206,15 +203,16 @@ const datos = [migas(ruta), persona(retrato.src)];
     }
 
     .nr__foto-marco {
-      grid-column: 7 / -1;
+      grid-column: 8 / span 4;
       grid-row: 1 / span 3;
-      margin-left: 0;
-      margin-right: calc(-1 * max(var(--margen), (100vw - var(--max)) / 2));
-      align-self: start;
+      width: auto;
+      max-width: 27rem;
+      justify-self: end;
+      align-self: center;
     }
 
     .nr__foto {
-      height: min(84svh, 56rem);
+      max-height: 70svh;
     }
   }
 
@@ -243,12 +241,9 @@ const datos = [migas(ruta), persona(retrato.src)];
     .nr__foto-marco {
       grid-column: 8 / -1;
       grid-row: 1 / span 3;
-      margin-left: 0;
+      width: auto;
+      max-width: 15rem;
       align-self: start;
-    }
-
-    .nr__foto {
-      height: 84svh;
     }
   }
 
@@ -275,7 +270,7 @@ const datos = [migas(ruta), persona(retrato.src)];
     margin: 0;
     padding: 0;
     display: grid;
-    gap: clamp(3.5rem, 9vw, 8rem);
+    gap: clamp(3rem, 6vw, 5.5rem);
   }
 
   .cam__momento {
@@ -286,7 +281,7 @@ const datos = [migas(ruta), persona(retrato.src)];
   .cam__punto {
     position: absolute;
     left: 0;
-    top: clamp(1.1rem, 0.6rem + 2.4vw, 3.4rem);
+    top: clamp(1rem, 0.7rem + 1.3vw, 2.3rem);
     width: 9px;
     height: 9px;
     margin-left: -4px;
@@ -294,8 +289,56 @@ const datos = [migas(ruta), persona(retrato.src)];
     background: var(--tinta);
   }
 
+  /* Con movimiento: el punto espera en gris y se enciende cuando llega el trazo */
+  .cam.is-vivo .cam__punto {
+    background: var(--plata);
+    transform: scale(0.75);
+    transition:
+      background var(--t-media) var(--ease),
+      transform var(--t-media) var(--ease);
+  }
+
+  .cam.is-vivo .cam__momento.is-llegado .cam__punto {
+    background: var(--tinta);
+    transform: scale(1);
+  }
+
+  /* Al llegar a Medina de Pomar, el punto se abre en un anillo que se queda */
+  .cam__momento:last-child .cam__punto::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border: 1px solid var(--tinta);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+
+  .cam.is-vivo .cam__momento:last-child .cam__punto::after {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .cam.is-vivo .cam__momento:last-child.is-llegado .cam__punto::after {
+    animation: cam-anillo 1.4s var(--ease) 0.15s forwards;
+  }
+
+  @keyframes cam-anillo {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.4);
+    }
+    60% {
+      opacity: 0.5;
+      transform: scale(1.5);
+    }
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+  }
+
   .cam__lugar {
-    font-size: clamp(2.75rem, 1.4rem + 6.2vw, 8rem);
+    font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4.25rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
   }
@@ -309,7 +352,7 @@ const datos = [migas(ruta), persona(retrato.src)];
     gap: 0.5rem;
     margin-top: clamp(1rem, 2vw, 1.5rem);
     max-width: 38ch;
-    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+    font-size: var(--fs-texto);
   }
 
   .cam__cuando {
@@ -403,17 +446,13 @@ const datos = [migas(ruta), persona(retrato.src)];
   .ct__verbo {
     font-family: var(--f-titular);
     font-style: italic;
-    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    font-size: clamp(1.75rem, 1.53rem + 0.939vw, 2.375rem);
     line-height: 1.1;
   }
 
   .ct__def {
     margin: 0;
     max-width: 40ch;
-  }
-
-  .ct__asociados {
-    margin-top: 1.5rem;
   }
 
   @media (min-width: 640px) {
@@ -426,6 +465,7 @@ const datos = [migas(ruta), persona(retrato.src)];
   @media (min-width: 900px) {
     .ct__foto-marco {
       grid-column: 1 / span 4;
+      max-width: 22rem;
       width: auto;
       align-self: start;
       position: sticky;
@@ -445,7 +485,7 @@ const datos = [migas(ruta), persona(retrato.src)];
 
   /* Divulgación */
   .dv__titulo {
-    font-size: clamp(2.5rem, 1.3rem + 5.4vw, 7.5rem);
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
     max-width: 12ch;
