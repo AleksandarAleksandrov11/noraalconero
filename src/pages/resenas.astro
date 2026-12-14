@@ -52,7 +52,9 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   <section class="rs-cabeza contenedor rejilla">
     <div class="rs-cabeza__migas"><Migas items={ruta} /></div>
     <h1 class="rs-cabeza__titulo">Lo que <em>cuentan</em></h1>
-    <p class="rs-cabeza__sub t-grande t-acero">Opiniones reales de clientes del despacho, tal y como las escribieron.</p>
+    <p class="rs-cabeza__sub t-grande t-acero">
+      {todasComprobadas ? 'Opiniones de clientes del despacho, tal y como las escribieron.' : 'Opiniones de Google sobre el despacho, tal y como las escribieron.'}
+    </p>
   </section>
 
   {
