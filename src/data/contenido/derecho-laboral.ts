@@ -49,7 +49,6 @@ export const derechoLaboral: ContenidoServicio = {
     texto:
       'Horas, cambios, mensajes, quién estaba delante. Tu empresa tiene que registrar tu jornada cada día y guardar ese registro cuatro años. Puedes pedirlo: es tu mejor prueba.',
   },
-  caso: 'Un trabajador hacía las tareas de una categoría superior a la suya. Se le reconoció esa categoría y se le pagaron las diferencias de sueldo.',
   preguntas: [
     {
       pregunta: '¿Qué hago si mi empresa no me paga?',
@@ -83,5 +82,5 @@ export const derechoLaboral: ContenidoServicio = {
     { texto: 'Estatuto de los Trabajadores, arts. 29, 34, 35, 38, 39, 41, 50, 58 y 59', url: BOE.et },
     { texto: 'Ley reguladora de la jurisdicción social, arts. 63, 103 y 114', url: BOE.lrjs },
   ],
-  orden: ['suena', 'ayudamos', 'ojo', 'bloque', 'pasos', 'caso', 'preguntas'],
+  orden: ['suena', 'ayudamos', 'ojo', 'bloque', 'pasos', 'preguntas'],
 };

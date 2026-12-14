@@ -45,7 +45,6 @@ export const incapacidadPermanente: ContenidoServicio = {
     texto:
       'Es lo que tienes para la reclamación previa si te deniegan la incapacidad. Si el INSS no contesta en 45 días, la respuesta es no, y empiezan otros 30 para demandar.',
   },
-  caso: 'Un trabajador con secuelas de un accidente laboral obtuvo la incapacidad permanente total.',
   preguntas: [
     {
       pregunta: '¿Me dan la incapacidad por llevar mucho tiempo de baja?',
@@ -82,5 +81,5 @@ export const incapacidadPermanente: ContenidoServicio = {
     },
     { texto: 'Ley reguladora de la jurisdicción social, art. 71', url: BOE.lrjs },
   ],
-  orden: ['suena', 'bloque', 'pasos', 'ojo', 'ayudamos', 'caso', 'preguntas'],
+  orden: ['suena', 'bloque', 'pasos', 'ojo', 'ayudamos', 'preguntas'],
 };

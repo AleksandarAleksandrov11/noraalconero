@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Flecha from '../../components/Flecha.astro';
 import Cierre from '../../components/inicio/Cierre.astro';
+import Monograma from '../../components/Monograma.astro';
 import { servicios, grupos, urlServicio } from '../../data/servicios';
 
 
@@ -20,9 +21,32 @@ const lineaGrupo: Record<string, string> = {
   imagen="/og/servicios.png"
   datos={[]}
 >
-  <section class="sx-cabeza contenedor">
-    <h1 class="t-portada sx-cabeza__titulo">Lo que <em>hacemos</em></h1>
-    <p class="t-grande t-acero sx-cabeza__sub">Tres áreas. Busca lo que te pasa y pide cita.</p>
+  <section class="sx-cabeza oscuro" data-tono="oscuro" aria-labelledby="titulo-sx">
+    <div class="sx-cabeza__mono" aria-hidden="true">
+      <Monograma id="sx-mono" dibujar auto retrasoInicial={0.1} />
+    </div>
+    <div class="contenedor rejilla sx-cabeza__rejilla">
+      <div class="sx-cabeza__texto">
+        <h1 id="titulo-sx" class="t-portada sx-cabeza__titulo">Lo que <em>hacemos</em></h1>
+        <p class="t-grande sx-cabeza__sub">Tres áreas. Busca lo que te pasa y pide cita.</p>
+      </div>
+      <ol class="sx-areas" role="list">
+        {
+          porGrupo.map(({ grupo, lista }, i) => (
+            <li>
+              <a class="sx-area con-flecha" href={`#grupo-${i}`}>
+                <span class="sx-area__num cifras" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="sx-area__nombre">{grupo}</span>
+                <span class="sx-area__lista t-peq">{lista.map((s) => s.corto).join(' · ')}</span>
+                <Flecha dibujar class="sx-area__flecha" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </section>
 
   {
@@ -70,18 +94,114 @@ const lineaGrupo: Record<string, string> = {
 </Base>
 
 <style>
+  /* Cabeza oscura: título a un lado, las tres áreas al otro y el monograma dibujándose detrás */
   .sx-cabeza {
-    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
-    padding-bottom: clamp(3rem, 7vw, 6rem);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-top: calc(var(--cabecera) + clamp(2.5rem, 6vw, 5rem));
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
   }
 
-  .sx-cabeza__titulo {
-    margin-top: clamp(1rem, 3vw, 2rem);
+  .sx-cabeza__mono {
+    position: absolute;
+    z-index: -1;
+    left: var(--margen);
+    bottom: 1.5rem;
+    width: min(100% - 2 * var(--margen), 52rem);
+    color: var(--carbon);
+    pointer-events: none;
+  }
+
+  .sx-cabeza__mono :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .sx-cabeza__rejilla {
+    row-gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: end;
   }
 
   .sx-cabeza__sub {
     margin-top: 1rem;
-    max-width: 34ch;
+    max-width: 30ch;
+    color: var(--plata);
+  }
+
+  .sx-areas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--carbon);
+  }
+
+  .sx-areas li {
+    border-bottom: 1px solid var(--carbon);
+  }
+
+  .sx-area {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    row-gap: 0.3rem;
+    align-items: baseline;
+    padding-block: clamp(1.1rem, 2.2vw, 1.6rem);
+    text-decoration: none;
+    color: var(--blanco);
+  }
+
+  .sx-area__num {
+    font-family: var(--f-titular);
+    font-size: 1.125rem;
+    color: var(--plata);
+  }
+
+  .sx-area__nombre {
+    font-family: var(--f-titular);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.875rem);
+    line-height: 1.1;
+    transition: translate var(--t-media) var(--ease);
+  }
+
+  .sx-area__lista {
+    grid-column: 2;
+    color: var(--plata);
+  }
+
+  .sx-area :global(.sx-area__flecha) {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  @media (hover: hover) {
+    .sx-area:hover .sx-area__nombre {
+      translate: 0.5rem 0;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .sx-cabeza {
+      min-height: clamp(34rem, 82svh, 50rem);
+      display: grid;
+      align-items: center;
+    }
+
+    .sx-cabeza__texto {
+      grid-column: 1 / span 6;
+    }
+
+    .sx-areas {
+      grid-column: 8 / -1;
+    }
+
+    .sx-cabeza__mono {
+      width: min(58%, 56rem);
+    }
   }
 
   .sx-grupo__cabeza {
@@ -171,11 +291,5 @@ const lineaGrupo: Record<string, string> = {
   .sx-penal {
     margin-top: clamp(3rem, 6vw, 5rem);
     max-width: 60ch;
-  }
-
-  @media (min-width: 1000px) {
-    .sx-penal {
-      grid-column: 6 / -1;
-    }
   }
 </style>

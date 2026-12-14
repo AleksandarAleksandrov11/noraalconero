@@ -1,14 +1,11 @@
 ---
 /**
- * Cabeza de una página de servicio: título, una frase y los dos botones; a la derecha, una foto de Nora
- * que llega hasta el borde. Detrás del texto, el monograma muy tenue, como en la pared del despacho.
- * En móvil la foto va debajo, a todo el ancho. Nada encima de la foto.
+ * Cabeza de una página de servicio: título, una frase y los dos botones. Al lado, el monograma en grande,
+ * dibujándose al cargar, como en la pared del despacho. Siempre entero: nunca lo corta el final de la sección.
  */
 import Flecha from '../Flecha.astro';
-import Foto from '../Foto.astro';
 import Monograma from '../Monograma.astro';
 import { cursiva } from '../../lib/texto';
-import type { FotoDatos } from '../../data/fotos';
 
 interface Props {
   titulo: string;
@@ -16,13 +13,14 @@ interface Props {
   slug: string;
   cita: string;
   whatsapp: string;
-  foto: FotoDatos;
 }
-const { titulo, frase, slug, cita, whatsapp, foto } = Astro.props;
+const { titulo, frase, slug, cita, whatsapp } = Astro.props;
 ---
 
 <section class="svc fondo-perla">
-  <Monograma id={`svc-mono-${slug}`} class="svc__mono" />
+  <div class="svc__mono" aria-hidden="true">
+    <Monograma id={`svc-mono-${slug}`} dibujar auto retrasoInicial={0.1} />
+  </div>
   <div class="svc__contenido contenedor rejilla">
     <div class="svc__texto">
       <h1 class="svc__titulo" set:html={cursiva(titulo, `srv-${slug}`)} />
@@ -38,9 +36,6 @@ const { titulo, frase, slug, cita, whatsapp, foto } = Astro.props;
       </div>
     </div>
   </div>
-  <div class="svc__foto-caja">
-    <Foto foto={foto} principal class="svc__foto" sizes="(min-width: 900px) 42vw, 100vw" />
-  </div>
 </section>
 
 <style>
@@ -50,20 +45,27 @@ const { titulo, frase, slug, cita, whatsapp, foto } = Astro.props;
     isolation: isolate;
   }
 
+  /* Móvil: detrás del texto, abajo a la derecha y dentro de la sección */
   .svc__mono {
     position: absolute;
     z-index: -1;
-    left: calc(var(--margen) * 0.5);
-    bottom: -12%;
-    width: min(62rem, 90%);
-    height: auto;
-    color: var(--gris);
+    right: var(--margen);
+    bottom: 1.25rem;
+    width: min(100% - 2 * var(--margen), 30rem);
+    color: var(--plata);
+    opacity: 0.6;
     pointer-events: none;
   }
 
+  .svc__mono :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   .svc__contenido {
-    padding-top: calc(var(--cabecera) + clamp(2rem, 5vw, 4rem));
-    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+    padding-top: calc(var(--cabecera) + clamp(2.5rem, 6vw, 4.5rem));
+    padding-bottom: clamp(9rem, 40vw, 13rem);
   }
 
   .svc__texto {
@@ -100,58 +102,46 @@ const { titulo, frase, slug, cita, whatsapp, foto } = Astro.props;
     margin-top: 0.5rem;
   }
 
-  .svc__foto-caja :global(.svc__foto) {
-    aspect-ratio: 5 / 4;
-  }
-
-  /* Ordenador: la foto ocupa la columna derecha, de la cabecera hasta abajo y hasta el borde */
+  /* Ordenador: el monograma a la derecha, centrado en la altura que queda bajo la cabecera */
   @media (min-width: 900px) {
     .svc {
-      min-height: clamp(36rem, 88svh, 52rem);
+      min-height: clamp(34rem, 80svh, 48rem);
       display: grid;
       align-items: center;
+    }
+
+    .svc__contenido {
+      padding-bottom: clamp(3.5rem, 7vw, 6rem);
     }
 
     .svc__texto {
       grid-column: 1 / span 7;
     }
 
-    .svc__foto-caja {
-      position: absolute;
-      top: var(--cabecera);
-      right: 0;
-      bottom: 0;
-      width: 40%;
-      border-left: 1px solid var(--tinta);
-    }
-
-    .svc__foto-caja :global(.svc__foto) {
-      height: 100%;
-      aspect-ratio: auto;
-    }
-
     .svc__mono {
-      width: min(58rem, 62%);
+      top: calc(var(--cabecera) + (100% - var(--cabecera)) / 2);
+      bottom: auto;
+      right: max(var(--margen), (100% - var(--max)) / 2);
+      width: min(44%, 44rem);
+      transform: translateY(-50%);
+      opacity: 1;
     }
   }
 
-  /* Móvil en horizontal: la foto se queda al lado, estrecha */
+  /* Móvil en horizontal: pequeño, a la derecha */
   @media (max-width: 899px) and (orientation: landscape) and (max-height: 560px) {
+    .svc__contenido {
+      padding-bottom: 3rem;
+    }
+
     .svc__texto {
       grid-column: 1 / span 8;
     }
 
-    .svc__foto-caja {
-      position: absolute;
-      top: var(--cabecera);
-      right: 0;
-      bottom: 0;
-      width: 30%;
-    }
-
-    .svc__foto-caja :global(.svc__foto) {
-      height: 100%;
-      aspect-ratio: auto;
+    .svc__mono {
+      width: 34%;
+      bottom: auto;
+      top: calc(var(--cabecera) + 1.5rem);
     }
   }
 </style>

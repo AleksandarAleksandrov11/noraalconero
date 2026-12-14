@@ -30,6 +30,6 @@ export const contenidos: Record<string, ContenidoServicio> = Object.fromEntries(
 
 export function contenidoDe(slug: string): ContenidoServicio {
   const c = contenidos[slug];
-  if (!c) throw new Error(`Falta el contenido del servicio «${slug}» en src/data/contenido/`);
+  if (!c) throw new Error(`Falta el contenido del servicio “${slug}” en src/data/contenido/`);
   return c;
 }

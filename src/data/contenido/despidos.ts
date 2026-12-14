@@ -39,7 +39,7 @@ export const despidos: ContenidoServicio = {
     ],
   },
   pasos: [
-    { titulo: 'Recibes la carta.', texto: 'Firma «recibí, no conforme» y la fecha. Nada más.' },
+    { titulo: 'Recibes la carta.', texto: 'Firma “recibí, no conforme” y la fecha. Nada más.' },
     { titulo: 'Nos la traes.', texto: 'Con el finiquito, el contrato y tus últimas nóminas.' },
     {
       titulo: 'Papeleta de conciliación.',
@@ -66,7 +66,7 @@ export const despidos: ContenidoServicio = {
     {
       pregunta: '¿Qué pasa si firmo lo que me da la empresa?',
       respuesta:
-        'Firmar que has recibido la carta no es aceptar el despido. Escribe «recibí, no conforme» y la fecha. Con el finiquito, igual: si no estás de acuerdo, no firmes que lo estás.',
+        'Firmar que has recibido la carta no es aceptar el despido. Escribe “recibí, no conforme” y la fecha. Con el finiquito, igual: si no estás de acuerdo, no firmes que lo estás.',
     },
     {
       pregunta: '¿Cuánto me corresponde si el despido es improcedente?',

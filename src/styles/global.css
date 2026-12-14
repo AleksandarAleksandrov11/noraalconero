@@ -707,7 +707,7 @@ a[href^='tel:'] {
   }
 }
 
-/* Máscaras de los titulares que suben por líneas: con aire para rabos, tildes y «¿» */
+/* Máscaras de los titulares que suben por líneas: con aire para rabos, tildes y “¿” */
 .sl-mask {
   padding-block: 0.08em 0.16em;
   margin-block: -0.08em -0.16em;
@@ -767,45 +767,18 @@ a[href^='tel:'] {
   row-gap: 0;
 }
 
-/* El título va encima de su contenido y una línea fina lo une con el resto de la sección */
+/* El título va encima de su contenido */
 .dos-col__cabeza {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(1rem, 3vw, 2.5rem);
   margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
 .dos-col__cabeza > * {
-  flex: 0 1 auto;
   max-width: 22ch;
-}
-
-.dos-col__cabeza::after {
-  content: '';
-  flex: 1 1 3rem;
-  height: 1px;
-  margin-bottom: 0.55em;
-  background: var(--plata);
 }
 
 .dos-col__cuerpo {
   grid-column: 1 / -1;
-}
-
-/* En móvil el título ocupa casi todo el ancho: la línea va debajo, corta */
-@media (max-width: 699px) {
-  .dos-col__cabeza {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .dos-col__cabeza::after {
-    flex: none;
-    width: 3.5rem;
-    margin: 0;
-  }
 }
 
 /* Trazo que se dibuja solo al cargar (sin esperar a JavaScript) */

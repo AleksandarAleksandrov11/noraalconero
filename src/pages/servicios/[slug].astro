@@ -10,10 +10,8 @@ import Ayudamos from '../../components/servicio/Ayudamos.astro';
 import BloqueServicio from '../../components/servicio/Bloque.astro';
 import Pasos from '../../components/servicio/Pasos.astro';
 import Ojo from '../../components/servicio/Ojo.astro';
-import Caso from '../../components/servicio/Caso.astro';
 import Preguntas from '../../components/Preguntas.astro';
 import Relacionados from '../../components/servicio/Relacionados.astro';
-import Revision from '../../components/servicio/Revision.astro';
 import Cierre from '../../components/inicio/Cierre.astro';
 import { servicios, servicioPorSlug, urlServicio, urlCita, whatsappServicio, type ServicioIndice } from '../../data/servicios';
 import { contenidoDe } from '../../data/contenido';
@@ -32,22 +30,20 @@ const { servicio } = Astro.props;
 const c = contenidoDe(servicio.slug);
 const url = urlServicio(servicio.slug);
 
-// Fotos de Nora, repartidas para que dos servicios seguidos no empiecen igual: una arriba y otra en «En qué te ayudamos».
+// Foto de Nora en “En qué te ayudamos”, repartida para que dos servicios seguidos no la repitan.
 const lista = [fotos.brazos, fotos.espejo, fotos.gafas];
 const n = servicios.findIndex((s) => s.slug === servicio.slug);
-const fotoCabeza = lista[n % lista.length]!;
-const fotoAyuda = lista[(n + 1) % lista.length]!;
+const fotoAyuda = lista[n % lista.length]!;
 
 const cercanos = c.relacionados.map((s) => servicioPorSlug(s)).filter((s): s is ServicioIndice => Boolean(s));
 
 // Piezas que existen en esta página, en su orden.
 const orden = (c.orden ?? ORDEN_BASE).filter((p: Pieza) => {
   if (p === 'bloque') return Boolean(c.bloque);
-  if (p === 'caso') return Boolean(c.caso);
   return true;
 });
 
-// Fondos alternos (blanco / perla). La cabeza es perla; «Ojo» es siempre oscuro y no cuenta.
+// Fondos alternos (blanco / perla). La cabeza es perla; “Ojo” es siempre oscuro y no cuenta.
 let perla = false;
 const fondos = new Map<Pieza, boolean>();
 for (const p of orden) {
@@ -72,7 +68,6 @@ const datos = [
     slug={servicio.slug}
     cita={urlCita(servicio.tema)}
     whatsapp={whatsappServicio(servicio)}
-    foto={fotoCabeza}
   />
 
   {
@@ -88,9 +83,7 @@ const datos = [
         case 'pasos':
           return <Pasos pasos={c.pasos} fondo={fondo} />;
         case 'ojo':
-          return <Ojo grande={c.ojo.grande} texto={c.ojo.texto} />;
-        case 'caso':
-          return c.caso ? <Caso texto={c.caso} fondo={fondo} /> : null;
+          return <Ojo grande={c.ojo.grande} texto={c.ojo.texto} cita={urlCita(servicio.tema)} />;
         case 'preguntas':
           return <Preguntas preguntas={c.preguntas} fondo={fondo} />;
         default:
@@ -102,6 +95,4 @@ const datos = [
   {hayRelacionados && <Relacionados servicios={cercanos} fondo={fondoRelacionados} />}
 
   <Cierre fondo={fondoCierre ? 'perla' : 'blanco'} />
-
-  <Revision fuentes={c.fuentes} />
 </Base>

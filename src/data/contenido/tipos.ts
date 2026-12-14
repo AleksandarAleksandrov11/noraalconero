@@ -23,14 +23,14 @@ export interface Fuente {
 export interface Bloque {
   titulo: string;
   entrada?: string;
-  /** Filas «nombre — explicación». */
+  /** Filas “nombre — explicación”. */
   filas?: { nombre: string; texto: string }[];
   /** Cierre del bloque, en grande. */
   remate?: string;
 }
 
 /** Piezas que se pueden reordenar para que las páginas no parezcan copias. */
-export type Pieza = 'suena' | 'ayudamos' | 'bloque' | 'pasos' | 'ojo' | 'caso' | 'preguntas';
+export type Pieza = 'suena' | 'ayudamos' | 'bloque' | 'pasos' | 'ojo' | 'preguntas';
 
 export interface ContenidoServicio {
   slug: string;
@@ -42,8 +42,6 @@ export interface ContenidoServicio {
   bloque?: Bloque;
   pasos: Paso[];
   ojo: { grande: string; texto: string };
-  /** Resultado anterior, anónimo. Lleva siempre la advertencia. Pendiente del visto bueno de Nora. */
-  caso?: string;
   preguntas: Pregunta[];
   relacionados: string[];
   /** Mes de la última revisión, AAAA-MM. */
@@ -53,7 +51,7 @@ export interface ContenidoServicio {
   orden?: Pieza[];
 }
 
-export const ORDEN_BASE: Pieza[] = ['suena', 'ayudamos', 'bloque', 'pasos', 'ojo', 'caso', 'preguntas'];
+export const ORDEN_BASE: Pieza[] = ['suena', 'ayudamos', 'bloque', 'pasos', 'ojo', 'preguntas'];
 
 export const BOE = {
   et: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',

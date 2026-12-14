@@ -1,5 +1,5 @@
 ---
-/** «¿Te suena?»: situaciones reales, con las palabras de la gente. */
+/** “¿Te suena?”: situaciones reales, con las palabras de la gente. */
 interface Props {
   frases: string[];
   fondo: boolean;
@@ -15,7 +15,7 @@ const { frases, fondo } = Astro.props;
         frases.map((f) => (
           <li class="sue__fila" data-fila>
             <span class="sue__raya" data-fila-raya aria-hidden="true" />
-            <p class="sue__frase" data-fila-texto>«{f}»</p>
+            <p class="sue__frase" data-fila-texto>“{f}”</p>
           </li>
         ))
       }
@@ -35,6 +35,16 @@ const { frases, fondo } = Astro.props;
     .sue__lista {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--hueco);
+    }
+
+    /* Si son impares, la última ocupa las dos columnas y va centrada */
+    .sue__fila:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .sue__fila:last-child:nth-child(odd) .sue__frase {
+      max-width: none;
+      text-align: center;
     }
   }
 
