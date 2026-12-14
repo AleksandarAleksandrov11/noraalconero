@@ -117,6 +117,7 @@ const d = despacho.direccion;
     overflow: hidden;
     background: var(--perla);
     border: var(--linea);
+    border-radius: var(--radio-suave);
   }
 
   @media (min-width: 900px) {
@@ -143,9 +144,8 @@ const d = despacho.direccion;
   .mapa__dibujo path {
     fill: none;
     stroke: var(--plata);
-    stroke-width: 1.25;
+    stroke-width: 1.4;
     stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
   }
 
   .mapa__dibujo .mapa__fina {
@@ -154,7 +154,7 @@ const d = despacho.direccion;
 
   .mapa__dibujo .mapa__principal {
     stroke: var(--tinta);
-    stroke-width: 1.5;
+    stroke-width: 1.8;
   }
 
   .mapa__punto circle {

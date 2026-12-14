@@ -18,11 +18,11 @@
   --f-titular: var(--font-titular), 'Playfair Display', Georgia, serif;
   --f-texto: var(--font-texto), 'Poppins', Arial, sans-serif;
 
-  --fs-portada: clamp(2.75rem, 1.8rem + 4.75vw, 7.5rem); /* 44 → 120 */
-  --fs-h2: clamp(2rem, 1.5rem + 2.5vw, 4.5rem); /* 32 → 72 */
-  --fs-h3: clamp(1.5rem, 1.25rem + 1.25vw, 2.5rem);
-  --fs-grande: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  --fs-texto: clamp(1.0625rem, 1.027rem + 0.179vw, 1.1875rem); /* 17 → 19 */
+  --fs-portada: clamp(2.5rem, 1.75rem + 3.6vw, 5.75rem); /* 40 → 92 */
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 3.375rem); /* 30 → 54 */
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.75vw, 2rem);
+  --fs-grande: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --fs-texto: clamp(1rem, 0.975rem + 0.12vw, 1.0625rem); /* 16 → 17 */
   --fs-peq: 0.9375rem;
   --fs-mini: 0.875rem;
 
@@ -31,10 +31,10 @@
   --medida: 65ch;
 
   /* Espacio */
-  --margen: clamp(1.25rem, 0.6rem + 3.6vw, 5rem);
+  --margen: clamp(1.25rem, 0.4rem + 4.5vw, 7rem);
   --hueco: clamp(1rem, 0.6rem + 1.4vw, 2rem);
-  --seccion: clamp(4.5rem, 2.9rem + 5.1vw, 12.5rem); /* 72 → 200 */
-  --max: 1680px;
+  --seccion: clamp(4rem, 2.8rem + 4vw, 9rem); /* 64 → 144 */
+  --max: 1240px;
   --cabecera: 4.25rem;
 
   /* Movimiento */
@@ -46,6 +46,7 @@
 
   --linea: 1px solid var(--gris);
   --radio: 2px;
+  --radio-suave: 6px; /* tarjetas y formulario: esquinas un pelín redondeadas */
 
   color-scheme: light;
 }
@@ -257,12 +258,12 @@ li {
 }
 
 .prosa h2 {
-  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  font-size: clamp(1.625rem, 1.35rem + 1vw, 2.25rem);
   margin-top: 2.2em;
 }
 
 .prosa h3 {
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
   margin-top: 1.8em;
 }
 
@@ -403,6 +404,37 @@ a[href^='tel:'] {
 }
 
 /* ---------------------------------------------------------------- */
+/* Marco de foto: paspartú blanco, filo gris y una línea negra detrás  */
+/* ---------------------------------------------------------------- */
+
+.marco {
+  position: relative;
+  padding: clamp(0.5rem, 0.9vw, 0.8rem);
+  background: var(--blanco);
+  border: 1px solid var(--plata);
+  border-radius: var(--radio);
+  isolation: isolate;
+  margin: 0 0.9rem 0.9rem 0;
+}
+
+.marco::after {
+  content: '';
+  position: absolute;
+  inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  z-index: -1;
+}
+
+.marco--izq {
+  margin: 0 0 0.9rem 0.9rem;
+}
+
+.marco--izq::after {
+  inset: 0.9rem 0.9rem -0.9rem -0.9rem;
+}
+
+/* ---------------------------------------------------------------- */
 /* Enlaces con trazo                                                 */
 /* ---------------------------------------------------------------- */
 
@@ -478,13 +510,13 @@ a[href^='tel:'] {
   overflow: visible;
 }
 
+/* Sin vector-effect: non-scaling-stroke, que rompe el trazo que se dibuja al pasar el ratón */
 .flecha path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.25;
+  stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
 }
 
 /* ---------------------------------------------------------------- */
@@ -744,14 +776,16 @@ a[href^='tel:'] {
 }
 
 /* Trazo que se dibuja solo al cargar (sin esperar a JavaScript) */
-.trazo-entra path {
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.01;
-  animation: trazo-entra 1.6s var(--ease-pluma) 0.25s forwards;
+/* Se descubre de izquierda a derecha (clip-path: el trazo discontinuo falla con non-scaling-stroke) */
+.trazo-entra {
+  animation: trazo-entra 1.6s var(--ease-pluma) 0.25s both;
 }
 
 @keyframes trazo-entra {
+  from {
+    clip-path: inset(-50% 102% -50% -2%);
+  }
   to {
-    stroke-dashoffset: 0;
+    clip-path: inset(-50% -2% -50% -2%);
   }
 }

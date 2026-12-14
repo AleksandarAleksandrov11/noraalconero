@@ -23,47 +23,31 @@ function trazos(raiz: Element): SVGGeometryElement[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Portada: el monograma se deshace en una línea al bajar               */
+/* Revelar un trazo de un extremo a otro                                */
 /* ------------------------------------------------------------------ */
-function portada() {
-  const sec = document.querySelector<HTMLElement>('[data-portada]');
-  if (!sec) return;
-  const svg = sec.querySelector('[data-monograma]');
-  const lineas = svg ? [...svg.querySelectorAll<SVGPathElement>('.monograma__trazo')] : [];
-  const hilo = sec.querySelector<SVGPathElement>('[data-hilo-portada]');
-  if (!lineas.length) return;
-
-  // Cuando el usuario empieza a bajar, el dibujo inicial termina y el scroll toma el control.
-  let tomado = false;
-  const tomar = () => {
-    if (tomado) return;
-    tomado = true;
-    svg?.classList.remove('monograma--auto');
-    gsap.set(lineas, { strokeDashoffset: 0 });
-  };
-
-  if (hilo) gsap.set(hilo, { strokeDasharray: '1 2', strokeDashoffset: 1.01 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: {
-      trigger: sec,
-      start: 'top top',
-      end: 'bottom 20%',
-      scrub: 0.6,
-      onUpdate: (st) => {
-        if (st.progress > 0.001) tomar();
-      },
-    },
+// Los trazos finos usan vector-effect: non-scaling-stroke, y con eso el trazo discontinuo
+// (stroke-dasharray + pathLength) no se dibuja poco a poco: sale entero o a medias.
+// Por eso los trazos largos se descubren con clip-path, que avanza exacto con el scroll.
+type Eje = 'x' | 'y';
+function recorte(eje: Eje, p: number): string {
+  if (eje === 'x') return `inset(-50% ${(1 - p) * 104 - 2}% -50% -2%)`;
+  // En vertical deja margen abajo: el trazo puede acabar en una curva que sale de su caja.
+  return `inset(-2% -50% ${(1 - p) * 115 - 15}% -50%)`;
+}
+function eje(el: Element): Eje {
+  const r = el.getBoundingClientRect();
+  return r.width >= r.height ? 'x' : 'y';
+}
+function revelar(el: Element, vars: gsap.TweenVars, ejeFijo?: Eje): gsap.core.Tween {
+  const e = ejeFijo ?? eje(el);
+  const o = { p: 0 };
+  gsap.set(el, { clipPath: recorte(e, 0) });
+  return gsap.to(o, {
+    p: 1,
+    ...vars,
+    onUpdate: () => gsap.set(el, { clipPath: recorte(e, o.p) }),
+    onComplete: () => gsap.set(el, { clipPath: 'none' }),
   });
-  // Cada trazo se recoge hacia su final, en el mismo orden en que se escribió;
-  // la cola (pieza 5) es la última y se convierte en el hilo que baja.
-  const orden = [0, 1, 2, 3, 6, 7, 5, 4];
-  orden.forEach((i, n) => {
-    const l = lineas[i];
-    if (l) tl.to(l, { strokeDashoffset: -1, duration: 1 }, n * 0.18);
-  });
-  if (hilo) tl.to(hilo, { strokeDashoffset: 0, duration: 1.2 }, 0.9);
 }
 
 /* ------------------------------------------------------------------ */
@@ -190,6 +174,10 @@ function revelados(movil: boolean) {
         break;
       }
       case 'trazos': {
+        if (el instanceof SVGSVGElement && el.classList.contains('hilo')) {
+          revelar(el, { duration: dur * 1.6, ease: PLUMA, scrollTrigger: st });
+          break;
+        }
         const ps = trazos(el);
         gsap.set(ps, { strokeDasharray: '1 2', strokeDashoffset: 1.01 });
         gsap.to(ps, { strokeDashoffset: 0, duration: dur * 1.6, ease: PLUMA, stagger: 0.08, scrollTrigger: st });
@@ -247,7 +235,9 @@ function pasos(movil: boolean) {
   sec.classList.add('is-viva');
   // 0,58 de opacidad: lo apagado sigue pasando el contraste (4,5:1) sobre tinta.
   gsap.set(items, { opacity: (i: number) => (i === 0 ? 1 : 0.58) });
-  gsap.set(trazo, { strokeDasharray: '1 2', strokeDashoffset: 1.01 });
+  const svgTrazo = trazo.ownerSVGElement!;
+  gsap.set(svgTrazo, { clipPath: recorte('x', 0) });
+  const avance = { p: 0 };
 
   const n = items.length;
   const tl = gsap.timeline({
@@ -255,23 +245,35 @@ function pasos(movil: boolean) {
     scrollTrigger: {
       trigger: sec,
       start: 'top top',
-      end: () => `+=${Math.round(window.innerHeight * 1.6)}`,
+      end: () => `+=${Math.round(window.innerHeight * 2.2)}`,
       pin: true,
       scrub: 0.6,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      onUpdate: (st) => {
-        const t = st.progress * n;
-        items.forEach((p, i) => p.classList.toggle('is-hecho', t >= i - 0.02));
-      },
       onLeave: () => items.forEach((p) => p.classList.add('is-hecho')),
     },
   });
-  tl.to(trazo, { strokeDashoffset: 0, duration: n }, 0);
+  // El trazo cruza cada punto en 0, 25, 50 y 75 % del ancho: cada paso se enciende justo
+  // cuando la línea llega a él, y al final la línea sigue hasta el borde, como la cola del monograma.
+  tl.to(
+    avance,
+    {
+      p: 1,
+      duration: 1,
+      onUpdate: () => {
+        gsap.set(svgTrazo, { clipPath: recorte('x', avance.p) });
+        const visto = avance.p * 104 - 2; // % del ancho ya dibujado (como en recorte)
+        items.forEach((p, i) => p.classList.toggle('is-hecho', visto >= (100 * i) / n - 0.5));
+      },
+    },
+    0,
+  );
   items.forEach((p, i) => {
-    if (i > 0) tl.to(p, { opacity: 1, duration: 0.35 }, i - 0.2);
+    if (i > 0) tl.to(p, { opacity: 1, duration: 0.06 }, ((100 * i) / n + 2) / 104 - 0.03);
   });
+  tl.to({}, { duration: 0.12 });
   return () => {
+    gsap.set(svgTrazo, { clipPath: 'none' });
     sec.classList.remove('is-viva');
     items.forEach((p) => p.classList.remove('is-hecho'));
   };
@@ -282,17 +284,38 @@ function pasos(movil: boolean) {
 /* ------------------------------------------------------------------ */
 function hilos() {
   document.querySelectorAll<SVGPathElement>('[data-hilo]').forEach((p) => {
-    const sec = p.closest('section') ?? p;
-    gsap.fromTo(
-      p,
-      { strokeDasharray: '1 2', strokeDashoffset: 1.01 },
-      {
-        strokeDashoffset: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom 60%', scrub: 0.6 },
-      },
+    const svg = p.ownerSVGElement;
+    if (!svg) return;
+    // La punta del trazo va siempre a la misma altura de la pantalla (60 %): baja al ritmo del scroll.
+    revelar(
+      svg,
+      { ease: 'none', scrollTrigger: { trigger: svg, start: 'top 60%', end: 'bottom 60%', scrub: 0.3 } },
+      'y',
     );
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Camino de Nora: cada lugar se enciende cuando el trazo llega a él   */
+/* ------------------------------------------------------------------ */
+function camino() {
+  const sec = document.querySelector<HTMLElement>('[data-camino]');
+  if (!sec) return;
+  const momentos = [...sec.querySelectorAll<HTMLElement>('.cam__momento')];
+  sec.classList.add('is-vivo');
+  momentos.forEach((m) => {
+    const punto = m.querySelector('[data-camino-punto]');
+    ScrollTrigger.create({
+      trigger: punto ?? m,
+      start: 'center 60%',
+      onEnter: () => m.classList.add('is-llegado'),
+      onLeaveBack: () => m.classList.remove('is-llegado'),
+    });
+  });
+  return () => {
+    sec.classList.remove('is-vivo');
+    momentos.forEach((m) => m.classList.remove('is-llegado'));
+  };
 }
 
 export function iniciarMovimiento() {
@@ -302,14 +325,17 @@ export function iniciarMovimiento() {
     (ctx) => {
       const { movil, reduce } = ctx.conditions as { movil: boolean; ordenador: boolean; reduce: boolean };
       if (reduce) return;
-      portada();
       tinta();
       pie();
       hilos();
       revelados(movil);
       const limpiarPasos = pasos(movil);
+      const limpiarCamino = camino();
       document.dispatchEvent(new CustomEvent('movimiento:listo', { detail: { gsap, ScrollTrigger, movil } }));
-      return () => limpiarPasos?.();
+      return () => {
+        limpiarPasos?.();
+        limpiarCamino?.();
+      };
     },
   );
 
