@@ -2,21 +2,16 @@
 /** Nora: retrato grande, su camino en cuatro lugares unidos por el trazo, cómo trabaja y su sección en Merindades Digital. */
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Migas from '../components/Migas.astro';
 import Foto from '../components/Foto.astro';
 import Flecha from '../components/Flecha.astro';
 import Cierre from '../components/inicio/Cierre.astro';
 import { fotos } from '../data/fotos';
 import { intro, trayectoria, filosofia, comoTrabaja, divulgacion } from '../data/nora';
 import { urlCita } from '../data/servicios';
-import { migas, persona } from '../lib/seo';
+import { persona } from '../lib/seo';
 
-const ruta = [
-  { nombre: 'Inicio', url: '/' },
-  { nombre: 'Nora', url: '/nora/' },
-];
 const retrato = await getImage({ src: fotos.espejo.src, width: 1200, format: 'webp' });
-const datos = [migas(ruta), persona(retrato.src)];
+const datos = [persona(retrato.src)];
 ---
 
 <Base
@@ -28,7 +23,6 @@ const datos = [migas(ruta), persona(retrato.src)];
 >
   <!-- Retrato -->
   <section class="nr contenedor rejilla">
-    <div class="nr__migas"><Migas items={ruta} /></div>
     <h1 class="nr__titulo">
       <span class="nr__nombre">Nora <em>Alconero</em><span class="solo-lector">.</span></span>
       <span class="nr__oficio">Abogada en Medina de Pomar</span>
@@ -142,7 +136,7 @@ const datos = [migas(ruta), persona(retrato.src)];
 
   .nr__nombre {
     display: block;
-    font-size: clamp(3rem, 2.1rem + 3.8vw, 5.5rem);
+    font-size: clamp(3.125rem, 2rem + 4.4vw, 6.5rem);
     line-height: 0.98;
     letter-spacing: -0.03em;
   }
@@ -186,25 +180,24 @@ const datos = [migas(ruta), persona(retrato.src)];
   }
 
   @media (min-width: 900px) {
-    .nr__migas,
     .nr__titulo,
     .nr__intro {
       grid-column: 1 / span 6;
     }
 
     .nr__titulo {
-      grid-row: 2;
+      grid-row: 1;
       align-self: end;
     }
 
     .nr__intro {
-      grid-row: 3;
+      grid-row: 2;
       align-self: start;
     }
 
     .nr__foto-marco {
       grid-column: 8 / span 4;
-      grid-row: 1 / span 3;
+      grid-row: 1 / span 2;
       width: auto;
       max-width: 27rem;
       justify-self: end;
@@ -218,7 +211,6 @@ const datos = [migas(ruta), persona(retrato.src)];
 
   /* Móvil en horizontal: a todo el ancho la foto sería una franja que le corta la cabeza. Va al lado, como en ordenador. */
   @media (max-width: 899px) and (orientation: landscape) and (max-height: 560px) {
-    .nr__migas,
     .nr__titulo,
     .nr__intro {
       grid-column: 1 / span 7;
@@ -229,18 +221,18 @@ const datos = [migas(ruta), persona(retrato.src)];
     }
 
     .nr__titulo {
-      grid-row: 2;
+      grid-row: 1;
       align-self: end;
     }
 
     .nr__intro {
-      grid-row: 3;
+      grid-row: 2;
       align-self: start;
     }
 
     .nr__foto-marco {
       grid-column: 8 / -1;
-      grid-row: 1 / span 3;
+      grid-row: 1 / span 2;
       width: auto;
       max-width: 15rem;
       align-self: start;
@@ -338,7 +330,7 @@ const datos = [migas(ruta), persona(retrato.src)];
   }
 
   .cam__lugar {
-    font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4.25rem);
+    font-size: clamp(2.375rem, 1.7rem + 3.2vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
   }
@@ -446,7 +438,7 @@ const datos = [migas(ruta), persona(retrato.src)];
   .ct__verbo {
     font-family: var(--f-titular);
     font-style: italic;
-    font-size: clamp(1.75rem, 1.53rem + 0.939vw, 2.375rem);
+    font-size: clamp(1.75rem, 1.415rem + 1.369vw, 2.562rem);
     line-height: 1.1;
   }
 
@@ -485,7 +477,7 @@ const datos = [migas(ruta), persona(retrato.src)];
 
   /* Divulgación */
   .dv__titulo {
-    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+    font-size: clamp(2.25rem, 1.6rem + 3.2vw, 4.875rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
     max-width: 12ch;

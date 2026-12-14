@@ -1,19 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Migas from '../components/Migas.astro';
 import Cita from '../components/Cita.astro';
 import Horario from '../components/Horario.astro';
 import Mapa from '../components/Mapa.astro';
 import Copiar from '../components/Copiar.astro';
 import Flecha from '../components/Flecha.astro';
 import { despacho, mapa, correoHref, whatsappCon, MENSAJE_WEB } from '../config/despacho';
-import { migas } from '../lib/seo';
 
 const d = despacho.direccion;
-const ruta = [
-  { nombre: 'Inicio', url: '/' },
-  { nombre: 'Contacto', url: '/contacto/' },
-];
 const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MENSAJE_WEB}`);
 ---
 
@@ -21,12 +15,11 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
   titulo="Pedir cita con una abogada en Medina de Pomar"
   descripcion="Cuéntanos qué te pasa en un minuto y pide cita por WhatsApp. En el despacho, por teléfono o por videollamada."
   imagen="/og/contacto.png"
-  datos={[migas(ruta)]}
+  datos={[]}
   sinBarra
 >
   <div class="contenedor rejilla ct-arriba">
     <section class="ct-cabeza">
-      <Migas items={ruta} />
       <h1 class="t-portada ct-cabeza__titulo">Pide <em>cita.</em></h1>
       <p class="t-grande t-acero ct-cabeza__sub" data-con-js>Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
     </section>
@@ -105,20 +98,25 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     row-gap: clamp(2rem, 4vw, 3rem);
   }
 
-  .ct-cabeza__titulo {
-    margin-top: clamp(1rem, 3vw, 1.75rem);
+  /* Título arriba y formulario debajo, los dos centrados */
+  .ct-cabeza {
+    text-align: center;
   }
 
   .ct-cabeza__sub {
-    margin-top: 0.75rem;
+    margin: 0.75rem auto 0;
     max-width: 34ch;
   }
 
-  @media (min-width: 900px) {
-    .ct-cabeza,
-    .ct-cita {
-      grid-column: 3 / span 8;
-    }
+  .ct-cabeza,
+  .ct-cita {
+    grid-column: 1 / -1;
+  }
+
+  .ct-cita {
+    width: 100%;
+    max-width: 48rem;
+    justify-self: center;
   }
 
   .ct-datos__rejilla {
@@ -151,7 +149,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     display: inline-block;
     padding-block: max(0px, (44px - 1.25em) / 2);
     font-family: var(--f-titular);
-    font-size: clamp(1.375rem, 1.24rem + 0.563vw, 1.75rem);
+    font-size: clamp(1.375rem, 1.17rem + 0.881vw, 1.875rem);
     line-height: 1.25;
     text-decoration: none;
     min-width: 0;

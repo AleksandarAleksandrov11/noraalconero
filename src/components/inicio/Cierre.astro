@@ -5,6 +5,7 @@
  */
 import { temas } from '../../data/formulario';
 import { urlCita } from '../../data/servicios';
+import Flecha from '../Flecha.astro';
 
 interface Props {
   fondo?: 'perla' | 'blanco';
@@ -13,7 +14,7 @@ const { fondo = 'perla' } = Astro.props;
 ---
 
 <section class:list={['ci seccion', { 'fondo-perla': fondo === 'perla' }]} aria-labelledby="titulo-ci" data-cita-portada>
-  <div class="contenedor rejilla">
+  <div class="contenedor">
     <div class="ci__cabeza">
       <p class="ci__paso t-mini t-acero">Pide cita en un minuto · 1 de 7</p>
       <h2 id="titulo-ci" class="t-seccion" data-anima="lineas">¿Qué te ha <em>pasado?</em></h2>
@@ -22,32 +23,36 @@ const { fondo = 'perla' } = Astro.props;
       {
         temas.map((t) => (
           <li>
-            <a class="ci__opcion" href={urlCita(t.id)}>
-              {t.texto}
+            <a class="ci__opcion con-flecha" href={urlCita(t.id)}>
+              <span>{t.texto}</span>
+              <Flecha class="ci__flecha" />
             </a>
           </li>
         ))
       }
     </ul>
-    <p class="ci__nota t-peq t-acero">Al final se abre WhatsApp con tu mensaje ya escrito. Tú decides si lo envías.</p>
   </div>
 </section>
 
 <style>
+  /* Título arriba y respuestas debajo, centrado: se lee como el formulario de /contacto/ */
   .ci__cabeza {
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    text-align: center;
+    margin-inline: auto;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
   .ci__paso {
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
   .ci__opciones {
     list-style: none;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
+    max-width: 54rem;
     display: grid;
-    gap: 0.6rem;
+    gap: 0.75rem;
   }
 
   @media (min-width: 700px) {
@@ -56,33 +61,19 @@ const { fondo = 'perla' } = Astro.props;
     }
   }
 
-  @media (min-width: 1100px) {
-    .ci__cabeza {
-      grid-column: 1 / span 5;
-    }
-
-    .ci__opciones {
-      grid-column: 6 / -1;
-      grid-row: 1 / span 2;
-    }
-
-    .ci__nota {
-      grid-column: 1 / span 4;
-      align-self: end;
-    }
-  }
-
   .ci__opcion {
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 4rem;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
     height: 100%;
-    padding: 1rem 1.25rem;
+    padding: 1.1rem 1.4rem;
     background: var(--blanco);
     border: 1px solid var(--gris);
-    border-radius: var(--radio);
-    font-size: 1.0625rem;
+    border-radius: var(--radio-suave);
+    font-size: 1.125rem;
     line-height: 1.35;
     text-decoration: none;
     overflow: hidden;
@@ -103,6 +94,12 @@ const { fondo = 'perla' } = Astro.props;
     transition: transform var(--t-media) var(--ease);
   }
 
+  .ci__opcion :global(.ci__flecha) {
+    flex: none;
+    color: var(--acero);
+    transition: color var(--t-corta) var(--ease);
+  }
+
   @media (hover: hover) {
     .ci__opcion:hover {
       color: var(--blanco);
@@ -112,14 +109,13 @@ const { fondo = 'perla' } = Astro.props;
     .ci__opcion:hover::before {
       transform: scaleY(1);
     }
+
+    .ci__opcion:hover :global(.ci__flecha) {
+      color: var(--blanco);
+    }
   }
 
   .ci__opcion:focus-visible {
     border-color: var(--tinta);
-  }
-
-  .ci__nota {
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
-    max-width: 36ch;
   }
 </style>

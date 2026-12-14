@@ -5,22 +5,16 @@
  * Nada de AggregateRating ni Review en los datos para Google.
  */
 import Base from '../layouts/Base.astro';
-import Migas from '../components/Migas.astro';
 import Estrellas from '../components/Estrellas.astro';
 import Flecha from '../components/Flecha.astro';
 import Cierre from '../components/inicio/Cierre.astro';
 import { resenas, parrafos, type Resena } from '../data/resenas';
 import { servicioPorSlug, urlServicio } from '../data/servicios';
 import { despacho } from '../config/despacho';
-import { migas } from '../lib/seo';
 
 const POCAS = 4;
 const pocas = resenas.length <= POCAS;
 
-const ruta = [
-  { nombre: 'Inicio', url: '/' },
-  { nombre: 'Reseñas', url: '/resenas/' },
-];
 
 const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fecha = (f: string | null) => {
@@ -44,10 +38,9 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   titulo="Reseñas de clientes · Nora Alconero & Asociados"
   descripcion="Lo que cuentan las personas que han confiado en el despacho de Nora Alconero en Medina de Pomar."
   imagen="/og/resenas.png"
-  datos={[migas(ruta)]}
+  datos={[]}
 >
   <section class="rs-cabeza contenedor rejilla">
-    <div class="rs-cabeza__migas"><Migas items={ruta} /></div>
     <h1 class="rs-cabeza__titulo">Lo que <em>cuentan</em></h1>
     {
       despacho.google.ficha && (
@@ -192,7 +185,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   .rs-gran__cita {
     margin: 0;
     font-family: var(--f-titular);
-    font-size: clamp(1.875rem, 1.26rem + 2.63vw, 3.625rem);
+    font-size: clamp(1.938rem, 1.23rem + 3.015vw, 4.188rem);
     line-height: 1.12;
     letter-spacing: -0.015em;
     text-wrap: pretty;
@@ -329,7 +322,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   }
 
   .rs-tarjeta--grande .rs-tarjeta__cita {
-    font-size: clamp(1.75rem, 1.62rem + 0.563vw, 2.125rem);
+    font-size: clamp(1.75rem, 1.46rem + 1.082vw, 2.312rem);
   }
 
   .rs-tarjeta--media .rs-tarjeta__cita {
