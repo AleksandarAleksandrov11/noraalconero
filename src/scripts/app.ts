@@ -9,25 +9,17 @@ const cabecera = document.querySelector<HTMLElement>('[data-cabecera]');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ------------------------------------------------------------------ */
-/* Cabecera: se pliega al bajar, se esconde al seguir y vuelve al subir */
+/* Cabecera: siempre fija arriba; al bajar coge fondo y se estrecha     */
 /* ------------------------------------------------------------------ */
 function iniciarCabecera() {
   if (!cabecera) return;
   const progreso = cabecera.querySelector<HTMLElement>('[data-progreso]');
-  let ultimo = window.scrollY;
   let pendiente = false;
 
   const actualizar = () => {
     pendiente = false;
     const y = window.scrollY;
-    const alto = cabecera.offsetHeight;
     cabecera.classList.toggle('is-plegada', y > 12);
-    const abierto = cabecera.querySelector('[data-servicios-boton][aria-expanded="true"]');
-    const bajando = y > ultimo + 4;
-    const subiendo = y < ultimo - 4;
-    if (!abierto && bajando && y > alto * 3) cabecera.classList.add('is-oculta');
-    else if (subiendo || y <= alto) cabecera.classList.remove('is-oculta');
-    ultimo = y;
 
     if (progreso) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -47,9 +39,6 @@ function iniciarCabecera() {
     { passive: true },
   );
   actualizar();
-
-  // El foco nunca queda tapado: si algo recibe foco con la cabecera escondida, vuelve.
-  document.addEventListener('focusin', () => cabecera.classList.remove('is-oculta'));
 
   // Sobre secciones oscuras, la cabecera se invierte.
   const oscuras = [...document.querySelectorAll<HTMLElement>('[data-tono="oscuro"]')];
