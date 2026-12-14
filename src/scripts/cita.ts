@@ -58,8 +58,10 @@ function iniciar(raiz: HTMLElement) {
   const url = new URL(location.href);
   const tema = url.searchParams.get('tema')?.toLowerCase();
   const pre = tema ? alias[tema] : undefined;
-  if (pre && estado.r.tema !== pre.tema) {
-    estado = { r: { tema: pre.tema }, pila: ['tema', `detalle-${pre.tema}`] };
+  // También si ya estaba elegido pero había vuelto a la primera pregunta: el enlace pide seguir.
+  if (pre && (estado.r.tema !== pre.tema || estado.pila.length < 2)) {
+    const r = estado.r.tema === pre.tema ? estado.r : { tema: pre.tema };
+    estado = { r, pila: ['tema', `detalle-${pre.tema}`] };
     if (pre.detalle) {
       estado.r.detalle = pre.detalle;
       // El texto libre se puede completar; las opciones ya elegidas pasan a la siguiente.
@@ -140,6 +142,8 @@ function iniciar(raiz: HTMLElement) {
         const div = document.createElement('div');
         const dt = document.createElement('dt');
         dt.textContent = l.etiqueta;
+        // El botón ya dice la etiqueta («Tema: …. Cambiar»): así el lector no la lee dos veces.
+        dt.setAttribute('aria-hidden', 'true');
         const dd = document.createElement('dd');
         const b = document.createElement('button');
         b.type = 'button';
@@ -164,14 +168,18 @@ function iniciar(raiz: HTMLElement) {
     actualizarEnlaces();
   }
 
+  /** Hasta marcar la casilla de privacidad, los enlaces no llevan el mensaje: ni con «abrir en otra pestaña» sale nada tuyo. */
   function actualizarEnlaces() {
+    const ok = Boolean(privacidad?.checked);
     const texto = mensaje(estado.r);
-    if (whatsapp) whatsapp.href = `${despacho.whatsapp.url}?text=${encodeURIComponent(texto)}`;
+    if (whatsapp)
+      whatsapp.href = ok ? `${despacho.whatsapp.url}?text=${encodeURIComponent(texto)}` : despacho.whatsapp.url;
     if (correo) {
       const asunto = `Cita desde la web${estado.r.nombre ? ` · ${estado.r.nombre}` : ''}`;
-      correo.href = `${correoHref}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto)}`;
+      correo.href = ok
+        ? `${correoHref}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto)}`
+        : correoHref;
     }
-    const ok = Boolean(privacidad?.checked);
     whatsapp?.setAttribute('aria-disabled', String(!ok));
   }
 

@@ -92,6 +92,30 @@ for (const [i, r] of ramas.entries()) {
   // Nombre con tilde, eñe y emoji
   await escribir(i === 0 ? 'Laura' : 'Begoña Ñúñez 🌿');
   ok((await pasoActual()) === 'resumen', 'llega al resumen');
+  // Privacidad sin marcar: no deja salir y los enlaces no llevan el mensaje
+  ok((await page.locator('[data-privacidad]').isChecked()) === false, 'privacidad sin marcar');
+  ok(
+    (await page.locator('[data-whatsapp]').getAttribute('aria-disabled')) === 'true',
+    'botón desactivado sin privacidad',
+  );
+  ok(!(await enlaceWa()).includes('text='), 'sin la casilla, el enlace no lleva el mensaje');
+  if (i === 0) {
+    ok(
+      !(await page.locator('[data-correo]').getAttribute('href')).includes('body='),
+      'sin la casilla, el correo no lleva el mensaje',
+    );
+    let abierta = false;
+    page.once('popup', () => (abierta = true));
+    await page.locator('[data-whatsapp]').click({ force: true });
+    await page.waitForTimeout(500);
+    ok(!abierta, 'no abre WhatsApp sin la casilla');
+    ok(
+      (await page.locator('[data-error-privacidad]').textContent()).includes('Marca la casilla'),
+      'error de privacidad en texto',
+    );
+  }
+  await page.locator('[data-privacidad]').check();
+  ok((await page.locator('[data-whatsapp]').getAttribute('aria-disabled')) !== 'true', 'botón activo con la casilla');
   const href = await enlaceWa();
   ok(href.startsWith('https://wa.me/34657199517?text='), 'enlace a wa.me del despacho');
   const t = texto(href);
@@ -110,22 +134,7 @@ for (const [i, r] of ramas.entries()) {
   if (t !== esperado) console.log(JSON.stringify(t), '\n', JSON.stringify(esperado));
   // El enlace codifica saltos de línea como %0A
   ok(href.includes('%0A'), 'saltos de línea codificados');
-  // Privacidad sin marcar: no deja salir
-  ok((await page.locator('[data-privacidad]').isChecked()) === false, 'privacidad sin marcar');
-  ok(
-    (await page.locator('[data-whatsapp]').getAttribute('aria-disabled')) === 'true',
-    'botón desactivado sin privacidad',
-  );
   if (i === 0) {
-    let abierta = false;
-    page.once('popup', () => (abierta = true));
-    await page.locator('[data-whatsapp]').click({ force: true });
-    await page.waitForTimeout(500);
-    ok(!abierta, 'no abre WhatsApp sin la casilla');
-    ok(
-      (await page.locator('[data-error-privacidad]').textContent()).includes('Marca la casilla'),
-      'error de privacidad en texto',
-    );
     // Correo
     const correo = await page.locator('[data-correo]').getAttribute('href');
     ok(correo.startsWith('mailto:administracion@noraalconeroasociados.es?subject='), 'correo con asunto');
@@ -169,6 +178,15 @@ ok(
   (await page.locator('[data-paso="tema"] [aria-pressed="true"]').textContent())?.trim() === 'Una herencia',
   'la primera respuesta queda marcada',
 );
+await elegir('Una herencia');
+ok((await pasoActual()) === 'detalle-herencia', 'volver a elegir el mismo tema avanza');
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForTimeout(500);
+ok((await pasoActual()) === 'detalle-herencia', 'tras recargar con ?tema sigue en la segunda');
+await elegir('Hacer testamento');
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForTimeout(500);
+ok((await pasoActual()) === 'carta', 'recargar con ?tema no borra lo que ya ha contestado');
 await empezar('?tema=despidos');
 ok((await pasoActual()) === 'carta', '?tema=despidos entra en la tercera pregunta');
 await empezar('?tema=civil');

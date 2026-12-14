@@ -233,7 +233,7 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
 
   <!-- Sin JavaScript -->
   <div class="cita__sin-js" data-sin-js>
-    <p class="t-sub">Pide cita por <em>WhatsApp</em>, por teléfono o por correo.</p>
+    <p class="t-sub">Pide cita por <em>WhatsApp</em>, por teléfono{despacho.reservaEnLinea ? ', por correo o en línea' : ' o por correo'}.</p>
     <div class="botones">
       <a class="boton" href={waGenerico}>WhatsApp <Flecha /></a>
       <a class="boton boton--linea" href={despacho.telefono.href}>Llamar</a>

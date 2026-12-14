@@ -127,6 +127,7 @@ console.log('2. Llamar, copiar y el aviso al volver');
   await p.waitForTimeout(800);
   const llamar = p.locator('[data-paso="resumen"] a[href^="tel:"]');
   ok((await llamar.getAttribute('href')) === 'tel:+34657199517', 'Llamar: tel:+34657199517');
+  await p.locator('[data-privacidad]').check();
   const mensaje = decodeURIComponent(
     new URL(await p.locator('[data-whatsapp]').getAttribute('href')).searchParams.get('text'),
   );
