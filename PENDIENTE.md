@@ -12,6 +12,8 @@ Cada línea con `- [ ]` es un pendiente; al resolverlo, se marca `- [x]` y se ca
 - [ ] **Nora tiene que leer y aprobar:** su página (`src/data/nora.ts`), los ocho artículos del blog (`src/content/blog/`), los dos casos (laboral e incapacidad, en `src/data/contenido/`), las reseñas y las páginas legales. Cuando lea un artículo, poner `revisadoPorNora: true` en ese archivo.
 - [ ] **Reseñas: Nora tiene que poder respaldar cada una.** Son 16 reseñas de cinco estrellas copiadas de Google. La ley (art. 20.4 de la ley de consumidores, tal y como quedó en diciembre de 2025) pide dos cosas, y la prueba le toca al despacho: que quien escribe haya sido cliente, y que la reseña trate de un servicio usado en los 30 días anteriores a escribirla. La que no cumpla, se quita de `src/data/resenas.ts` (una entrada por reseña). Ojo con dos que llevan sus apellidos (Hector R., de apellido Alconero, y Yolanda C., de apellido Cuadrado): dos reseñas negativas de la ficha acusan precisamente de reseñas de familiares y amigos.
 - [ ] **Plan de Vercel.** El plan gratuito (Hobby) es sólo para uso no comercial, según sus condiciones. La web del despacho necesita el plan Pro.
+- [ ] **Activar Web Analytics en Vercel.** En el proyecto: Analytics → Enable. Sin eso, aunque alguien acepte el aviso, no se cuenta nada. Comprobar después, en la web publicada, que tras «Aceptar» se carga `/_vercel/insights/script.js` y que tras «Rechazar» no.
+- [ ] **Analítica: plazo y contrato.** Vercel no publica cuánto guarda las estadísticas. Confirmarlo en el panel (depende del plan) y aceptar su acuerdo de tratamiento de datos (DPA), que está en sus condiciones. Si cambia algo, ajustar los apartados «Estadísticas de visitas» de `/cookies/` y `/privacidad/`.
 
 ## Confirmar con Aleks
 
@@ -28,7 +30,7 @@ Cada línea con `- [ ]` es un pendiente; al resolverlo, se marca `- [x]` y se ca
 
 ## Confirmar con Nora
 
-- [ ] **Cómo se comprueban las reseñas.** Mientras no estén comprobadas, la página dice que el despacho lo está haciendo y que la que no sea de un cliente se quitará. Cuando Nora confirme una, se pone `comprobada: true` en su entrada de `src/data/resenas.ts`; con todas en `true`, la página dice sola que están comprobadas. También dice que nadie recibe nada a cambio de una reseña: tiene que ser verdad.
+- [ ] **Cómo se comprueban las reseñas.** Aleks pidió quitar de /resenas/ el apartado «De dónde salen». Ojo: la ley de consumidores obliga a quien publica reseñas a decir si comprueba que son de clientes y cómo. Sin esa línea la página puede incumplirla. Lo recomendable es volver a poner una sola frase corta al pie (por ejemplo: «Copiadas de Google. El despacho comprueba que cada una es de un cliente.»), y sólo si es verdad. Cuando Nora confirme una, `comprobada: true` en `src/data/resenas.ts`.
 - [ ] **Los dos casos** (categoría superior reconocida; incapacidad permanente total por accidente de trabajo). Visto bueno para publicarlos, sin nombres.
 - [ ] **Fiestas y vacaciones.** El horario en directo sólo sabe las fiestas nacionales. Faltan las de Castilla y León, las locales de Medina de Pomar y sus vacaciones (`diasCerrados` en `src/config/despacho.ts`).
 - [ ] **Fechas de los artículos.** Todos llevan la fecha de hoy (13-12-2026). Si se publican otro día, cambiar `fecha` en cada uno.

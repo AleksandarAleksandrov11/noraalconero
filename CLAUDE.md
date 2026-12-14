@@ -52,6 +52,12 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
   no envía nada a ningún servidor. Construye el mensaje y abre `https://wa.me/…?text=…`. Guarda el avance en
   `sessionStorage` (`na-cita-v1`) y lo borra al abrir WhatsApp o el correo.
 - **Mapa**: no se pide nada a Google hasta pulsar «Ver mapa». La elección se recuerda en `localStorage` (`na-mapa`).
+- **Analítica**: Vercel Web Analytics (`@vercel/analytics`), sólo si se acepta el aviso (`src/components/AvisoCookies.astro`,
+  `src/scripts/analitica.ts`). La elección vive en `localStorage` (`na-analitica`) y se cambia en /cookies/. «Aceptar» y
+  «Rechazar» iguales. En localhost no se carga. Hay que activarla en el panel de Vercel (Analytics → Enable).
+- **Cabecera** siempre fija arriba; al bajar se estrecha y coge fondo.
+- **Líneas largas que acompañan al scroll** (`data-hilo`, pasos, camino de /nora/): se descubren con `clip-path`, no con
+  `stroke-dashoffset`: con `vector-effect: non-scaling-stroke` el guion no funciona en Chromium.
 - **Imágenes para compartir**: una por página, generadas al compilar con satori (`src/lib/og.ts`,
   `src/pages/og/[...ruta].png.ts`). Si se añade una página, añadirla allí.
 - **Datos estructurados** en `src/lib/seo.ts`. Nunca `AggregateRating` ni `Review` del propio negocio.

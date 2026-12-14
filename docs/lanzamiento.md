@@ -33,7 +33,10 @@ la barra final en todas las direcciones y las cabeceras de seguridad. No hay que
 4. **Dominio.** En el proyecto: «Settings» → «Domains» → añade `www.noraalconeroasociados.es` y también
    `noraalconeroasociados.es`. Vercel ofrece que la versión sin www lleve a la de www: acéptalo.
    Después te dice qué registros DNS poner. Antes de tocarlos, lee el punto 4.
-5. **A partir de ahí**, cada cambio que se sube a `main` en GitHub se publica solo en un minuto.
+5. **Estadísticas de visitas.** En el proyecto: pestaña «Analytics» → «Enable». La web ya trae el aviso: sólo cuenta
+   a quien pulsa «Aceptar». Para comprobarlo, abre la web publicada, pulsa «Aceptar» y mira en «Analytics» que aparece
+   la visita (tarda unos minutos). En /cookies/ se puede cambiar la elección.
+6. **A partir de ahí**, cada cambio que se sube a `main` en GitHub se publica solo en un minuto.
    Lo que se sube a otras ramas crea una versión de prueba aparte, que Google no indexa.
 
 Recomendación: el repositorio de GitHub es público. Vercel funciona igual con un repositorio privado; mejor hacerlo privado
