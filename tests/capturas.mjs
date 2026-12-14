@@ -35,6 +35,7 @@ for (const url of urls) {
       hasTouch: w < 900,
       isMobile: w < 900 && arg('motor', 'chromium') !== 'firefox',
     });
+    if (!flag('aviso')) await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no')); // --aviso para verlo
     const page = await ctx.newPage();
     page.on('console', (m) => {
       if (['error', 'warning'].includes(m.type())) errores.push(`${url} @${w}: [${m.type()}] ${m.text()}`);

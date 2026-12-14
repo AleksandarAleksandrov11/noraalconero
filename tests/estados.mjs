@@ -8,6 +8,7 @@ const browser = await chromium.launch();
 const errores = [];
 const nueva = async (w, h, movil) => {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: movil, isMobile: movil });
+  await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no')); // el aviso de estadísticas se prueba en interaccion.mjs
   const p = await ctx.newPage();
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errores.push(m.text()));
   p.on('pageerror', (e) => errores.push(e.message));

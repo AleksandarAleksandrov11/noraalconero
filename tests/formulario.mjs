@@ -14,6 +14,7 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 // Bloquea cualquier petición a WhatsApp, por si acaso.
 await ctx.route(/wa\.me|whatsapp\.com/, (r) => r.abort());
+await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no')); // el aviso de estadísticas se prueba en interaccion.mjs
 const page = await ctx.newPage();
 const errores = [];
 page.on('console', (m) => ['error', 'warning'].includes(m.type()) && errores.push(m.text()));

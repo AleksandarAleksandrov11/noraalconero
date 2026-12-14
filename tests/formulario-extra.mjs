@@ -13,6 +13,7 @@ async function nueva(opciones) {
   const ctx = await b.newContext(opciones);
   await ctx.route(/wa\.me|whatsapp\.com|google\./, (r) => r.abort());
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no')); // el aviso de estadísticas se prueba en interaccion.mjs
   const p = await ctx.newPage();
   const errores = [];
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errores.push(m.text()));

@@ -7,6 +7,7 @@ import { grafo, legalService, sitioWeb, absoluta } from '../lib/seo';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import BarraMovil from '../components/BarraMovil.astro';
+import AvisoCookies from '../components/AvisoCookies.astro';
 
 interface Props {
   titulo: string;
@@ -86,8 +87,11 @@ const ld = grafo([legalService(), sitioWeb(), ...datos]);
     </main>
     <Pie />
     {!sinBarra && <BarraMovil />}
+    <AvisoCookies />
     <script>
       import '../scripts/app';
+      import { iniciarAnalitica } from '../scripts/analitica';
+      iniciarAnalitica();
     </script>
   </body>
 </html>

@@ -17,6 +17,7 @@ const indice = [
   { id: 'responsable', texto: 'Responsable' },
   { id: 'web', texto: 'Lo que hace esta web con tus datos' },
   { id: 'visita', texto: 'Al visitar la web' },
+  { id: 'analitica', texto: 'Estadísticas de visitas' },
   { id: 'escribes', texto: 'Cuando escribes o llamas al despacho' },
   { id: 'whatsapp', texto: 'WhatsApp' },
   ...(reserva ? [{ id: 'reserva', texto: 'Reserva en línea' }] : []),
@@ -33,7 +34,7 @@ const indice = [
   seoTitulo="Privacidad · Nora Alconero & Asociados"
   descripcion="Cómo trata el despacho Nora Alconero & Asociados tus datos: la web no guarda nada y lo que cuentas queda bajo secreto profesional."
   url="/privacidad/"
-  actualizado={new Date('2026-12-13')}
+  actualizado={new Date('2026-12-14')}
   indice={indice}
 >
   <section class="lg-resumen" aria-labelledby="resumen">
@@ -42,11 +43,14 @@ const indice = [
       <dt>Responsable</dt>
       <dd>{despacho.titular} ({despacho.nombre}).</dd>
       <dt>La web</dt>
-      <dd>No guarda ni envía a ningún servidor lo que escribes en el formulario. No usa cookies propias ni analítica.</dd>
+      <dd>
+        No guarda ni envía a ningún servidor lo que escribes en el formulario. No usa cookies propias. Sólo cuenta visitas, sin saber quién
+        eres, si lo aceptas.
+      </dd>
       <dt>Para qué</dt>
       <dd>Si escribes o llamas, tus datos sirven para darte cita y, si encargas un asunto, para llevarlo.</dd>
       <dt>Base legal</dt>
-      <dd>Tu petición de cita, el encargo profesional y las obligaciones legales del despacho.</dd>
+      <dd>Tu petición de cita, el encargo profesional, las obligaciones legales del despacho y, para las estadísticas, tu permiso.</dd>
       <dt>Destinatarios</dt>
       <dd>Nadie, salvo obligación legal y los proveedores técnicos que se explican abajo.</dd>
       <dt>Derechos</dt>
@@ -82,8 +86,7 @@ const indice = [
     al abrir WhatsApp o el correo, o al cerrar la pestaña. Nadie más puede verlas.
   </p>
   <p>
-    La web no usa cookies propias ni herramientas de analítica. Lo que se guarda en tu navegador está explicado en la
-    <a href="/cookies/">política de cookies</a>.
+    La web no usa cookies propias. Lo que se guarda en tu navegador está explicado en la <a href="/cookies/">política de cookies</a>.
   </p>
   <p>No mandes documentos ni datos de salud por la web ni por WhatsApp. Si hacen falta, el despacho te dirá cómo hacérselos llegar.</p>
 
@@ -104,6 +107,30 @@ const indice = [
       </p>
     )
   }
+
+  <h2 id="analitica">Estadísticas de visitas</h2>
+  <p>
+    Si lo aceptas en el aviso, la web cuenta las visitas con Vercel Web Analytics, un servicio de Vercel Inc. No usa cookies y no
+    identifica a nadie.
+  </p>
+  <ul>
+    <li>
+      <strong>Qué datos:</strong> la página que ves, la web de la que vienes, el país, la región y la ciudad aproximados, el sistema, el
+      navegador y el tipo de dispositivo. Para no contar dos veces la misma visita usa un código hecho a partir de la conexión, que no
+      guarda tu dirección IP y se borra a las 24 horas.
+    </li>
+    <li><strong>Para qué:</strong> saber qué páginas se leen y mejorar la web. El despacho sólo ve cifras de conjunto.</li>
+    <li>
+      <strong>Base legal:</strong> tu consentimiento (art. 6.1.a RGPD). Si no aceptas, no se carga. Puedes retirarlo cuando quieras, tan
+      fácil como lo diste, desde la <a href="/cookies/#analitica">política de cookies</a>.
+    </li>
+    <li>
+      <strong>Quién los trata:</strong> Vercel Inc., en Estados Unidos, por cuenta del despacho.{' '}
+      {aloja?.marcoPrivacidad && <>Está adherida al Marco de Privacidad de Datos UE-EE. UU. </>}Lo explica en su
+      <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener">página sobre la privacidad de la
+      analítica</a>.
+    </li>
+  </ul>
 
   <h2 id="escribes">Cuando escribes o llamas al despacho</h2>
   <p>
@@ -153,6 +180,9 @@ const indice = [
 
   <h2 id="plazo">Cuánto tiempo se guardan</h2>
   <p>
+    Las estadísticas de visitas no guardan datos que te identifiquen: el código de la visita se borra a las 24 horas.
+  </p>
+  <p>
     Si sólo pides cita, tus datos se guardan el tiempo necesario para gestionarla. Si encargas un asunto, mientras dure y, después, durante
     los plazos que marca la ley para responder de él y para las obligaciones fiscales.
   </p>
@@ -161,7 +191,7 @@ const indice = [
   <p>El despacho no vende ni cede tus datos. Sólo se comunican cuando una ley lo obliga, por ejemplo a un juzgado o a Hacienda.</p>
   <p>
     Algunos proveedores técnicos los tratan por cuenta del despacho, con un contrato que les obliga a protegerlos: el servicio de correo
-    electrónico, {aloja ? `la empresa que aloja esta web, ${aloja.empresa} (${aloja.pais})` : 'la empresa que aloja esta web'}{reserva ? ' y, si reservas en línea, Setmore' : ''}. La web no
+    electrónico, {aloja ? `la empresa que aloja esta web y cuenta las visitas, ${aloja.empresa} (${aloja.pais})` : 'la empresa que aloja esta web'}{reserva ? ' y, si reservas en línea, Setmore' : ''}. La web no
     les envía los datos del formulario, porque no los guarda.
   </p>
   <p>
@@ -184,7 +214,8 @@ const indice = [
     <li>corregirlos si están mal,</li>
     <li>borrarlos cuando ya no hagan falta,</li>
     <li>oponerte a que se usen o limitar su uso,</li>
-    <li>recibirlos en un formato que puedas llevar a otro sitio.</li>
+    <li>recibirlos en un formato que puedas llevar a otro sitio,</li>
+    <li>retirar el permiso de las estadísticas, desde la <a href="/cookies/#analitica">política de cookies</a>.</li>
   </ul>
   <p>
     Escribe a <Correo /> con el asunto «Protección de datos». Puede que se te pida algo que confirme tu

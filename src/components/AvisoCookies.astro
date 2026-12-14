@@ -1,0 +1,95 @@
+---
+/**
+ * Aviso de analítica (Vercel Web Analytics). Sólo aparece con JavaScript y mientras no se haya elegido.
+ * «Aceptar» y «Rechazar» son iguales de visibles. Antes de aceptar no se carga nada.
+ * La elección se guarda en localStorage (na-analitica) y se cambia en /cookies/.
+ */
+---
+
+<section class="aviso-ck" aria-labelledby="aviso-ck-titulo" data-aviso-cookies data-oculta-barra hidden>
+  <h2 id="aviso-ck-titulo" class="aviso-ck__titulo">¿Nos dejas contar visitas?</h2>
+  <p class="aviso-ck__texto t-peq">
+    Usamos Vercel Web Analytics para saber qué páginas se leen. No usa cookies de terceros ni sabe quién eres. Sólo se activa si aceptas.
+    <a href="/cookies/">Más información</a>.
+  </p>
+  <div class="aviso-ck__botones">
+    <button type="button" class="aviso-ck__boton" data-analitica="no">Rechazar</button>
+    <button type="button" class="aviso-ck__boton" data-analitica="si">Aceptar</button>
+  </div>
+</section>
+
+<style>
+  .aviso-ck {
+    position: fixed;
+    z-index: 60;
+    left: var(--margen);
+    right: var(--margen);
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    max-width: 30rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    background: var(--blanco);
+    color: var(--tinta);
+    border: 1px solid var(--tinta);
+    border-radius: var(--radio-suave);
+    display: grid;
+    gap: 0.6rem;
+    animation: aviso-ck-entra var(--t-larga) var(--ease) 0.6s both;
+  }
+
+  .aviso-ck[hidden] {
+    display: none;
+  }
+
+  @keyframes aviso-ck-entra {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .aviso-ck__titulo {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .aviso-ck__texto {
+    color: var(--carbon);
+  }
+
+  .aviso-ck__texto a {
+    text-decoration-line: underline;
+  }
+
+  /* Los dos botones, iguales: ninguno empuja a elegir */
+  .aviso-ck__botones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  .aviso-ck__boton {
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--tinta);
+    border-radius: var(--radio);
+    background: var(--blanco);
+    color: var(--tinta);
+    font-size: var(--fs-peq);
+    font-weight: 500;
+    transition:
+      background var(--t-corta) var(--ease),
+      color var(--t-corta) var(--ease);
+  }
+
+  .aviso-ck__boton:hover {
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aviso-ck {
+      animation: none;
+    }
+  }
+</style>

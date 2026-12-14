@@ -1,11 +1,12 @@
 ---
-/** Cookies: la web no usa cookies propias ni analítica. Explica el mapa y lo que se guarda en el navegador. */
+/** Cookies: sin cookies propias. Analítica de Vercel sólo con permiso, el mapa sólo al pulsar y lo que se guarda en el navegador. */
 import PaginaLegal from '../components/PaginaLegal.astro';
 import Correo from '../components/Correo.astro';
 
 const LSSI = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22';
 const indice = [
   { id: 'resumen', texto: 'En resumen' },
+  { id: 'analitica', texto: 'Estadísticas de visitas' },
   { id: 'navegador', texto: 'Lo que se guarda en tu navegador' },
   { id: 'mapa', texto: 'El mapa de Google' },
   { id: 'otras', texto: 'Otras webs' },
@@ -16,18 +17,50 @@ const indice = [
 <PaginaLegal
   titulo="Política de cookies"
   seoTitulo="Cookies · Nora Alconero & Asociados"
-  descripcion="Esta web no usa cookies propias ni analítica. Qué se guarda en tu navegador y qué pasa si cargas el mapa de Google."
+  descripcion="Sin cookies propias. Estadísticas de visitas sólo si aceptas, qué se guarda en tu navegador y qué pasa con el mapa de Google."
   url="/cookies/"
-  actualizado={new Date('2026-12-13')}
+  actualizado={new Date('2026-12-14')}
   indice={indice}
 >
   <section class="lg-resumen" aria-labelledby="resumen">
     <h2 id="resumen">En resumen</h2>
     <p>
-      Esta web no usa cookies propias ni herramientas de analítica. Por eso no ves el típico aviso que tapa la pantalla. Sólo guarda en tu
-      navegador dos cosas pequeñas que tú pides, y el mapa de Google sólo se carga si pulsas «Ver mapa».
+      Esta web no pone cookies propias. Si aceptas, cuenta las visitas con Vercel Web Analytics, que no usa cookies y no sabe quién eres.
+      Si no aceptas, no se carga. El mapa de Google sólo se carga si pulsas «Ver mapa». Puedes cambiar de opinión cuando quieras, aquí
+      abajo.
     </p>
   </section>
+
+  <h2 id="analitica">Estadísticas de visitas</h2>
+  <p>
+    Para saber qué páginas se leen y mejorar la web, usamos Vercel Web Analytics, de Vercel Inc., la empresa que aloja la web. Sólo se
+    activa si pulsas «Aceptar» en el aviso. Si pulsas «Rechazar», o no eliges, no se carga nada.
+  </p>
+  <ul>
+    <li>No usa cookies ni guarda nada en tu navegador.</li>
+    <li>
+      Cuenta cada visita: la página, de qué web vienes, el país y la región, el sistema, el navegador y el tipo de dispositivo. La
+      dirección de cada página se guarda sin la parte que va detrás de «?».
+    </li>
+    <li>
+      Para no contar dos veces a la misma persona, crea un código a partir de la conexión. No guarda tu dirección IP y el código se borra a
+      las 24 horas.
+    </li>
+    <li>El despacho sólo ve cifras de conjunto. No puede saber quién eres ni lo que has hecho en la web.</li>
+  </ul>
+  <p>
+    Vercel lo explica en su
+    <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener">página sobre privacidad de la analítica</a>.
+    Los datos pueden tratarse en Estados Unidos, con las garantías que se explican en la
+    <a href="/privacidad/#analitica">política de privacidad</a>.
+  </p>
+  <div class="eleccion" data-eleccion data-con-js>
+    <p class="eleccion__estado" role="status" data-eleccion-estado></p>
+    <div class="eleccion__botones">
+      <button type="button" class="boton boton--linea" data-eleccion-boton="no">Rechazar</button>
+      <button type="button" class="boton boton--linea" data-eleccion-boton="si">Aceptar</button>
+    </div>
+  </div>
 
   <h2 id="navegador">Lo que se guarda en tu navegador</h2>
   <p>
@@ -48,6 +81,11 @@ const indice = [
           <td><code>na-cita-v1</code></td>
           <td>Recuerda tus respuestas del formulario de cita si recargas la página.</td>
           <td>Hasta que abres WhatsApp o el correo, o cierras la pestaña.</td>
+        </tr>
+        <tr>
+          <td><code>na-analitica</code></td>
+          <td>Recuerda si aceptaste o rechazaste las estadísticas de visitas, para no volver a preguntarte.</td>
+          <td>Hasta que lo borras.</td>
         </tr>
         <tr>
           <td><code>na-mapa</code></td>
@@ -76,7 +114,10 @@ const indice = [
   </p>
 
   <h2 id="borrar">Borrar lo guardado</h2>
-  <p>Con este botón se borra todo lo que esta web ha guardado en este navegador, también la elección del mapa.</p>
+  <p>
+    Con este botón se borra todo lo que esta web ha guardado en este navegador: la elección del mapa y la de las estadísticas. La próxima
+    vez que entres, te volveremos a preguntar.
+  </p>
   <div class="borrar" data-borrar data-con-js>
     <button type="button" class="boton boton--linea" data-borrar-boton>Borrar lo guardado</button>
     <p class="borrar__aviso t-peq" role="status" data-borrar-aviso></p>
@@ -103,6 +144,19 @@ const indice = [
     display: none;
   }
 
+  .eleccion {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    margin-block: 1.5em;
+  }
+
+  .eleccion__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   .borrar__aviso:empty {
     display: none;
   }
@@ -113,6 +167,33 @@ const indice = [
 </style>
 
 <script>
+  import { leerEleccion, guardarEleccion, CLAVE_ANALITICA } from '../scripts/analitica';
+
+  // Elección de las estadísticas: se puede cambiar aquí en cualquier momento.
+  const eleccion = document.querySelector<HTMLElement>('[data-eleccion]');
+  const estado = eleccion?.querySelector<HTMLElement>('[data-eleccion-estado]');
+  const pintarEstado = () => {
+    if (!estado) return;
+    const v = leerEleccion();
+    estado.textContent =
+      v === 'si'
+        ? 'Ahora mismo: has aceptado las estadísticas.'
+        : v === 'no'
+          ? 'Ahora mismo: has rechazado las estadísticas.'
+          : 'Todavía no has elegido. Mientras tanto, no se cargan.';
+  };
+  pintarEstado();
+  eleccion?.querySelectorAll<HTMLButtonElement>('[data-eleccion-boton]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.eleccionBoton === 'si' ? 'si' : 'no';
+      guardarEleccion(v);
+      document.querySelector<HTMLElement>('[data-aviso-cookies]')?.setAttribute('hidden', '');
+      pintarEstado();
+      // Si se rechaza después de aceptar, se recarga para que el script de Vercel deje de estar en la página.
+      if (v === 'no' && document.querySelector('script[src*="/_vercel/insights/"]')) location.reload();
+    });
+  });
+
   // Sin JavaScript no hay nada guardado que borrar, así que el botón sólo aparece con JavaScript.
   const caja = document.querySelector<HTMLElement>('[data-borrar]');
   if (caja) {
@@ -122,8 +203,10 @@ const indice = [
     boton?.addEventListener('click', () => {
       try {
         localStorage.removeItem('na-mapa');
+        localStorage.removeItem(CLAVE_ANALITICA);
         sessionStorage.removeItem('na-cita-v1');
         if (aviso) aviso.textContent = 'Hecho. Ya no queda nada guardado de esta web en este navegador.';
+        pintarEstado();
       } catch {
         if (aviso) aviso.textContent = 'Tu navegador no deja borrarlo desde aquí. Hazlo desde su configuración.';
       }

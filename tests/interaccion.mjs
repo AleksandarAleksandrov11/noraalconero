@@ -23,7 +23,7 @@ rutas.sort();
 
 const b = await chromium.launch();
 
-async function contexto(movil) {
+async function contexto(movil, conAviso = false) {
   const ctx = await b.newContext(
     movil
       ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
@@ -32,6 +32,8 @@ async function contexto(movil) {
   // Nada sale a WhatsApp ni a Google.
   await ctx.route(/wa\.me|whatsapp\.com|google\./, (r) => r.abort());
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  // El aviso de estadísticas se prueba aparte; en el resto ya está contestado para que no tape nada.
+  if (!conAviso) await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no'));
   return ctx;
 }
 function vigilar(p, lista) {
@@ -122,7 +124,7 @@ console.log('\n2. Cabecera en ordenador');
   await p.locator('.panel__enlace', { hasText: 'Herencias' }).click();
   await p.waitForURL('**/servicios/herencias/');
   ok(p.url().endsWith('/servicios/herencias/'), 'Un área del panel lleva a su página');
-  // Se pliega, se esconde al bajar y vuelve al subir
+  // Se pliega al bajar y sigue a la vista siempre
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   await p.mouse.wheel(0, 300);
   await p.waitForTimeout(500);
@@ -130,12 +132,11 @@ console.log('\n2. Cabecera en ordenador');
   for (let i = 0; i < 8; i++) await p.mouse.wheel(0, 400);
   await p.waitForTimeout(600);
   ok(
-    await p.locator('[data-cabecera]').evaluate((e) => e.classList.contains('is-oculta')),
-    'Al seguir bajando se esconde',
+    await p
+      .locator('[data-cabecera]')
+      .evaluate((e) => e.getBoundingClientRect().top === 0 && getComputedStyle(e).visibility !== 'hidden'),
+    'Al seguir bajando sigue a la vista',
   );
-  await p.mouse.wheel(0, -300);
-  await p.waitForTimeout(600);
-  ok(!(await p.locator('[data-cabecera]').evaluate((e) => e.classList.contains('is-oculta'))), 'Al subir vuelve');
   const progreso = await p.locator('[data-progreso]').evaluate((e) => getComputedStyle(e).transform);
   ok(progreso !== 'none' && progreso !== 'matrix(0, 0, 0, 1, 0, 0)', 'La línea de progreso avanza');
   // Saltar al contenido
@@ -214,28 +215,20 @@ console.log('\n4. «¿Qué te pasa?», preguntas y copiar');
     const ctx = await contexto(movil);
     const p = await ctx.newPage();
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-    const filas = p.locator('[data-qtp-fila]');
-    const n = await filas.count();
-    let abiertas = 0;
+    const enlaces = p.locator('[data-qtp] .qtp__enlace');
+    const n = await enlaces.count();
+    let bien = 0;
     for (let i = 0; i < n; i++) {
-      const f = filas.nth(i);
-      await f.locator('summary').scrollIntoViewIfNeeded();
-      if (movil) await f.locator('summary').tap();
-      else await f.locator('summary').hover();
-      await p.waitForTimeout(450);
-      if ((await f.evaluate((d) => d.open)) && (await f.locator('.qtp__enlace').isVisible())) abiertas++;
+      const href = await enlaces.nth(i).getAttribute('href');
+      if (href?.startsWith('/servicios/') && href.endsWith('/')) bien++;
     }
-    ok(abiertas === n, `¿Qué te pasa? (${movil ? 'tocar' : 'ratón'}): ${abiertas} de ${n} se abren con su enlace`);
-    if (!movil) {
-      // El ratón fuera de la lista: si no, al desplazarse abre la fila que queda debajo.
-      await p.mouse.move(5, 5);
-      await filas.first().locator('summary').scrollIntoViewIfNeeded();
-      await p.waitForTimeout(300);
-      await filas.first().locator('summary').focus();
-      await p.keyboard.press('Enter');
-      await p.waitForTimeout(300);
-      ok(await filas.first().evaluate((d) => d.open), '¿Qué te pasa? con teclado');
-    }
+    ok(n >= 8 && bien === n, `¿Qué te pasa?: ${bien} de ${n} filas llevan a su servicio`);
+    await enlaces.first().scrollIntoViewIfNeeded();
+    const destino = await enlaces.first().getAttribute('href');
+    if (movil) await enlaces.first().tap();
+    else await enlaces.first().click();
+    await p.waitForURL('**' + destino);
+    ok(p.url().endsWith(destino), `¿Qué te pasa? (${movil ? 'tocar' : 'clic'}) lleva directo al servicio`);
     await ctx.close();
   }
   const ctx = await contexto(false);
@@ -272,6 +265,52 @@ console.log('\n4. «¿Qué te pasa?», preguntas y copiar');
     const pegado = await p.evaluate(() => navigator.clipboard.readText());
     ok(pegado === esperado, `Copiar: «${esperado}»`);
   }
+  await ctx.close();
+}
+
+/* Aviso de estadísticas ----------------------------------------------------- */
+console.log('\nAviso de estadísticas (Vercel Analytics)');
+for (const movil of [true, false]) {
+  const ctx = await contexto(movil, true);
+  const p = await ctx.newPage();
+  const pedidas = [];
+  p.on('request', (q) => /_vercel\/insights|vercel-scripts/.test(q.url()) && pedidas.push(q.url()));
+  await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+  const aviso = p.locator('[data-aviso-cookies]');
+  ok(await aviso.isVisible(), `${movil ? 'Móvil' : 'Ordenador'}: sin elegir, el aviso se ve`);
+  const [r, a] = [aviso.locator('[data-analitica="no"]'), aviso.locator('[data-analitica="si"]')];
+  const caja = async (l) => l.boundingBox();
+  const [br, ba] = [await caja(r), await caja(a)];
+  ok(
+    br && ba && Math.abs(br.width - ba.width) < 2 && Math.abs(br.height - ba.height) < 2 && br.height >= 44,
+    'Aceptar y Rechazar, iguales y de 44 px o más',
+  );
+  if (movil) {
+    await p.evaluate(() => scrollTo(0, innerHeight * 1.5));
+    await p.waitForTimeout(400);
+    ok(
+      !(await p.locator('[data-barra-movil].is-visible').count()),
+      'Con el aviso abierto, la barra inferior no se pone encima',
+    );
+  }
+  ok(pedidas.length === 0, 'Antes de elegir no se carga nada de Vercel');
+  await r.click();
+  ok(!(await aviso.isVisible()), 'Rechazar cierra el aviso');
+  ok((await p.evaluate(() => localStorage.getItem('na-analitica'))) === 'no', 'Rechazar se recuerda');
+  await p.reload({ waitUntil: 'networkidle' });
+  ok(!(await aviso.isVisible()), 'Tras recargar, no vuelve a preguntar');
+  await p.goto(BASE + '/cookies/', { waitUntil: 'networkidle' });
+  ok((await p.locator('[data-eleccion-estado]').textContent())?.includes('rechazado'), '/cookies/ dice lo elegido');
+  await p.locator('[data-eleccion-boton="si"]').click();
+  ok((await p.evaluate(() => localStorage.getItem('na-analitica'))) === 'si', '/cookies/ deja cambiar a Aceptar');
+  await p.locator('[data-borrar-boton]').click();
+  ok(
+    (await p.evaluate(() => localStorage.getItem('na-analitica'))) === null,
+    '«Borrar lo guardado» borra también la elección',
+  );
+  await p.reload({ waitUntil: 'networkidle' });
+  ok(await aviso.isVisible(), 'Tras borrar, vuelve a preguntar');
+  ok(pedidas.length === 0, 'En local no se pide nada a Vercel (sólo se carga en la web publicada)');
   await ctx.close();
 }
 

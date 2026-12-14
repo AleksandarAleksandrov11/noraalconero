@@ -65,6 +65,7 @@ for (const modo of modos) {
     const ctx = await b.newContext({ ...modo.ctx, viewport: { width: w, height: h } });
     await ctx.route(/wa\.me|google\./, (r) => r.abort());
     if (modo.bloquear) await ctx.route(modo.bloquear, (r) => r.abort());
+    await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no')); // el aviso de estadísticas se prueba en interaccion.mjs
     const p = await ctx.newPage();
     let malas = 0;
     for (const ruta of rutas) {

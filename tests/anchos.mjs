@@ -111,6 +111,7 @@ for (const [w, h] of anchos) {
   const movil = w < 900 || h < 500;
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: movil, hasTouch: movil });
   await ctx.route(/wa\.me|google\./, (r) => r.abort());
+  await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no')); // el aviso de estadísticas se prueba en interaccion.mjs
   const p = await ctx.newPage();
   let conProblemas = 0;
   for (const ruta of rutas) {
