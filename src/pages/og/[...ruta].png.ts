@@ -3,7 +3,6 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { imagenOg, type DatosOg } from '../../lib/og';
 import { servicios } from '../../data/servicios';
 import { contenidoDe } from '../../data/contenido';
-import { articulos } from '../../lib/blog';
 
 export const getStaticPaths = (async () => {
   const paginas: { ruta: string; datos: DatosOg }[] = [
@@ -17,7 +16,6 @@ export const getStaticPaths = (async () => {
     },
     { ruta: 'nora', datos: { titulo: 'Nora *Alconero*', antetitulo: 'Abogada en Medina de Pomar' } },
     { ruta: 'resenas', datos: { titulo: 'Lo que *cuentan*', antetitulo: 'Reseñas', tono: 'oscuro' } },
-    { ruta: 'blog', datos: { titulo: 'Tus derechos, *explicados*', antetitulo: 'Blog', tono: 'oscuro' } },
     {
       ruta: 'contacto',
       datos: { titulo: 'Pide *cita.*', antetitulo: 'En el despacho, por teléfono o por videollamada', tono: 'oscuro' },
@@ -32,9 +30,6 @@ export const getStaticPaths = (async () => {
       ruta: `servicios/${s.slug}`,
       datos: { titulo: contenidoDe(s.slug).titulo, antetitulo: s.grupo === 'Otros' ? 'Servicios' : s.grupo },
     });
-  }
-  for (const a of await articulos()) {
-    paginas.push({ ruta: `blog/${a.id}`, datos: { titulo: a.data.titulo, antetitulo: `Blog · ${a.data.area}` } });
   }
   return paginas.map((p) => ({ params: { ruta: p.ruta }, props: { datos: p.datos } }));
 }) satisfies GetStaticPaths;

@@ -10,7 +10,6 @@ const activo = (base: string) => (ruta === base || (base !== '/' && ruta.startsW
 const enlaces = [
   { url: '/nora/', texto: 'Nora' },
   { url: '/resenas/', texto: 'Reseñas' },
-  { url: '/blog/', texto: 'Blog' },
   { url: '/contacto/', texto: 'Contacto' },
 ];
 const porGrupo = grupos.map((g) => ({ grupo: g, items: serviciosDestacados.filter((s) => s.grupo === g) }));
@@ -366,7 +365,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     display: inline-block;
     padding-block: 0.3rem;
     font-family: var(--f-titular);
-    font-size: clamp(1.5rem, 1.37rem + 0.563vw, 1.875rem);
+    font-size: clamp(1.5rem, 1.185rem + 0.781vw, 2rem);
     line-height: 1.2;
     text-decoration: none;
     transition: color var(--t-corta) var(--ease);
@@ -473,7 +472,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     align-items: center;
     gap: 0.6rem;
     font-family: var(--f-titular);
-    font-size: clamp(2.125rem, 1.95rem + 0.751vw, 2.625rem);
+    font-size: clamp(2.188rem, 1.725rem + 2.376vw, 3.062rem);
     line-height: 1.18;
     text-decoration: none;
     padding-block: 0.1rem;

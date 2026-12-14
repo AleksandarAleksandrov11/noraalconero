@@ -5,7 +5,7 @@ Guía paso a paso, en orden.
 ## 1. Antes de empezar
 
 - Mira `PENDIENTE.md`. Ya está resuelto lo que exige la ley: el número de colegiada y el colegio (del censo oficial de la
-  Abogacía) y la empresa que aloja la web (Vercel). Falta que Nora lea y dé el visto bueno a su página, los artículos,
+  Abogacía) y la empresa que aloja la web (Vercel). Falta que Nora lea y dé el visto bueno a su página,
   los dos casos, las reseñas y las páginas legales.
 - Confirma el dominio. La web está preparada para `https://www.noraalconeroasociados.es`.
   Si fuera otro, se cambia en `SITE_URL`, dentro de `src/config/despacho.ts`.

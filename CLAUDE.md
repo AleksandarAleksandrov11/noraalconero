@@ -58,6 +58,9 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 - **Cabecera** siempre fija arriba; al bajar se estrecha y coge fondo.
 - **Líneas largas que acompañan al scroll** (`data-hilo`, pasos, camino de /nora/): se descubren con `clip-path`, no con
   `stroke-dashoffset`: con `vector-effect: non-scaling-stroke` el guion no funciona en Chromium.
+- **Sin blog**: Aleks lo quitó el 14-12-2026 (los artículos siguen en el historial de git). Sin migas de pan visibles.
+- **Páginas de servicio**: cabeza con foto de Nora a la derecha (se reparten las tres fotos), títulos encima de su
+  contenido unidos por una línea (`.dos-col__cabeza`), pasos con línea de punto a punto (`pasosServicio()`).
 - **Imágenes para compartir**: una por página, generadas al compilar con satori (`src/lib/og.ts`,
   `src/pages/og/[...ruta].png.ts`). Si se añade una página, añadirla allí.
 - **Datos estructurados** en `src/lib/seo.ts`. Nunca `AggregateRating` ni `Review` del propio negocio.
@@ -77,7 +80,6 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 | Página de Nora | `src/data/nora.ts` |
 | Reseñas (sólo reales, copiadas tal cual; la ley pide que sean de clientes y sobre un servicio usado en los 30 días anteriores a escribirlas) | `src/data/resenas.ts` |
 | Fotos | `src/assets/fotos/` + `src/data/fotos.ts` (texto alternativo y punto de enfoque de la cara) |
-| Artículo nuevo | un `.md` en `src/content/blog/` con el esquema de `src/content.config.ts`; `revisadoPorNora: true` sólo cuando lo haya leído |
 | Título y descripción de las demás páginas | en la propia página, `src/pages/*.astro` |
 | Favicon e iconos | `npm run iconos` (`scripts/iconos.mjs`) |
 | Cabeceras de seguridad | `vercel.json` (Vercel, donde se publica) · `public/_headers` (Netlify, Cloudflare) · `public/.htaccess` (Apache). Las tres iguales |

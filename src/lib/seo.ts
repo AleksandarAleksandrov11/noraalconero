@@ -158,29 +158,6 @@ export function preguntasSchema(preguntas: { pregunta: string; respuesta: string
   };
 }
 
-export function articuloSchema(a: {
-  titulo: string;
-  descripcion: string;
-  url: string;
-  fecha: Date;
-  actualizado?: Date | undefined;
-  imagen: string;
-}) {
-  return {
-    '@type': 'BlogPosting',
-    headline: a.titulo,
-    description: a.descripcion,
-    url: absoluta(a.url),
-    mainEntityOfPage: absoluta(a.url),
-    datePublished: a.fecha.toISOString().slice(0, 10),
-    dateModified: (a.actualizado ?? a.fecha).toISOString().slice(0, 10),
-    inLanguage: 'es-ES',
-    image: absoluta(a.imagen),
-    author: { '@type': 'Organization', name: despacho.nombre, url: `${SITE_URL}/` },
-    publisher: { '@id': URL_DESPACHO },
-  };
-}
-
 /** Envuelve una lista de nodos en un único @graph. */
 export function grafo(nodos: object[]) {
   return { '@context': 'https://schema.org', '@graph': nodos };

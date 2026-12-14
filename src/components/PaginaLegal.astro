@@ -1,9 +1,7 @@
 ---
 /** Plantilla de las páginas legales: título, fecha, índice y texto cómodo de leer. */
 import Base from '../layouts/Base.astro';
-import Migas from './Migas.astro';
-import { migas } from '../lib/seo';
-import { fechaLarga, fechaIso } from '../lib/blog';
+import { fechaLarga, fechaIso } from '../lib/fechas';
 
 interface Props {
   titulo: string;
@@ -16,16 +14,11 @@ interface Props {
   imagen?: string;
 }
 const { titulo, seoTitulo, descripcion, url, actualizado, indice, imagen } = Astro.props;
-const ruta = [
-  { nombre: 'Inicio', url: '/' },
-  { nombre: titulo, url },
-];
 ---
 
-<Base titulo={seoTitulo} descripcion={descripcion} imagen={imagen ?? `/og${url.replace(/\/$/, '')}.png`} datos={[migas(ruta)]}>
+<Base titulo={seoTitulo} descripcion={descripcion} imagen={imagen ?? `/og${url.replace(/\/$/, '')}.png`} datos={[]}>
   <article class="lg">
     <header class="lg-cabeza contenedor rejilla">
-      <div class="lg-cabeza__migas"><Migas items={ruta} /></div>
       <h1 class="lg-cabeza__titulo">{titulo}</h1>
       <p class="lg-cabeza__fecha t-peq t-acero">
         Actualizado el <time datetime={fechaIso(actualizado)}>{fechaLarga(actualizado)}</time>

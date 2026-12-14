@@ -73,7 +73,6 @@ const ld = grafo([legalService(), sitioWeb(), ...datos]);
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={imagenAbs} />
 
-    <link rel="alternate" type="application/rss+xml" title={`Blog de ${despacho.nombre}`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />

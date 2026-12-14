@@ -98,10 +98,6 @@ for (const f of archivos) {
             if (!n[k]) falla(`${r}: LegalService sin ${k}`);
           }
         }
-        if (n['@type'] === 'BlogPosting') {
-          for (const k of ['headline', 'datePublished', 'author', 'image'])
-            if (!n[k]) falla(`${r}: BlogPosting sin ${k}`);
-        }
       }
     } catch (e) {
       falla(`${r}: JSON-LD que no se lee (${e.message})`);
