@@ -19,8 +19,6 @@ async function nueva(opciones) {
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errores.push(m.text()));
   p.on('pageerror', (e) => errores.push(e.message));
   await p.goto(`${BASE}/contacto/`, { waitUntil: 'networkidle' });
-  await p.evaluate(() => sessionStorage.clear());
-  await p.reload({ waitUntil: 'networkidle' });
   return { ctx, p, errores };
 }
 const pasoActual = (p) =>
@@ -149,8 +147,8 @@ console.log('2. Llamar, copiar y el aviso al volver');
   );
   await p.locator('[data-whatsapp]').tap();
   ok(
-    (await p.evaluate(() => sessionStorage.getItem('na-cita-v1'))) === null,
-    'Al salir a WhatsApp se borra lo guardado',
+    (await p.evaluate(() => sessionStorage.length + localStorage.length)) === 1,
+    'No se guarda nada del formulario en el navegador',
   );
   const volver = () =>
     p.evaluate(() => {

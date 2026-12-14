@@ -2,7 +2,7 @@
  * Formulario de cita: una pregunta cada vez.
  * - Elegir avanza solo (con una pausa mínima para ver lo elegido); los campos de texto, con Intro o botón.
  * - Atrás (botón y navegador) vuelve a la pregunta anterior sin perder nada.
- * - Se recuerda en sessionStorage si se recarga; se borra al abrir WhatsApp o el correo.
+ * - Cada vez que se abre la página empieza de cero: no se guarda nada en el navegador.
  * - /contacto/?tema=herencias entra con la primera respuesta ya elegida.
  * - Nada se envía a ningún servidor: el botón final es un enlace a wa.me con el texto ya escrito.
  */
@@ -20,7 +20,6 @@ import {
 } from '../data/formulario';
 import { despacho, correoHref } from '../config/despacho';
 
-const CLAVE = 'na-cita-v1';
 const PAUSA = 280;
 
 const raiz = document.querySelector<HTMLElement>('[data-cita]');
@@ -47,21 +46,21 @@ function iniciar(raiz: HTMLElement) {
   const vuelta = raiz.querySelector<HTMLElement>('[data-vuelta]');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let estado: Estado = cargar() ?? { r: {}, pila: ['tema'] };
+  let estado: Estado = { r: {}, pila: ['tema'] };
   /** Por dónde ha salido la persona: así el aviso a la vuelta nombra el sitio correcto. */
   let abiertoFuera: '' | 'whatsapp' | 'correo' = '';
   let ocupado = false;
-  /** Entradas del historial creadas en esta visita: «Atrás» sólo usa el del navegador si son nuestras. */
+  /** Entradas del historial creadas en esta visita: “Atrás” sólo usa el del navegador si son nuestras. */
   let empujadas = 0;
+  /** El Atrás de la web ha llamado a history.back() y espera su popstate. */
+  let retrocediendo = false;
 
   // ?tema= : la primera respuesta (y a veces la segunda) ya elegida.
   const url = new URL(location.href);
   const tema = url.searchParams.get('tema')?.toLowerCase();
   const pre = tema ? alias[tema] : undefined;
-  // También si ya estaba elegido pero había vuelto a la primera pregunta: el enlace pide seguir.
-  if (pre && (estado.r.tema !== pre.tema || estado.pila.length < 2)) {
-    const r = estado.r.tema === pre.tema ? estado.r : { tema: pre.tema };
-    estado = { r, pila: ['tema', `detalle-${pre.tema}`] };
+  if (pre) {
+    estado = { r: { tema: pre.tema }, pila: ['tema', `detalle-${pre.tema}`] };
     if (pre.detalle) {
       estado.r.detalle = pre.detalle;
       // El texto libre se puede completar; las opciones ya elegidas pasan a la siguiente.
@@ -71,37 +70,6 @@ function iniciar(raiz: HTMLElement) {
   if (tema) {
     url.searchParams.delete('tema');
     history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-  }
-
-  /* ---------------- almacenamiento ---------------- */
-  function guardar() {
-    try {
-      sessionStorage.setItem(CLAVE, JSON.stringify(estado));
-    } catch {
-      /* navegación privada estricta: sin memoria */
-    }
-  }
-
-  function cargar(): Estado | null {
-    try {
-      const t = sessionStorage.getItem(CLAVE);
-      if (!t) return null;
-      const e = JSON.parse(t) as Estado;
-      if (!Array.isArray(e.pila) || !e.pila.length || typeof e.r !== 'object') return null;
-      e.pila = e.pila.filter((p) => document.querySelector(`[data-paso="${CSS.escape(p)}"]`));
-      if (!e.pila.length) e.pila = ['tema'];
-      return { r: e.r, pila: e.pila };
-    } catch {
-      return null;
-    }
-  }
-
-  function borrar() {
-    try {
-      sessionStorage.removeItem(CLAVE);
-    } catch {
-      /* nada */
-    }
   }
 
   /* ---------------- pintar ---------------- */
@@ -142,7 +110,7 @@ function iniciar(raiz: HTMLElement) {
         const div = document.createElement('div');
         const dt = document.createElement('dt');
         dt.textContent = l.etiqueta;
-        // El botón ya dice la etiqueta («Tema: …. Cambiar»): así el lector no la lee dos veces.
+        // El botón ya dice la etiqueta (“Tema: …. Cambiar”): así el lector no la lee dos veces.
         dt.setAttribute('aria-hidden', 'true');
         const dd = document.createElement('dd');
         const b = document.createElement('button');
@@ -168,7 +136,7 @@ function iniciar(raiz: HTMLElement) {
     actualizarEnlaces();
   }
 
-  /** Hasta marcar la casilla de privacidad, los enlaces no llevan el mensaje: ni con «abrir en otra pestaña» sale nada tuyo. */
+  /** Hasta marcar la casilla de privacidad, los enlaces no llevan el mensaje: ni con “abrir en otra pestaña” sale nada tuyo. */
   function actualizarEnlaces() {
     const ok = Boolean(privacidad?.checked);
     const texto = mensaje(estado.r);
@@ -232,7 +200,6 @@ function iniciar(raiz: HTMLElement) {
         asegurarVisible(nuevo);
       });
     }
-    guardar();
   }
 
   /** Que la pregunta quede a la vista sin saltos: sólo se mueve si se ha salido de la pantalla. */
@@ -255,6 +222,7 @@ function iniciar(raiz: HTMLElement) {
   function volver() {
     if (estado.pila.length < 2) return;
     if (empujadas > 0) {
+      retrocediendo = true;
       history.back();
     } else {
       estado.pila.pop();
@@ -264,7 +232,11 @@ function iniciar(raiz: HTMLElement) {
   }
 
   window.addEventListener('popstate', (e) => {
-    const n = (e.state as { cita?: number } | null)?.cita ?? 1;
+    let n = (e.state as { cita?: number } | null)?.cita ?? 1;
+    // Tras un Adelante del navegador, dos entradas seguidas pueden marcar el mismo paso:
+    // si el Atrás lo ha pulsado la persona en la web, siempre retrocede uno.
+    if (retrocediendo && n >= estado.pila.length) n = estado.pila.length - 1;
+    retrocediendo = false;
     if (n < estado.pila.length) {
       empujadas = Math.max(0, empujadas - (estado.pila.length - n));
       estado.pila = estado.pila.slice(0, Math.max(1, n));
@@ -314,7 +286,6 @@ function iniciar(raiz: HTMLElement) {
       estado.r[campo] = valor;
     }
     pintarElegidas();
-    guardar();
     ocupado = true;
     setTimeout(
       () => {
@@ -344,7 +315,7 @@ function iniciar(raiz: HTMLElement) {
       if (campo === 'fecha') {
         const v = input.value;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) {
-          poner('Escribe la fecha que pone, o pulsa «No lo tengo a mano».');
+          poner('Escribe la fecha que pone, o pulsa “No lo tengo a mano”.');
           return;
         }
         estado.r.fecha = aDma(v);
@@ -363,14 +334,12 @@ function iniciar(raiz: HTMLElement) {
         estado.r[campo] = v;
       }
       poner('');
-      guardar();
       ir(siguiente(actual()));
     });
   });
 
   raiz.querySelector('[data-sin-fecha]')?.addEventListener('click', () => {
     estado.r.fecha = '';
-    guardar();
     ir(siguiente('fecha'));
   });
 
@@ -397,7 +366,6 @@ function iniciar(raiz: HTMLElement) {
 
   function alSalir(por: 'whatsapp' | 'correo') {
     abiertoFuera = por;
-    borrar();
   }
 
   whatsapp?.addEventListener('click', (e) => {
@@ -421,7 +389,7 @@ function iniciar(raiz: HTMLElement) {
     }
   });
 
-  // Teclado del móvil: al abrirse encoge la zona visible. Si tapa el botón «Seguir»,
+  // Teclado del móvil: al abrirse encoge la zona visible. Si tapa el botón “Seguir”,
   // se baja la página lo justo para que quede encima. Si no lo tapa, nada se mueve.
   const vv = window.visualViewport;
   if (vv) {

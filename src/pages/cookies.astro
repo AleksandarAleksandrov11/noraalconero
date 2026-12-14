@@ -26,7 +26,7 @@ const indice = [
     <h2 id="resumen">En resumen</h2>
     <p>
       Esta web no pone cookies propias. Si aceptas, cuenta las visitas con Vercel Web Analytics, que no usa cookies y no sabe quién eres.
-      Si no aceptas, no se carga. El mapa de Google sólo se carga si pulsas «Ver mapa». Puedes cambiar de opinión cuando quieras, aquí
+      Si no aceptas, no se carga. El mapa de Google sólo se carga si pulsas “Ver mapa”. Puedes cambiar de opinión cuando quieras, aquí
       abajo.
     </p>
   </section>
@@ -34,13 +34,13 @@ const indice = [
   <h2 id="analitica">Estadísticas de visitas</h2>
   <p>
     Para saber qué páginas se leen y mejorar la web, usamos Vercel Web Analytics, de Vercel Inc., la empresa que aloja la web. Sólo se
-    activa si pulsas «Aceptar» en el aviso. Si pulsas «Rechazar», o no eliges, no se carga nada.
+    activa si pulsas “Aceptar” en el aviso. Si pulsas “Rechazar”, o no eliges, no se carga nada.
   </p>
   <ul>
     <li>No usa cookies ni guarda nada en tu navegador.</li>
     <li>
       Cuenta cada visita: la página, de qué web vienes, el país y la región, el sistema, el navegador y el tipo de dispositivo. La
-      dirección de cada página se guarda sin la parte que va detrás de «?».
+      dirección de cada página se guarda sin la parte que va detrás de “?”.
     </li>
     <li>
       Para no contar dos veces a la misma persona, crea un código a partir de la conexión. No guarda tu dirección IP y el código se borra a
@@ -78,18 +78,13 @@ const indice = [
       </thead>
       <tbody>
         <tr>
-          <td><code>na-cita-v1</code></td>
-          <td>Recuerda tus respuestas del formulario de cita si recargas la página.</td>
-          <td>Hasta que abres WhatsApp o el correo, o cierras la pestaña.</td>
-        </tr>
-        <tr>
           <td><code>na-analitica</code></td>
           <td>Recuerda si aceptaste o rechazaste las estadísticas de visitas, para no volver a preguntarte.</td>
           <td>Hasta que lo borras.</td>
         </tr>
         <tr>
           <td><code>na-mapa</code></td>
-          <td>Recuerda que pulsaste «Ver mapa», para mostrártelo sin volver a preguntar.</td>
+          <td>Recuerda que pulsaste “Ver mapa”, para mostrártelo sin volver a preguntar.</td>
           <td>Hasta que lo borras.</td>
         </tr>
       </tbody>
@@ -98,13 +93,13 @@ const indice = [
 
   <h2 id="mapa">El mapa de Google</h2>
   <p>
-    En inicio y en contacto hay un plano dibujado con la dirección. El mapa de Google sólo se carga si pulsas «Ver mapa». Antes de eso no
+    En inicio y en contacto hay un plano dibujado con la dirección. El mapa de Google sólo se carga si pulsas “Ver mapa”. Antes de eso no
     se pide nada a Google.
   </p>
   <p>
     Si lo cargas, Google puede poner sus propias cookies y recibir datos de tu conexión. Lo explica en su
     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad</a>. Si no quieres cargarlo, la
-    dirección está escrita en la página y el enlace «Cómo llegar» abre tu aplicación de mapas.
+    dirección está escrita en la página y el enlace “Cómo llegar” abre tu aplicación de mapas.
   </p>
 
   <h2 id="otras">Otras webs</h2>
@@ -204,7 +199,6 @@ const indice = [
       try {
         localStorage.removeItem('na-mapa');
         localStorage.removeItem(CLAVE_ANALITICA);
-        sessionStorage.removeItem('na-cita-v1');
         if (aviso) aviso.textContent = 'Hecho. Ya no queda nada guardado de esta web en este navegador.';
         pintarEstado();
       } catch {

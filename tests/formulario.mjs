@@ -46,8 +46,6 @@ const texto = (href) => decodeURIComponent(new URL(href).searchParams.get('text'
 
 async function empezar(q = '') {
   await page.goto(`${BASE}/contacto/${q}`, { waitUntil: 'networkidle' });
-  await page.evaluate(() => sessionStorage.clear());
-  await page.goto(`${BASE}/contacto/${q}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
 }
 
@@ -147,10 +145,6 @@ for (const [i, r] of ramas.entries()) {
     await elegir('Me da igual');
     ok((await pasoActual()) === 'resumen', 'tras editar vuelve al resumen');
     ok(texto(await enlaceWa()).includes('Cuándo: Me da igual'), 'el mensaje recoge el cambio');
-    // Recarga: sigue donde estaba
-    await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
-    ok((await pasoActual()) === 'resumen', 'tras recargar sigue en el resumen');
     // Atrás del navegador
     await page.goBack();
     await page.waitForTimeout(800);
@@ -163,6 +157,11 @@ for (const [i, r] of ramas.entries()) {
     await page.waitForTimeout(800);
     const despues = await pasoActual();
     ok(antes !== despues, `botón Atrás (${antes} → ${despues})`);
+    // Al volver a abrir la página, el formulario empieza de cero
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    ok((await pasoActual()) === 'tema', 'al recargar empieza de cero');
+    ok((await page.locator('[data-paso="tema"] [aria-pressed="true"]').count()) === 0, 'sin ninguna respuesta marcada');
   }
 }
 
@@ -181,13 +180,6 @@ ok(
 );
 await elegir('Una herencia');
 ok((await pasoActual()) === 'detalle-herencia', 'volver a elegir el mismo tema avanza');
-await page.reload({ waitUntil: 'networkidle' });
-await page.waitForTimeout(500);
-ok((await pasoActual()) === 'detalle-herencia', 'tras recargar con ?tema sigue en la segunda');
-await elegir('Hacer testamento');
-await page.reload({ waitUntil: 'networkidle' });
-await page.waitForTimeout(500);
-ok((await pasoActual()) === 'carta', 'recargar con ?tema no borra lo que ya ha contestado');
 await empezar('?tema=despidos');
 ok((await pasoActual()) === 'carta', '?tema=despidos entra en la tercera pregunta');
 await empezar('?tema=civil');

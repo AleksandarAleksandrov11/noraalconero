@@ -20,14 +20,15 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
 
   <!-- Con JavaScript -->
   <div class="cita__app" data-cita data-con-js>
+    <!-- Progreso: el monograma, de fondo, se va dibujando con cada respuesta -->
+    <span class="cita__progreso-caja" aria-hidden="true">
+      <Monograma id="mono-cita-guia" class="cita__guia" />
+      <Monograma id="mono-cita" dibujar class="cita__progreso" />
+    </span>
     <div class="cita__barra">
       <button type="button" class="cita__atras" data-cita-atras hidden>
         <Flecha class="cita__atras-flecha" /> Atrás
       </button>
-      <span class="cita__progreso-caja" aria-hidden="true">
-        <Monograma id="mono-cita-guia" class="cita__guia" />
-        <Monograma id="mono-cita" dibujar class="cita__progreso" />
-      </span>
     </div>
 
     <div class="cita__pasos" data-cita-pasos>
@@ -272,7 +273,7 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
     max-width: 48rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 1rem;
     min-height: 3rem;
     margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
@@ -302,25 +303,38 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
     transform: scaleX(-1);
   }
 
-  /* Progreso: el monograma se va completando sobre su propia sombra */
-  .cita__progreso-caja {
+  /* Progreso: el monograma, enorme y tenue, de fondo; se va completando sobre su propia sombra */
+  .cita__app {
     position: relative;
-    width: 5.5rem;
-    margin-left: auto;
+    isolation: isolate;
+  }
+
+  .cita__app > :not(.cita__progreso-caja) {
+    position: relative;
+  }
+
+  .cita__progreso-caja {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(100vw - 2rem, 58rem);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   .cita :global(.cita__guia) {
-    color: var(--gris);
+    color: color-mix(in srgb, var(--perla) 55%, var(--gris));
   }
 
   .cita :global(.cita__progreso) {
     position: absolute;
     inset: 0;
-    color: var(--tinta);
+    color: var(--plata);
   }
 
   .cita :global(.cita__progreso .monograma__pieza) {
-    fill: var(--tinta);
+    fill: var(--plata);
   }
 
   .cita :global(.cita__progreso .monograma__trazo) {
@@ -395,7 +409,7 @@ const waGenerico = whatsappCon(`Hola, me gustaría pedir cita con el despacho. $
     min-height: 3.75rem;
     padding: 0.9rem 1.25rem;
     text-align: left;
-    background: var(--blanco);
+    background: color-mix(in srgb, var(--blanco) 82%, transparent);
     border: 1px solid var(--gris);
     border-radius: var(--radio-suave);
     font-size: 1.0625rem;
