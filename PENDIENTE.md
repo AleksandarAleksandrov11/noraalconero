@@ -28,8 +28,8 @@ Cada línea con `- [ ]` es un pendiente; al resolverlo, se marca `- [x]` y se ca
 
 ## Confirmar con Nora
 
-- [ ] **Cómo se comprueban las reseñas.** La página dice que el despacho comprueba que quien opina es o ha sido cliente y que nadie recibe nada a cambio. Tiene que ser verdad: si el proceso es otro, se cambia el texto en `src/pages/resenas.astro`.
+- [ ] **Cómo se comprueban las reseñas.** Mientras no estén comprobadas, la página dice que el despacho lo está haciendo y que la que no sea de un cliente se quitará. Cuando Nora confirme una, se pone `comprobada: true` en su entrada de `src/data/resenas.ts`; con todas en `true`, la página dice sola que están comprobadas. También dice que nadie recibe nada a cambio de una reseña: tiene que ser verdad.
 - [ ] **Los dos casos** (categoría superior reconocida; incapacidad permanente total por accidente de trabajo). Visto bueno para publicarlos, sin nombres.
 - [ ] **Fiestas y vacaciones.** El horario en directo sólo sabe las fiestas nacionales. Faltan las de Castilla y León, las locales de Medina de Pomar y sus vacaciones (`diasCerrados` en `src/config/despacho.ts`).
 - [ ] **Fechas de los artículos.** Todos llevan la fecha de hoy (13-12-2026). Si se publican otro día, cambiar `fecha` en cada uno.
-- [ ] **Setmore.** Que el texto de privacidad sobre la reserva en línea refleje cómo lo usa el despacho (qué datos pide y quién los ve).
+- [ ] **Setmore.** Su política no dice en qué país guarda los datos ni con qué garantía (lo pide el art. 13.1.f del RGPD). Preguntárselo a Setmore, firmar con ellos el contrato de encargado de tratamiento y completar el apartado «Reserva en línea» de `src/pages/privacidad.astro`. Mientras, la página dice que se puede pedir el detalle por correo.

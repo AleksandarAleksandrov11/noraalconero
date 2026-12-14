@@ -4,7 +4,8 @@
  *
  * Copiadas de la ficha de Google del despacho el 13-12-2026: las de cinco estrellas que tienen texto.
  * Se publica el nombre y la inicial del apellido, no el nombre completo. Los saltos de línea separan párrafos.
- * Antes de publicar, Nora confirma que cada persona ha sido clienta o cliente (ver PENDIENTE.md).
+ * Antes de publicar, Nora confirma cada una y la marca con `comprobada: true` (ver PENDIENTE.md).
+ * El orden es el de la página: en ordenador se leen por columnas, de arriba abajo.
  */
 export interface Resena {
   texto: string;
@@ -19,6 +20,12 @@ export interface Resena {
   fuente: string;
   /** Cómo consta el permiso para publicarla. */
   permiso: string;
+  /**
+   * `true` cuando Nora confirma que quien la escribió ha sido cliente y que habla de un servicio usado en los
+   * 30 días anteriores a la reseña (art. 20.4 de la ley de consumidores). Mientras haya alguna en `false`,
+   * la página no dice que el despacho las ha comprobado.
+   */
+  comprobada: boolean;
   /** La que sale, muy grande, en inicio. */
   destacada?: boolean;
 }
@@ -30,15 +37,28 @@ const GOOGLE = 'Google';
 const PUBLICA = 'Reseña pública en Google. Pendiente de que Nora confirme que es de una clienta o cliente.';
 
 export const resenas: Resena[] = [
-  // Hace 3 semanas
+  // Hace 3 meses
   {
-    texto: 'Muy contenta con sus servicios!',
-    autor: 'Leticia G.',
+    texto:
+      'He quedado encantada con Nora. Es una gran profesional, cercana, clara y muy atenta. Desde el primer momento me transmitió mucha confianza y se preocupó por entender perfectamente mi situación. Me explicó todo de forma sencilla, resolvió todas mis dudas y me asesoró siempre buscando la mejor solución.\nSin duda, una abogada laboralista totalmente recomendable. Estoy muy agradecida por su trato y profesionalidad. ¡Una gran profesional!',
+    autor: 'Beatriz M.',
+    servicio: 'derecho-laboral',
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto: 'Problema resuelto con eficacia,\nMuy recomendable',
+    autor: 'Javier V.',
     servicio: null,
     fecha: null,
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
+    comprobada: false,
   },
   // Hace 3 meses
   {
@@ -50,85 +70,9 @@ export const resenas: Resena[] = [
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
+    comprobada: false,
   },
-  {
-    texto: 'Problema resuelto con eficacia,\nMuy recomendable',
-    autor: 'Javier V.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto:
-      'He quedado encantada con Nora. Es una gran profesional, cercana, clara y muy atenta. Desde el primer momento me transmitió mucha confianza y se preocupó por entender perfectamente mi situación. Me explicó todo de forma sencilla, resolvió todas mis dudas y me asesoró siempre buscando la mejor solución.\nSin duda, una abogada laboralista totalmente recomendable. Estoy muy agradecida por su trato y profesionalidad. ¡Una gran profesional!',
-    autor: 'Beatriz M.',
-    servicio: 'derecho-laboral',
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto:
-      'Excelente abogada, ha resuelto exitosamente todos mis casos con mucha profesionalidad y amabilidad. Totalmente recomendable y de confianza.',
-    autor: 'Itziar C.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto:
-      'Quiero agradecer a Nora por el trato y la profesionalidad que ha tenido conmigo. Me ayudó con varios problemas laborales y desde el primer momento me explicó todo de forma clara, estuvo pendiente del caso y buscó la mejor solución posible. Estoy muy satisfecho con el resultado y, sobre todo, con la tranquilidad que me dio durante todo el proceso. Sin duda, una gran profesional y una abogada totalmente recomendable. ¡Muchas gracias por todo, Nora!',
-    autor: 'Alain S.',
-    servicio: 'derecho-laboral',
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto: 'Eficiencia y Eficacia!! Grandes profesionales!!',
-    autor: 'Anpi XXI S.L.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto:
-      'Quiero destacar el trato y la profesionalidad de Nora. Acudí a ella por un problema laboral con mi empresa y desde el primer momento me transmitió mucha tranquilidad y confianza. Se implicó completamente en mi caso, me explicó todo con claridad las partes positivas como las posibles negativas y consiguió resolver el problema de forma muy satisfactoria.\nEstoy especialmente agradecido por su cercanía, rapidez y por cómo defendió mis intereses durante todo el proceso. Una gran profesional, seria, atenta y totalmente recomendable. Sin duda volvería a contar con ella si volviera a necesitar asesoramiento legal.',
-    autor: 'Hector R.',
-    servicio: 'derecho-laboral',
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto:
-      'Estoy muy satisfecho con el trato recibido y con su forma de trabajar. Sin duda, una abogada totalmente recomendable y en la que se puede confiar.',
-    autor: 'Aaron V.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
-  {
-    texto:
-      'Servicio excepcional, rigurosidad y tranquilidad absoluta\nContratar los servicios de Nora ha sido una de las mejores decisiones que he tomado ante una situación legal compleja. Desde la primera consulta, demostró un profesionalismo impecable, escuchando minuciosamente cada detalle de mi caso y trazando una estrategia clara, realista y efectiva.\nLo que marca la diferencia es que me explicaron conceptos jurídicos complicados en un lenguaje accesible, manteniéndome informado en todo momento sobre el avance del proceso.\nNo me sentí como un número más de expediente; el trato humano, la empatía y la disponibilidad para resolver dudas fueron constantes.\nSu preparación impecable en cada etapa procesal y el profundo dominio de su especialidad se tradujeron en un resultado totalmente favorable.\nLa firmeza y destreza técnica con la que defendieron mis intereses me brindaron una tranquilidad incalculable durante un momento de gran incertidumbre. Recomiendo totalmente a este equipo a cualquiera que busque un asesoramiento legal de primer nivel, altamente eficiente y con una ética impecable.',
-    autor: 'Pedro S.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-  },
+  // Hace 3 meses
   {
     texto:
       'Muy contento con Nora, trato cercano y profesional desde el primer momento. Me ayudó con todo y estuvo pendiente en todo momento. Sin duda, una gran profesional.\n100% recomendable.',
@@ -138,7 +82,45 @@ export const resenas: Resena[] = [
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
+    comprobada: false,
   },
+  // Hace 3 meses
+  {
+    texto:
+      'Quiero agradecer a Nora por el trato y la profesionalidad que ha tenido conmigo. Me ayudó con varios problemas laborales y desde el primer momento me explicó todo de forma clara, estuvo pendiente del caso y buscó la mejor solución posible. Estoy muy satisfecho con el resultado y, sobre todo, con la tranquilidad que me dio durante todo el proceso. Sin duda, una gran profesional y una abogada totalmente recomendable. ¡Muchas gracias por todo, Nora!',
+    autor: 'Alain S.',
+    servicio: 'derecho-laboral',
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Excelente abogada, ha resuelto exitosamente todos mis casos con mucha profesionalidad y amabilidad. Totalmente recomendable y de confianza.',
+    autor: 'Itziar C.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Quiero destacar el trato y la profesionalidad de Nora. Acudí a ella por un problema laboral con mi empresa y desde el primer momento me transmitió mucha tranquilidad y confianza. Se implicó completamente en mi caso, me explicó todo con claridad las partes positivas como las posibles negativas y consiguió resolver el problema de forma muy satisfactoria.\nEstoy especialmente agradecido por su cercanía, rapidez y por cómo defendió mis intereses durante todo el proceso. Una gran profesional, seria, atenta y totalmente recomendable. Sin duda volvería a contar con ella si volviera a necesitar asesoramiento legal.',
+    autor: 'Hector R.',
+    servicio: 'derecho-laboral',
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
   {
     texto:
       'Excelente profesional y trato excelente!\nMuy resolutiva y eficaz!\nNo dudaría en volver a contratar los servicios de este despacho\nCercana y atenta en todo momento\nUn diez de diez',
@@ -148,16 +130,7 @@ export const resenas: Resena[] = [
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
-  },
-  {
-    texto:
-      'Una experiencia absolutamente excepcional. Desde el primer momento, este despacho transmite algo esencial cuando confías un asunto importante a una abogada: profesionalidad, preparación e implicación total.\nDestaca su capacidad para analizar cada caso con rigor, explicar con absoluta claridad las opciones disponibles y generar una sensación constante de seguridad. No se limita a responder: estudia, diseña la mejor estrategia y acompaña en todo el proceso con criterio y firmeza.\nA ello se suma una preparación jurídica impecable y un trato cercano y humano, que marcan una diferencia real en momentos especialmente delicados.\nSe percibe de inmediato cuando estás ante una profesional que ejerce con auténtica vocación y exigencia. Una abogada que inspira confianza desde el primer minuto y cuya recomendación es, sin duda, rotunda.',
-    autor: 'Yolanda C.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
+    comprobada: false,
   },
   // Hace un año
   {
@@ -169,6 +142,65 @@ export const resenas: Resena[] = [
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Estoy muy satisfecho con el trato recibido y con su forma de trabajar. Sin duda, una abogada totalmente recomendable y en la que se puede confiar.',
+    autor: 'Aaron V.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Servicio excepcional, rigurosidad y tranquilidad absoluta\nContratar los servicios de Nora ha sido una de las mejores decisiones que he tomado ante una situación legal compleja. Desde la primera consulta, demostró un profesionalismo impecable, escuchando minuciosamente cada detalle de mi caso y trazando una estrategia clara, realista y efectiva.\nLo que marca la diferencia es que me explicaron conceptos jurídicos complicados en un lenguaje accesible, manteniéndome informado en todo momento sobre el avance del proceso.\nNo me sentí como un número más de expediente; el trato humano, la empatía y la disponibilidad para resolver dudas fueron constantes.\nSu preparación impecable en cada etapa procesal y el profundo dominio de su especialidad se tradujeron en un resultado totalmente favorable.\nLa firmeza y destreza técnica con la que defendieron mis intereses me brindaron una tranquilidad incalculable durante un momento de gran incertidumbre. Recomiendo totalmente a este equipo a cualquiera que busque un asesoramiento legal de primer nivel, altamente eficiente y con una ética impecable.',
+    autor: 'Pedro S.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto: 'Eficiencia y Eficacia!! Grandes profesionales!!',
+    autor: 'Anpi XXI S.L.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Una experiencia absolutamente excepcional. Desde el primer momento, este despacho transmite algo esencial cuando confías un asunto importante a una abogada: profesionalidad, preparación e implicación total.\nDestaca su capacidad para analizar cada caso con rigor, explicar con absoluta claridad las opciones disponibles y generar una sensación constante de seguridad. No se limita a responder: estudia, diseña la mejor estrategia y acompaña en todo el proceso con criterio y firmeza.\nA ello se suma una preparación jurídica impecable y un trato cercano y humano, que marcan una diferencia real en momentos especialmente delicados.\nSe percibe de inmediato cuando estás ante una profesional que ejerce con auténtica vocación y exigencia. Una abogada que inspira confianza desde el primer minuto y cuya recomendación es, sin duda, rotunda.',
+    autor: 'Yolanda C.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 semanas
+  {
+    texto: 'Muy contenta con sus servicios!',
+    autor: 'Leticia G.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
   },
   // Hace 2 años
   {
@@ -179,6 +211,7 @@ export const resenas: Resena[] = [
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
+    comprobada: false,
   },
   // Hace 3 años. El despacho también la publicó, sin nombre, en su Instagram.
   {
@@ -189,9 +222,13 @@ export const resenas: Resena[] = [
     estrellas: 5,
     fuente: GOOGLE,
     permiso: PUBLICA,
+    comprobada: false,
     destacada: true,
   },
 ];
+
+/** Si todas las publicadas están comprobadas, la página lo puede decir. */
+export const todasComprobadas = resenas.length > 0 && resenas.every((r) => r.comprobada);
 
 /** La de inicio. */
 export const resenaDestacada = resenas.find((r) => r.destacada) ?? resenas[0];
