@@ -1,42 +1,46 @@
 ---
+/**
+ * «¿Qué te pasa?»: situaciones con las palabras de la gente. Cada una lleva directa a su servicio.
+ * Hace también de lista de servicios de inicio: al final, el enlace a todos.
+ */
 import Flecha from '../Flecha.astro';
 import { situaciones } from '../../data/situaciones';
-import { urlServicio } from '../../data/servicios';
+import { servicioPorSlug, urlServicio } from '../../data/servicios';
 ---
 
 <section class="qtp seccion fondo-perla" aria-labelledby="titulo-qtp" data-qtp>
   <div class="contenedor">
     <div class="qtp__cabeza">
-      <h2 id="titulo-qtp" class="titular t-seccion">¿Qué te <em>pasa?</em></h2>
-      <p class="qtp__ayuda t-acero">Elige lo que más se parezca. Te contamos por dónde empezar.</p>
+      <h2 id="titulo-qtp" class="titular t-seccion" data-anima="lineas">¿Qué te <em>pasa?</em></h2>
+      <p class="qtp__ayuda t-acero">Elige lo que más se parezca.</p>
     </div>
 
-    <div class="qtp__lista" data-qtp-lista>
+    <ul class="qtp__lista" role="list" data-filas>
       {
         situaciones.map((s) => (
-          <details class="qtp__fila" name="que-te-pasa" data-qtp-fila>
-            <summary class="qtp__frase">
-              <span class="qtp__texto">«{s.frase}»</span>
-              <span class="qtp__signo" aria-hidden="true" />
-            </summary>
-            <div class="qtp__respuesta">
-              <p>{s.respuesta}</p>
-              <a class="enlace qtp__enlace" href={urlServicio(s.servicio)}>
-                {s.enlace} <Flecha />
-              </a>
-            </div>
-          </details>
+          <li class="qtp__fila" data-fila>
+            <span class="qtp__raya" data-fila-raya aria-hidden="true" />
+            <a class="qtp__enlace con-flecha" href={urlServicio(s.servicio)}>
+              <span class="qtp__texto" data-fila-texto>
+                «{s.frase}»
+              </span>
+              <span class="qtp__area t-mini">{servicioPorSlug(s.servicio)?.corto}</span>
+              <Flecha dibujar class="qtp__flecha" />
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
+
+    <a class="enlace qtp__todos" href="/servicios/">Ver todos los servicios <Flecha /></a>
   </div>
 </section>
 
 <style>
   .qtp__cabeza {
     display: grid;
-    gap: 1rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
   .qtp__ayuda {
@@ -51,175 +55,109 @@ import { urlServicio } from '../../data/servicios';
   }
 
   .qtp__lista {
+    position: relative;
     border-top: 1px solid var(--plata);
   }
 
   .qtp__fila {
     position: relative;
-    border-bottom: 1px solid var(--plata);
   }
 
-  .qtp__frase {
-    display: flex;
+  .qtp__raya {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--plata);
+    transform-origin: left center;
+  }
+
+  .qtp__enlace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: clamp(1rem, 2.2vw, 1.75rem);
-    cursor: pointer;
-    list-style: none;
-    font-family: var(--f-titular);
-    font-size: clamp(1.75rem, 1rem + 3.4vw, 4.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    transition: color var(--t-corta) var(--ease);
+    column-gap: 1.25rem;
+    row-gap: 0.35rem;
+    padding-block: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+    color: inherit;
+    text-decoration: none;
     -webkit-tap-highlight-color: transparent;
+    transition: color var(--t-corta) var(--ease);
   }
 
-  .qtp__frase::-webkit-details-marker {
-    display: none;
-  }
-
-  .qtp__frase:focus-visible {
+  .qtp__enlace:focus-visible {
     outline-offset: -2px;
   }
 
   .qtp__texto {
-    max-width: 22ch;
+    font-family: var(--f-titular);
+    font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
+    transition: translate var(--t-media) var(--ease);
   }
 
-  /* Más y menos dibujados en trazo */
-  .qtp__signo {
-    position: relative;
-    flex: none;
-    width: clamp(1.25rem, 2vw, 1.75rem);
-    height: clamp(1.25rem, 2vw, 1.75rem);
+  .qtp__area {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--acero);
   }
 
-  .qtp__signo::before,
-  .qtp__signo::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 1px;
-    background: currentColor;
-    transition: transform var(--t-media) var(--ease);
+  .qtp__flecha {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(1.5rem, 2.2vw, 2rem);
+    height: clamp(1.5rem, 2.2vw, 2rem);
+    transition: translate var(--t-media) var(--ease);
   }
 
-  .qtp__signo::after {
-    transform: rotate(90deg);
-  }
-
-  .qtp__fila[open] .qtp__signo::after {
-    transform: rotate(0deg) scaleX(0);
-  }
-
-  .qtp__fila[open] .qtp__texto {
-    font-style: italic;
-  }
-
-  .qtp__respuesta {
-    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
-    max-width: 44ch;
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .qtp__fila[open] .qtp__respuesta {
-    animation: qtp-abre var(--t-media) var(--ease) both;
-  }
-
-  @keyframes qtp-abre {
-    from {
-      opacity: 0;
-      transform: translateY(-0.5rem);
-    }
-  }
-
-  .qtp__enlace {
-    justify-self: start;
+  .qtp__todos {
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 500;
   }
 
-  /* Al pasar el ratón por la lista, las demás filas se apartan a gris */
-  @media (hover: hover) and (pointer: fine) {
-    .qtp__lista:hover .qtp__frase {
-      color: var(--acero);
+  @media (min-width: 900px) {
+    .qtp__enlace {
+      grid-template-columns: minmax(0, 1fr) 12rem auto;
     }
 
-    .qtp__lista:hover .qtp__fila:hover .qtp__frase,
-    .qtp__fila[open] .qtp__frase {
-      color: var(--tinta);
+    .qtp__area {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .qtp__flecha {
+      grid-column: 3;
+      grid-row: 1;
     }
   }
 
-  /* Ordenador: la respuesta se abre al lado de la frase */
-  @media (min-width: 1100px) {
-    .qtp__frase {
-      padding-right: 46%;
+  /* Al pasar el ratón, las demás filas se apartan a gris y la elegida se adelanta */
+  @media (hover: hover) and (pointer: fine) {
+    .qtp__lista:hover .qtp__enlace {
+      color: var(--acero);
     }
 
-    .qtp__signo {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
+    .qtp__lista:hover .qtp__enlace:hover {
+      color: var(--tinta);
     }
 
-    .qtp__respuesta {
-      position: absolute;
-      top: 50%;
-      left: 58%;
-      right: 4.5rem;
-      transform: translateY(-50%);
-      padding: 0;
-      max-width: 40ch;
+    /* translate y no transform: la animación de entrada usa transform */
+    .qtp__enlace:hover .qtp__texto {
+      translate: 0.5rem 0;
     }
 
-    .qtp__fila[open] .qtp__respuesta {
-      animation-name: qtp-abre-lado;
-    }
-
-    @keyframes qtp-abre-lado {
-      from {
-        opacity: 0;
-        transform: translate(-1rem, -50%);
-      }
-      to {
-        opacity: 1;
-        transform: translate(0, -50%);
-      }
+    .qtp__enlace:hover .qtp__flecha {
+      translate: 0.25rem 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .qtp__fila[open] .qtp__respuesta {
-      animation: none;
+    .qtp__texto,
+    .qtp__flecha {
+      transition: none;
     }
   }
 </style>
-
-<script>
-  // Ordenador con ratón: pasar por encima abre la respuesta (las demás se cierran).
-  const lista = document.querySelector<HTMLElement>('[data-qtp-lista]');
-  const raton = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)');
-  if (lista) {
-    const filas = [...lista.querySelectorAll<HTMLDetailsElement>('[data-qtp-fila]')];
-    let t: number | undefined;
-    filas.forEach((fila) => {
-      fila.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse' || !raton.matches) return;
-        window.clearTimeout(t);
-        t = window.setTimeout(() => {
-          filas.forEach((f) => {
-            if (f !== fila) f.open = false;
-          });
-          fila.open = true;
-        }, 90);
-      });
-    });
-    lista.addEventListener('pointerleave', () => window.clearTimeout(t));
-  }
-</script>
