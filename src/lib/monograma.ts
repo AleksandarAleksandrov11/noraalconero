@@ -37,6 +37,3 @@ export const piezas: Pieza[] = trazos.relleno.map((relleno, i) => ({
 
 /** Todas las piezas en un solo trazado, para la versión quieta. */
 export const trazadoCompleto = trazos.relleno.join('');
-
-/** Versión simplificada para iconos pequeños: la N y la A sin el trazo fino, la cola ni el cuenco. */
-export const piezasIcono = [0, 2, 3, 6, 7].map((i) => trazos.relleno[i] ?? '');

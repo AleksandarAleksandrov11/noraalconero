@@ -1,6 +1,6 @@
 /**
  * Imágenes para compartir (1200 × 630), generadas al compilar con satori y resvg.
- * Fondo blanco o tinta, el título en Playfair, el monograma y el nombre del despacho.
+ * Fondo blanco o tinta, el logo entero (monograma y nombre) centrado y, debajo, el título en Playfair.
  * Se leen bien en la miniatura de WhatsApp: título grande y poco más.
  */
 import { readFileSync } from 'node:fs';
@@ -73,7 +73,11 @@ function trozos(titulo: string) {
         .map((palabra) =>
           palabra === '¶'
             ? h('div', { width: '100%', height: 0 })
-            : h('span', { fontStyle: cursiva ? 'italic' : 'normal', marginRight: '0.24em' }, palabra),
+            : h(
+                'span',
+                { fontStyle: cursiva ? 'italic' : 'normal', marginLeft: '0.12em', marginRight: '0.12em' },
+                palabra,
+              ),
         );
     });
 }
@@ -83,73 +87,58 @@ export async function imagenOg({ titulo, antetitulo, tono = 'claro' }: DatosOg):
   const fondo = oscuro ? '#101113' : '#FFFFFF';
   const tinta = oscuro ? '#FFFFFF' : '#101113';
   const suave = oscuro ? '#D5D9DD' : '#5F656C';
-  const pared = oscuro ? '#1F2125' : '#EEF0F2';
   const largo = titulo.replace(/\*/g, '').length;
-  const tam = largo > 60 ? 64 : largo > 34 ? 76 : 92;
+  const tam = largo > 60 ? 46 : largo > 34 ? 54 : 62;
 
-  // El monograma enorme y tenue va de fondo, como en la pared del despacho (siempre por debajo del texto).
+  // El logo entero (monograma y nombre), centrado arriba: así se ve completo aunque la red recorte la imagen en cuadrado.
+  // Debajo, la línea pequeña y el título, también centrados.
   const arbol = h(
     'div',
     {
       width: 1200,
       height: 630,
       display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
       backgroundColor: fondo,
-      backgroundImage: `url(${dataUri(pintar(monograma, pared))})`,
-      backgroundSize: '980px 622px',
-      backgroundPosition: '390px 40px',
-      backgroundRepeat: 'no-repeat',
     },
     [
-      h(
-        'div',
-        // satori suma el relleno al tamaño: 1040 + 2 × 80 = 1200 y 506 + 64 + 60 = 630.
-        {
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          width: 1040,
-          height: 506,
-          padding: '64px 80px 60px',
-        },
-        [
-          h('img', { width: 118, height: 75 }, undefined, {
-            src: dataUri(pintar(monograma, tinta)),
-            width: 118,
-            height: 75,
-          }),
-          h('div', { display: 'flex', flexDirection: 'column', maxWidth: 900 }, [
-            ...(antetitulo
-              ? [
-                  h(
-                    'div',
-                    { display: 'flex', fontFamily: 'Poppins', fontSize: 26, color: suave, marginBottom: 18 },
-                    antetitulo,
-                  ),
-                ]
-              : []),
+      h('img', { width: 330, height: 210 }, undefined, {
+        src: dataUri(pintar(monograma, tinta)),
+        width: 330,
+        height: 210,
+      }),
+      h('img', { width: 420, height: 38, marginTop: 18 }, undefined, {
+        src: dataUri(pintar(nombre, tinta)),
+        width: 420,
+        height: 38,
+      }),
+      h('div', { width: 64, height: 1, backgroundColor: suave, marginTop: 34, marginBottom: 30 }),
+      ...(antetitulo
+        ? [
             h(
               'div',
-              {
-                display: 'flex',
-                flexWrap: 'wrap',
-                fontFamily: 'Playfair',
-                fontSize: tam,
-                lineHeight: 1.06,
-                letterSpacing: -1,
-                color: tinta,
-              },
-              trozos(titulo),
+              { display: 'flex', fontFamily: 'Poppins', fontSize: 24, color: suave, marginBottom: 12 },
+              antetitulo,
             ),
-          ]),
-          h('div', { display: 'flex', alignItems: 'center' }, [
-            h('img', { width: 440, height: 40 }, undefined, {
-              src: dataUri(pintar(nombre, tinta)),
-              width: 440,
-              height: 40,
-            }),
-          ]),
-        ],
+          ]
+        : []),
+      h(
+        'div',
+        {
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          textAlign: 'center',
+          maxWidth: 1040,
+          fontFamily: 'Playfair',
+          fontSize: tam,
+          lineHeight: 1.08,
+          letterSpacing: -0.5,
+          color: tinta,
+        },
+        trozos(titulo),
       ),
     ],
   );

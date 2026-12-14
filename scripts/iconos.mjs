@@ -8,15 +8,12 @@ import sharp from 'sharp';
 const trazos = JSON.parse(fs.readFileSync('src/assets/logo/trazos.json', 'utf8'));
 const TINTA = '#101113';
 const BLANCO = '#ffffff';
-// N1, trazo grueso, N2, A1, A2 (sin el trazo fino, la cola ni el cuenco)
-const piezas = [0, 2, 3, 6, 7].map((i) => trazos.relleno[i]).join('');
-// Caja de las letras (unidades del monograma), recortada en cuadrado.
-// Letras: x 382–2003, y 267–1271. Cuadrado centrado y recorte en la línea base.
-const X0 = 362,
-  LADO = 1660,
-  Y0 = 769 - LADO / 2;
-const vb = `${X0} ${Y0} ${LADO} ${LADO}`;
-const clip = `<clipPath id="c"><rect x="${X0}" y="230" width="${LADO}" height="1062"/></clipPath>`;
+// El monograma entero, con todos sus trazos (Aleks, 14-12-2026: el logo completo, no sólo la N y la A).
+const piezas = trazos.relleno.join('');
+// Caja del monograma entero (unidades del dibujo): x 23–2854, y 20–1805. Cuadrado centrado.
+const X0 = 23,
+  LADO = 2831,
+  Y0 = 912 - LADO / 2;
 
 // Para tamaños pequeños, un contorno del mismo color engorda los trazos finos y se lee mejor.
 function svg({ color = TINTA, fondo = null, grosor = 0, margen = 0, oscuroAuto = false }) {
@@ -28,13 +25,13 @@ function svg({ color = TINTA, fondo = null, grosor = 0, margen = 0, oscuroAuto =
   const bg = fondo
     ? `<rect x="${X0 - m}" y="${Y0 - m}" width="${LADO + 2 * m}" height="${LADO + 2 * m}" fill="${fondo}"/>`
     : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbm}">${estilo}<defs>${clip}</defs>${bg}<g clip-path="url(#c)"><path d="${piezas}" fill="${color}" stroke="${color}" stroke-width="${grosor}" stroke-linejoin="round"/></g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbm}">${estilo}${bg}<g><path d="${piezas}" fill="${color}" stroke="${color}" stroke-width="${grosor}" stroke-linejoin="round"/></g></svg>`;
 }
 
 fs.mkdirSync('public', { recursive: true });
 
 // favicon.svg: cambia a claro en pestañas oscuras
-fs.writeFileSync('public/favicon.svg', svg({ grosor: 26, oscuroAuto: true }) + '\n');
+fs.writeFileSync('public/favicon.svg', svg({ grosor: 30, oscuroAuto: true }) + '\n');
 
 async function png(svgText, size, file) {
   const grande = svgText.replace('<svg ', `<svg width="${size * 4}" height="${size * 4}" `);
@@ -46,7 +43,7 @@ async function png(svgText, size, file) {
 // ICO con PNG dentro (16, 32, 48)
 const tam = [16, 32, 48];
 const pngs = await Promise.all(
-  tam.map((s) => png(svg({ grosor: s === 16 ? 84 : s === 32 ? 50 : 34, fondo: BLANCO, margen: 0.04 }), s)),
+  tam.map((s) => png(svg({ grosor: s === 16 ? 110 : s === 32 ? 70 : 48, fondo: BLANCO, margen: 0.02 }), s)),
 );
 const cab = Buffer.alloc(6);
 cab.writeUInt16LE(0, 0);
@@ -70,11 +67,11 @@ tam.forEach((s, i) => {
 fs.writeFileSync('public/favicon.ico', Buffer.concat([cab, ...entradas, ...pngs]));
 
 // apple-touch-icon con fondo blanco y aire
-await png(svg({ grosor: 14, fondo: BLANCO, margen: 0.14 }), 180, 'public/apple-touch-icon.png');
-await png(svg({ grosor: 10, fondo: BLANCO, margen: 0.1 }), 192, 'public/icono-192.png');
-await png(svg({ grosor: 6, fondo: BLANCO, margen: 0.1 }), 512, 'public/icono-512.png');
+await png(svg({ grosor: 22, fondo: BLANCO, margen: 0.12 }), 180, 'public/apple-touch-icon.png');
+await png(svg({ grosor: 18, fondo: BLANCO, margen: 0.08 }), 192, 'public/icono-192.png');
+await png(svg({ grosor: 8, fondo: BLANCO, margen: 0.08 }), 512, 'public/icono-512.png');
 // maskable: zona segura del 80 %, fondo tinta y monograma blanco
-await png(svg({ color: BLANCO, grosor: 6, fondo: TINTA, margen: 0.3 }), 512, 'public/icono-maskable-512.png');
+await png(svg({ color: BLANCO, grosor: 8, fondo: TINTA, margen: 0.28 }), 512, 'public/icono-maskable-512.png');
 
 fs.writeFileSync(
   'public/site.webmanifest',
