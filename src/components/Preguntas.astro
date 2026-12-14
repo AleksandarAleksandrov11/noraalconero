@@ -10,7 +10,7 @@ const { preguntas, titulo = 'Preguntas <em>frecuentes</em>', fondo = false } = A
 
 <section class:list={['faq seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-faq">
   <div class="contenedor rejilla dos-col">
-    <h2 id="titulo-faq" class="t-seccion dos-col__cabeza" data-anima="lineas" set:html={titulo} />
+    <div class="dos-col__cabeza"><h2 id="titulo-faq" class="t-seccion" data-anima="lineas" set:html={titulo} /></div>
     <div class="faq__lista dos-col__cuerpo">
       {
         preguntas.map((p) => (

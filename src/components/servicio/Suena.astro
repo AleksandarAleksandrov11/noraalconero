@@ -9,7 +9,7 @@ const { frases, fondo } = Astro.props;
 
 <section class:list={['sue seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-sue">
   <div class="contenedor rejilla dos-col">
-    <h2 id="titulo-sue" class="t-seccion dos-col__cabeza" data-anima="lineas">¿Te <em>suena?</em></h2>
+    <div class="dos-col__cabeza"><h2 id="titulo-sue" class="t-seccion" data-anima="lineas">¿Te <em>suena?</em></h2></div>
     <ul class="sue__lista dos-col__cuerpo" role="list" data-filas>
       {
         frases.map((f) => (
@@ -28,6 +28,14 @@ const { frases, fondo } = Astro.props;
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+  }
+
+  @media (min-width: 1000px) {
+    .sue__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--hueco);
+    }
   }
 
   .sue__fila {
@@ -48,7 +56,7 @@ const { frases, fondo } = Astro.props;
   .sue__frase {
     font-family: var(--f-titular);
     font-style: italic;
-    font-size: clamp(1.5rem, 1.19rem + 1.31vw, 2.375rem);
+    font-size: clamp(1.5rem, 1.095rem + 1.655vw, 2.562rem);
     line-height: 1.15;
     letter-spacing: -0.01em;
     max-width: 26ch;

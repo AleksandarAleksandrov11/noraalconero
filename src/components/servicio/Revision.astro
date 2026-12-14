@@ -1,19 +1,14 @@
 ---
-/** Nota final: fecha de revisión, aviso y fuentes oficiales. */
+/** Nota final: las fuentes oficiales de lo que dice la página. */
 import type { Fuente } from '../../data/contenido/tipos';
-import { mesTexto } from '../../lib/texto';
 
 interface Props {
-  revisado: string;
   fuentes: Fuente[];
 }
-const { revisado, fuentes } = Astro.props;
+const { fuentes } = Astro.props;
 ---
 
-<aside class="rev contenedor t-mini t-acero" aria-label="Revisión y fuentes">
-  <p>
-    Información general, revisada en <time datetime={revisado}>{mesTexto(revisado)}</time>. Cada caso necesita su propio estudio.
-  </p>
+<aside class="rev contenedor t-mini t-acero" aria-label="Fuentes">
   <p class="rev__fuentes">
     Fuentes oficiales:{' '}
     {

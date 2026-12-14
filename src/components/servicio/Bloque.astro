@@ -11,10 +11,12 @@ const { bloque, fondo } = Astro.props;
 ---
 
 <section class:list={['blq seccion', { 'fondo-perla': fondo }]} aria-labelledby="titulo-blq">
-  <div class="contenedor rejilla">
-    <div class="blq__cabeza">
-      <h2 id="titulo-blq" class="t-seccion" data-anima="lineas" set:html={cursiva(bloque.titulo)} />
-      {bloque.entrada && <p class="blq__entrada t-grande t-acero">{bloque.entrada}</p>}
+  <div class="contenedor rejilla dos-col">
+    <div class="dos-col__cabeza">
+      <div class="blq__cabeza">
+        <h2 id="titulo-blq" class="t-seccion" data-anima="lineas" set:html={cursiva(bloque.titulo)} />
+        {bloque.entrada && <p class="blq__entrada t-grande t-acero">{bloque.entrada}</p>}
+      </div>
     </div>
     {
       bloque.filas && (
@@ -38,8 +40,8 @@ const { bloque, fondo } = Astro.props;
 <style>
   .blq__cabeza {
     display: grid;
-    gap: 1.25rem;
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    gap: 1rem;
+    max-width: 40rem;
   }
 
   .blq__entrada {
@@ -70,7 +72,7 @@ const { bloque, fondo } = Astro.props;
 
   .blq__nombre {
     font-family: var(--f-titular);
-    font-size: clamp(1.625rem, 1.4rem + 0.939vw, 2.25rem);
+    font-size: clamp(1.625rem, 1.25rem + 1.47vw, 2.625rem);
     line-height: 1.08;
     letter-spacing: -0.012em;
     transition: color var(--t-corta) var(--ease);
@@ -89,17 +91,12 @@ const { bloque, fondo } = Astro.props;
     max-width: 26ch;
   }
 
+  .blq__filas,
+  .blq__remate {
+    grid-column: 1 / -1;
+  }
+
   @media (min-width: 900px) {
-    .blq__cabeza {
-      grid-column: 1 / span 8;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .blq__filas,
-    .blq__remate {
-      grid-column: 1 / -1;
-    }
-
     .blq__fila {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       column-gap: var(--hueco);

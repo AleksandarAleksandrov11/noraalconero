@@ -318,10 +318,68 @@ function camino() {
   };
 }
 
+/**
+ * Pasos de cada servicio: la línea va de punto a punto y se rellena con el scroll.
+ * Cada tramo dura lo que mide, así la punta avanza a la misma velocidad que la página.
+ * Los puntos se llenan cuando la línea llega a ellos.
+ */
+function pasosServicio() {
+  const listas = [...document.querySelectorAll<HTMLElement>('[data-pasos-servicio]')];
+  const limpiezas = listas.map((lista) => {
+    const pasosLi = [...lista.querySelectorAll<HTMLElement>('[data-paso]')];
+    const tramos = [...lista.querySelectorAll<HTMLElement>('[data-tramo]')];
+    const puntos = pasosLi.map((li) => li.querySelector<HTMLElement>('.pas__punto'));
+    if (!tramos.length) return () => {};
+    const horizontal = tramos[0]!.offsetWidth > tramos[0]!.offsetHeight;
+    const eje = horizontal ? 'scaleX' : 'scaleY';
+    lista.classList.add('is-vivo');
+    pasosLi[0]?.classList.add('is-llegado');
+
+    const largos = tramos.map((t) => (horizontal ? t.offsetWidth : t.offsetHeight) || 1);
+    const total = largos.reduce((a, b) => a + b, 0);
+    const marcar = (avance: number) => {
+      let recorrido = 0;
+      pasosLi.forEach((li, i) => {
+        if (i > 0) recorrido += largos[i - 1]!;
+        li.classList.toggle('is-llegado', i === 0 || avance * total >= recorrido - 1);
+      });
+    };
+
+    gsap.set(tramos, { [eje]: 0 });
+    const tl = gsap.timeline({
+      scrollTrigger: horizontal
+        ? { trigger: lista, start: 'top 78%', end: 'top 38%', scrub: 0.4 }
+        : {
+            trigger: puntos[0] ?? lista,
+            start: 'center 62%',
+            endTrigger: puntos.at(-1) ?? lista,
+            end: 'center 62%',
+            scrub: 0.4,
+          },
+      onUpdate: () => marcar(tl.progress()),
+    });
+    tramos.forEach((t, i) => tl.to(t, { [eje]: 1, ease: 'none', duration: largos[i]! / total }));
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+      gsap.set(tramos, { clearProps: 'transform' });
+      lista.classList.remove('is-vivo');
+      pasosLi.forEach((li) => li.classList.remove('is-llegado'));
+    };
+  });
+  return () => limpiezas.forEach((f) => f());
+}
+
 export function iniciarMovimiento() {
   const mm = gsap.matchMedia();
   mm.add(
-    { movil: '(max-width: 899px)', ordenador: '(min-width: 900px)', reduce: '(prefers-reduced-motion: reduce)' },
+    {
+      movil: '(max-width: 899px)',
+      ordenador: '(min-width: 900px)',
+      // Los pasos de los servicios cambian de vertical a horizontal a 1000 px: al cruzarlo se rehace todo.
+      ancho: '(min-width: 1000px)',
+      reduce: '(prefers-reduced-motion: reduce)',
+    },
     (ctx) => {
       const { movil, reduce } = ctx.conditions as { movil: boolean; ordenador: boolean; reduce: boolean };
       if (reduce) return;
@@ -331,10 +389,12 @@ export function iniciarMovimiento() {
       revelados(movil);
       const limpiarPasos = pasos(movil);
       const limpiarCamino = camino();
+      const limpiarPasosServicio = pasosServicio();
       document.dispatchEvent(new CustomEvent('movimiento:listo', { detail: { gsap, ScrollTrigger, movil } }));
       return () => {
         limpiarPasos?.();
         limpiarCamino?.();
+        limpiarPasosServicio();
       };
     },
   );

@@ -18,8 +18,8 @@ import Cierre from '../../components/inicio/Cierre.astro';
 import { servicios, servicioPorSlug, urlServicio, urlCita, whatsappServicio, type ServicioIndice } from '../../data/servicios';
 import { contenidoDe } from '../../data/contenido';
 import { ORDEN_BASE, type Pieza } from '../../data/contenido/tipos';
-import { articulos } from '../../lib/blog';
-import { migas, servicioSchema, preguntasSchema } from '../../lib/seo';
+import { servicioSchema, preguntasSchema } from '../../lib/seo';
+import { fotos } from '../../data/fotos';
 
 export function getStaticPaths() {
   return servicios.map((s) => ({ params: { slug: s.slug }, props: { servicio: s } }));
@@ -32,17 +32,12 @@ const { servicio } = Astro.props;
 const c = contenidoDe(servicio.slug);
 const url = urlServicio(servicio.slug);
 
-const ruta = [
-  { nombre: 'Inicio', url: '/' },
-  { nombre: 'Servicios', url: '/servicios/' },
-  { nombre: servicio.nombre, url },
-];
+// Fotos de Nora, repartidas para que dos servicios seguidos no empiecen igual: una arriba y otra en «En qué te ayudamos».
+const lista = [fotos.brazos, fotos.espejo, fotos.gafas];
+const n = servicios.findIndex((s) => s.slug === servicio.slug);
+const fotoCabeza = lista[n % lista.length]!;
+const fotoAyuda = lista[(n + 1) % lista.length]!;
 
-// Artículos: los de este servicio primero, luego los que lo citan como relacionado. Tres como mucho.
-const todos = await articulos();
-const delServicio = todos.filter((a) => a.data.servicio === servicio.slug);
-const citan = todos.filter((a) => a.data.servicio !== servicio.slug && a.data.relacionados.includes(servicio.slug));
-const deBlog = [...delServicio, ...citan].slice(0, 3);
 const cercanos = c.relacionados.map((s) => servicioPorSlug(s)).filter((s): s is ServicioIndice => Boolean(s));
 
 // Piezas que existen en esta página, en su orden.
@@ -52,20 +47,19 @@ const orden = (c.orden ?? ORDEN_BASE).filter((p: Pieza) => {
   return true;
 });
 
-// Fondos alternos (blanco / perla). «Ojo» es siempre oscuro y no cuenta.
-let perla = true;
+// Fondos alternos (blanco / perla). La cabeza es perla; «Ojo» es siempre oscuro y no cuenta.
+let perla = false;
 const fondos = new Map<Pieza, boolean>();
 for (const p of orden) {
   if (p === 'ojo') continue;
   fondos.set(p, perla);
   perla = !perla;
 }
-const hayRelacionados = deBlog.length > 0 || cercanos.length > 0;
+const hayRelacionados = cercanos.length > 0;
 const fondoRelacionados = perla;
 const fondoCierre = hayRelacionados ? !perla : perla;
 
 const datos = [
-  migas(ruta),
   servicioSchema(servicio.nombre, servicio.seo.descripcion, url),
   preguntasSchema(c.preguntas),
 ];
@@ -78,7 +72,7 @@ const datos = [
     slug={servicio.slug}
     cita={urlCita(servicio.tema)}
     whatsapp={whatsappServicio(servicio)}
-    migas={ruta}
+    foto={fotoCabeza}
   />
 
   {
@@ -88,7 +82,7 @@ const datos = [
         case 'suena':
           return <Suena frases={c.suena} fondo={fondo} />;
         case 'ayudamos':
-          return <Ayudamos puntos={c.ayudamos} fondo={fondo} />;
+          return <Ayudamos puntos={c.ayudamos} fondo={fondo} foto={fotoAyuda} />;
         case 'bloque':
           return c.bloque ? <BloqueServicio bloque={c.bloque} fondo={fondo} /> : null;
         case 'pasos':
@@ -105,9 +99,9 @@ const datos = [
     })
   }
 
-  {hayRelacionados && <Relacionados articulos={deBlog} servicios={cercanos} fondo={fondoRelacionados} />}
+  {hayRelacionados && <Relacionados servicios={cercanos} fondo={fondoRelacionados} />}
 
   <Cierre fondo={fondoCierre ? 'perla' : 'blanco'} />
 
-  <Revision revisado={c.revisado} fuentes={c.fuentes} />
+  <Revision fuentes={c.fuentes} />
 </Base>

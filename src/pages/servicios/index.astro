@@ -1,15 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Migas from '../../components/Migas.astro';
 import Flecha from '../../components/Flecha.astro';
 import Cierre from '../../components/inicio/Cierre.astro';
 import { servicios, grupos, urlServicio } from '../../data/servicios';
-import { migas } from '../../lib/seo';
 
-const ruta = [
-  { nombre: 'Inicio', url: '/' },
-  { nombre: 'Servicios', url: '/servicios/' },
-];
 
 const porGrupo = grupos.map((g) => ({ grupo: g, lista: servicios.filter((s) => s.grupo === g) }));
 const penal = servicios.find((s) => s.slug === 'derecho-penal');
@@ -24,10 +18,9 @@ const lineaGrupo: Record<string, string> = {
   titulo="Servicios jurídicos en Medina de Pomar · Nora Alconero"
   descripcion="Despidos, incapacidades, extranjería, herencias, divorcios y reclamaciones. Encuentra lo que te pasa y pide cita."
   imagen="/og/servicios.png"
-  datos={[migas(ruta)]}
+  datos={[]}
 >
   <section class="sx-cabeza contenedor">
-    <Migas items={ruta} />
     <h1 class="t-portada sx-cabeza__titulo">Lo que <em>hacemos</em></h1>
     <p class="t-grande t-acero sx-cabeza__sub">Tres áreas. Busca lo que te pasa y pide cita.</p>
   </section>
@@ -37,10 +30,12 @@ const lineaGrupo: Record<string, string> = {
       <section class:list={['sx-grupo seccion', { 'fondo-perla': i % 2 === 0 }]} aria-labelledby={`grupo-${i}`}>
         <div class="contenedor rejilla dos-col">
           <div class="dos-col__cabeza">
-            <h2 id={`grupo-${i}`} class="sx-grupo__titulo" data-anima="lineas">
-              {grupo}
-            </h2>
-            <p class="t-acero sx-grupo__linea">{lineaGrupo[grupo]}</p>
+            <div class="sx-grupo__cabeza">
+              <h2 id={`grupo-${i}`} class="sx-grupo__titulo" data-anima="lineas">
+                {grupo}
+              </h2>
+              <p class="t-acero sx-grupo__linea">{lineaGrupo[grupo]}</p>
+            </div>
           </div>
           <ul class="sx-lista dos-col__cuerpo" role="list" data-filas>
             {lista.map((s) => (
@@ -89,6 +84,10 @@ const lineaGrupo: Record<string, string> = {
     max-width: 34ch;
   }
 
+  .sx-grupo__cabeza {
+    max-width: 36rem;
+  }
+
   .sx-grupo__titulo {
     font-size: var(--fs-h2);
     font-style: italic;
@@ -132,7 +131,7 @@ const lineaGrupo: Record<string, string> = {
 
   .sx-nombre {
     font-family: var(--f-titular);
-    font-size: clamp(1.75rem, 1.35rem + 1.69vw, 2.875rem);
+    font-size: clamp(1.75rem, 1.225rem + 2.145vw, 3.312rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
     transition: color var(--t-corta) var(--ease);
