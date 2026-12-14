@@ -25,6 +25,52 @@ e interruptor de lanzamiento encendido. Después de esos cambios se volvió a pa
 | En las reseñas cortas, un salto de línea tras una coma partía la frase en dos párrafos («Problema resuelto con eficacia, / Muy recomendable») | En las cortas, el salto es sólo un salto de línea; en las largas, un párrafo |
 
 
+## El revisor aparte (13 y 14-12-2026)
+
+Un revisor que no había hecho la web la miró entera con la lista de la sección 16. Confirmó como buenos el SEO, el nombre,
+la dirección y el teléfono en todas partes, los datos estructurados, las cabeceras, más de 30 afirmaciones legales contra el BOE,
+el recorrido con teclado, el mapa y la web sin JavaScript. Esto es lo que encontró y cómo quedó:
+
+| Encontró | Arreglo |
+|---|---|
+| La página de reseñas decía que el despacho ya había comprobado que eran de clientes, y no es así todavía | Cada reseña lleva `comprobada`. Mientras falte alguna, la página dice que se está comprobando y que la que no sea de un cliente se quitará |
+| No se explicaba qué reseñas se enseñan ni por qué; todas con las mismas estrellas | La página dice que salen de Google, que aquí están las de cinco estrellas con texto y que todas, también las críticas, se leen en Google. Fuera las estrellas del mosaico. La primera ya no es la más floja |
+| «El nombre y la inicial» no cuadraba con «Anpi XXI S.L.» ni con «Pallares G.» | «El nombre y una inicial, o el nombre de la empresa» |
+| El filtro del blog dejaba títulos invisibles (las animaciones no se recalculaban) | El filtro avisa y las animaciones se recalculan. Probado con cada filtro en 390 y 1440 px: todo a la vista |
+| `?tema=herencias`, Atrás y volver a elegir «Una herencia» no avanzaba | Arreglado. Prueba nueva: vuelve a avanzar, y recargar no borra lo ya contestado |
+| El enlace de WhatsApp llevaba el mensaje antes de marcar la casilla de privacidad (con «abrir en otra pestaña» salía igual) | Sin la casilla, el enlace es el del despacho sin texto; el mensaje se añade al marcarla. Pruebas nuevas en las dos situaciones |
+| El NIF iba en el JavaScript que descarga el navegador | El NIF sale de los datos generales. Comprobado: sólo aparece en el aviso legal y en la privacidad |
+| Setmore sin país ni garantías en la privacidad | La privacidad dice lo que se sabe y cómo preguntarlo; queda en `PENDIENTE.md` pedírselo a Setmore y firmar su contrato de encargado |
+| Arraigo familiar: faltaba el segundo caso (quien apoya a un familiar con discapacidad) | Añadido en extranjería, en el artículo y en `docs/fuentes-legales.md` (art. 127.e RD 1155/2024) |
+| Inicio: «puedes irte con indemnización» si no te pagan | «Si es grave, un juez puede romper el contrato con indemnización: no te vayas sin más» |
+| Matices legales: plazo del despido, divorcio ante notario, custodia y violencia, herencias y donaciones | Corregidos con su artículo (59.4 ET, 82 y 87 CC, 92.7 CC) |
+| Aviso legal y accesibilidad no nombraban todos los enlaces externos | Nombran Setmore y las redes |
+| Privacidad y cookies decían que el mapa sólo está en contacto | «En inicio y en contacto» |
+| Contacto sin JavaScript hablaba de «una pregunta cada vez» | Esa frase sólo sale con JavaScript; sin él, dice cómo pedir cita |
+| La etiqueta del resumen del formulario se leía dos veces con lector | Arreglado |
+| El nombre del título de la página de Nora se leía «Nora Alconero , Abogada» | «Nora Alconero. Abogada en Medina de Pomar» |
+| La 404 llevaba dirección canónica | Ya no: sólo `noindex` |
+| «Cómo llegar» se anunciaba distinto en cada sitio | «Abre la ruta en Google Maps» en los tres |
+| «Reservar día y hora» no parecía un enlace | Lleva su flecha, en la misma línea |
+| El © del pie, 11 px más alto que los enlaces legales | Alineados |
+
+Sin arreglar, por menores: el botón Adelante del navegador no avanza en el formulario (Atrás sí funciona), y al recargar el foco
+no vuelve a la pregunta. El revisor también vio algo monótonas las páginas de servicio en 1440 px; es una opinión de diseño y
+queda para cuando Aleks lo mire.
+
+Después de los arreglos se volvió a pasar todo:
+
+| Prueba | Resultado |
+|---|---|
+| `npm run build`, `npm run check`, Prettier | Sin errores ni avisos |
+| `npm run seo` | Sin fallos |
+| Formulario: 8 ramas, privacidad, tema ya elegido | 88 comprobaciones, todo bien, consola limpia |
+| Formulario en móvil, teclado, copiar | Todo bien |
+| Interacción (cada botón, menú, pregunta y copiar) | Todo bien |
+| Visibilidad (sin JavaScript, movimiento reducido, normal) | 29 de 29 páginas con todo a la vista |
+| axe, 30 páginas × 2 anchos | 0 fallos |
+| Anchos: inicio, reseñas, blog, contacto, Nora, privacidad, aviso legal, extranjería, divorcios, artículo de arraigo y 404 × 12 anchos | Sin problemas |
+
 **No se ha podido probar en WebKit (Safari) ni en Firefox.** En este ordenador sólo está Chromium y el encargo no deja instalar
 nada más. Lo que más depende del navegador, y conviene mirar en un iPhone y en Firefox antes de publicar: las transiciones entre
 páginas (en Firefox no hay; se cambia de página sin más), el teclado del móvil sobre el formulario y las letras de respaldo.
