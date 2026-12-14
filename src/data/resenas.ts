@@ -37,6 +37,7 @@ const GOOGLE = 'Google';
 const PUBLICA = 'Reseña pública en Google. Pendiente de que Nora confirme que es de una clienta o cliente.';
 
 export const resenas: Resena[] = [
+  // Orden pensado para que, en tres columnas, las tres acaben a la misma altura (medido a 1440 px).
   // Hace 3 meses
   {
     texto:
@@ -53,125 +54,6 @@ export const resenas: Resena[] = [
   {
     texto: 'Problema resuelto con eficacia,\nMuy recomendable',
     autor: 'Javier V.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Excelente profesional y mejor persona. Nora nos acompañó durante todo el proceso legal con una empatía y claridad admirables. Desde la primera consulta transmitió una tranquilidad enorme, explicando cada paso sin tecnicismos confusos y con total transparencia. Su dedicación, rapidez en las gestiones y preparación del caso fueron impecables. Gracias a su trabajo logramos el mejor resultado posible. Sin duda, la recomendaría al 100% a cualquiera que busque una abogada rigurosa, honesta y comprometida',
-    autor: 'Enrique V.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Muy contento con Nora, trato cercano y profesional desde el primer momento. Me ayudó con todo y estuvo pendiente en todo momento. Sin duda, una gran profesional.\n100% recomendable.',
-    autor: 'Guillermo U.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Quiero agradecer a Nora por el trato y la profesionalidad que ha tenido conmigo. Me ayudó con varios problemas laborales y desde el primer momento me explicó todo de forma clara, estuvo pendiente del caso y buscó la mejor solución posible. Estoy muy satisfecho con el resultado y, sobre todo, con la tranquilidad que me dio durante todo el proceso. Sin duda, una gran profesional y una abogada totalmente recomendable. ¡Muchas gracias por todo, Nora!',
-    autor: 'Alain S.',
-    servicio: 'derecho-laboral',
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Excelente abogada, ha resuelto exitosamente todos mis casos con mucha profesionalidad y amabilidad. Totalmente recomendable y de confianza.',
-    autor: 'Itziar C.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Quiero destacar el trato y la profesionalidad de Nora. Acudí a ella por un problema laboral con mi empresa y desde el primer momento me transmitió mucha tranquilidad y confianza. Se implicó completamente en mi caso, me explicó todo con claridad las partes positivas como las posibles negativas y consiguió resolver el problema de forma muy satisfactoria.\nEstoy especialmente agradecido por su cercanía, rapidez y por cómo defendió mis intereses durante todo el proceso. Una gran profesional, seria, atenta y totalmente recomendable. Sin duda volvería a contar con ella si volviera a necesitar asesoramiento legal.',
-    autor: 'Hector R.',
-    servicio: 'derecho-laboral',
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Excelente profesional y trato excelente!\nMuy resolutiva y eficaz!\nNo dudaría en volver a contratar los servicios de este despacho\nCercana y atenta en todo momento\nUn diez de diez',
-    autor: 'Pallares G.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace un año
-  {
-    texto:
-      'Solo tengo palabras de agradecimiento para Nora. Desde el primer momento nos trató con una cercanía y una empatía increíbles. Se nota que le apasiona su trabajo y que realmente se implica en ayudar. Nos escuchó con atención, nos explicó todo con claridad y nos transmitió mucha tranquilidad en un momento complicado.\nAdemás, las oficinas están impecables: modernas, limpias y con un ambiente muy agradable. Sin duda, la recomiendo al 100 %. ¡Una gran profesional y una gran persona!',
-    autor: 'Xabier C.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Estoy muy satisfecho con el trato recibido y con su forma de trabajar. Sin duda, una abogada totalmente recomendable y en la que se puede confiar.',
-    autor: 'Aaron V.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto:
-      'Servicio excepcional, rigurosidad y tranquilidad absoluta\nContratar los servicios de Nora ha sido una de las mejores decisiones que he tomado ante una situación legal compleja. Desde la primera consulta, demostró un profesionalismo impecable, escuchando minuciosamente cada detalle de mi caso y trazando una estrategia clara, realista y efectiva.\nLo que marca la diferencia es que me explicaron conceptos jurídicos complicados en un lenguaje accesible, manteniéndome informado en todo momento sobre el avance del proceso.\nNo me sentí como un número más de expediente; el trato humano, la empatía y la disponibilidad para resolver dudas fueron constantes.\nSu preparación impecable en cada etapa procesal y el profundo dominio de su especialidad se tradujeron en un resultado totalmente favorable.\nLa firmeza y destreza técnica con la que defendieron mis intereses me brindaron una tranquilidad incalculable durante un momento de gran incertidumbre. Recomiendo totalmente a este equipo a cualquiera que busque un asesoramiento legal de primer nivel, altamente eficiente y con una ética impecable.',
-    autor: 'Pedro S.',
-    servicio: null,
-    fecha: null,
-    estrellas: 5,
-    fuente: GOOGLE,
-    permiso: PUBLICA,
-    comprobada: false,
-  },
-  // Hace 3 meses
-  {
-    texto: 'Eficiencia y Eficacia!! Grandes profesionales!!',
-    autor: 'Anpi XXI S.L.',
     servicio: null,
     fecha: null,
     estrellas: 5,
@@ -202,10 +84,82 @@ export const resenas: Resena[] = [
     permiso: PUBLICA,
     comprobada: false,
   },
-  // Hace 2 años
+  // Hace 3 meses
   {
-    texto: 'Trato bueno y cercano, conocedora a la perfección los temas de minusvalías etc, una buenísima profesional.',
-    autor: 'Juan Manuel M.',
+    texto:
+      'Quiero destacar el trato y la profesionalidad de Nora. Acudí a ella por un problema laboral con mi empresa y desde el primer momento me transmitió mucha tranquilidad y confianza. Se implicó completamente en mi caso, me explicó todo con claridad las partes positivas como las posibles negativas y consiguió resolver el problema de forma muy satisfactoria.\nEstoy especialmente agradecido por su cercanía, rapidez y por cómo defendió mis intereses durante todo el proceso. Una gran profesional, seria, atenta y totalmente recomendable. Sin duda volvería a contar con ella si volviera a necesitar asesoramiento legal.',
+    autor: 'Hector R.',
+    servicio: 'derecho-laboral',
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace un año
+  {
+    texto:
+      'Solo tengo palabras de agradecimiento para Nora. Desde el primer momento nos trató con una cercanía y una empatía increíbles. Se nota que le apasiona su trabajo y que realmente se implica en ayudar. Nos escuchó con atención, nos explicó todo con claridad y nos transmitió mucha tranquilidad en un momento complicado.\nAdemás, las oficinas están impecables: modernas, limpias y con un ambiente muy agradable. Sin duda, la recomiendo al 100 %. ¡Una gran profesional y una gran persona!',
+    autor: 'Xabier C.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto: 'Eficiencia y Eficacia!! Grandes profesionales!!',
+    autor: 'Anpi XXI S.L.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Servicio excepcional, rigurosidad y tranquilidad absoluta\nContratar los servicios de Nora ha sido una de las mejores decisiones que he tomado ante una situación legal compleja. Desde la primera consulta, demostró un profesionalismo impecable, escuchando minuciosamente cada detalle de mi caso y trazando una estrategia clara, realista y efectiva.\nLo que marca la diferencia es que me explicaron conceptos jurídicos complicados en un lenguaje accesible, manteniéndome informado en todo momento sobre el avance del proceso.\nNo me sentí como un número más de expediente; el trato humano, la empatía y la disponibilidad para resolver dudas fueron constantes.\nSu preparación impecable en cada etapa procesal y el profundo dominio de su especialidad se tradujeron en un resultado totalmente favorable.\nLa firmeza y destreza técnica con la que defendieron mis intereses me brindaron una tranquilidad incalculable durante un momento de gran incertidumbre. Recomiendo totalmente a este equipo a cualquiera que busque un asesoramiento legal de primer nivel, altamente eficiente y con una ética impecable.',
+    autor: 'Pedro S.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Estoy muy satisfecho con el trato recibido y con su forma de trabajar. Sin duda, una abogada totalmente recomendable y en la que se puede confiar.',
+    autor: 'Aaron V.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Excelente abogada, ha resuelto exitosamente todos mis casos con mucha profesionalidad y amabilidad. Totalmente recomendable y de confianza.',
+    autor: 'Itziar C.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Excelente profesional y mejor persona. Nora nos acompañó durante todo el proceso legal con una empatía y claridad admirables. Desde la primera consulta transmitió una tranquilidad enorme, explicando cada paso sin tecnicismos confusos y con total transparencia. Su dedicación, rapidez en las gestiones y preparación del caso fueron impecables. Gracias a su trabajo logramos el mejor resultado posible. Sin duda, la recomendaría al 100% a cualquiera que busque una abogada rigurosa, honesta y comprometida',
+    autor: 'Enrique V.',
     servicio: null,
     fecha: null,
     estrellas: 5,
@@ -224,6 +178,53 @@ export const resenas: Resena[] = [
     permiso: PUBLICA,
     comprobada: false,
     destacada: true,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Quiero agradecer a Nora por el trato y la profesionalidad que ha tenido conmigo. Me ayudó con varios problemas laborales y desde el primer momento me explicó todo de forma clara, estuvo pendiente del caso y buscó la mejor solución posible. Estoy muy satisfecho con el resultado y, sobre todo, con la tranquilidad que me dio durante todo el proceso. Sin duda, una gran profesional y una abogada totalmente recomendable. ¡Muchas gracias por todo, Nora!',
+    autor: 'Alain S.',
+    servicio: 'derecho-laboral',
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Excelente profesional y trato excelente!\nMuy resolutiva y eficaz!\nNo dudaría en volver a contratar los servicios de este despacho\nCercana y atenta en todo momento\nUn diez de diez',
+    autor: 'Pallares G.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 3 meses
+  {
+    texto:
+      'Muy contento con Nora, trato cercano y profesional desde el primer momento. Me ayudó con todo y estuvo pendiente en todo momento. Sin duda, una gran profesional.\n100% recomendable.',
+    autor: 'Guillermo U.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
+  },
+  // Hace 2 años
+  {
+    texto: 'Trato bueno y cercano, conocedora a la perfección los temas de minusvalías etc, una buenísima profesional.',
+    autor: 'Juan Manuel M.',
+    servicio: null,
+    fecha: null,
+    estrellas: 5,
+    fuente: GOOGLE,
+    permiso: PUBLICA,
+    comprobada: false,
   },
 ];
 

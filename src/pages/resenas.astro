@@ -9,7 +9,7 @@ import Migas from '../components/Migas.astro';
 import Estrellas from '../components/Estrellas.astro';
 import Flecha from '../components/Flecha.astro';
 import Cierre from '../components/inicio/Cierre.astro';
-import { resenas, parrafos, todasComprobadas, COPIADAS_EL, type Resena } from '../data/resenas';
+import { resenas, parrafos, type Resena } from '../data/resenas';
 import { servicioPorSlug, urlServicio } from '../data/servicios';
 import { despacho } from '../config/despacho';
 import { migas } from '../lib/seo';
@@ -36,9 +36,6 @@ const serviciosConResena = [...new Set(resenas.map((r) => r.servicio).filter((s)
   .filter((s) => s !== undefined);
 const conFiltro = !pocas && serviciosConResena.length > 1;
 
-const copiadas = fecha(COPIADAS_EL)!;
-const dia = Number(COPIADAS_EL.split('-')[2]);
-
 // Tamaño según lo larga que sea: las cortas, más grandes. En las largas, cada salto de línea es un párrafo; en las cortas, sólo un salto.
 const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media' : 'peq');
 ---
@@ -52,9 +49,14 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   <section class="rs-cabeza contenedor rejilla">
     <div class="rs-cabeza__migas"><Migas items={ruta} /></div>
     <h1 class="rs-cabeza__titulo">Lo que <em>cuentan</em></h1>
-    <p class="rs-cabeza__sub t-grande t-acero">
-      {todasComprobadas ? 'Opiniones de clientes del despacho, tal y como las escribieron.' : 'Opiniones de Google sobre el despacho, tal y como las escribieron.'}
-    </p>
+    {
+      despacho.google.ficha && (
+        <a class="enlace rs-cabeza__google" href={despacho.google.ficha} target="_blank" rel="noopener">
+          Ver todas en Google <Flecha />
+          <span class="solo-lector"> (se abre en otra pestaña)</span>
+        </a>
+      )
+    }
   </section>
 
   {
@@ -91,7 +93,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
 
   {
     resenas.length > 0 && !pocas && (
-      <section class="rs-muchas seccion" aria-label="Reseñas">
+      <section class="rs-muchas" aria-label="Reseñas">
         <div class="contenedor">
           {conFiltro && (
             <div class="rs-filtro" role="group" aria-label="Filtrar por servicio" data-filtro-resenas data-con-js>
@@ -139,49 +141,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
     )
   }
 
-  <section class="rs-origen seccion fondo-perla" aria-labelledby="titulo-origen">
-    <div class="contenedor rejilla">
-      <h2 id="titulo-origen" class="rs-origen__titulo">De dónde <em>salen</em></h2>
-      <div class="rs-origen__texto">
-        <p>
-          Salen de la ficha de Google del despacho y están copiadas tal cual el {dia} de {copiadas}. Aquí están las de cinco estrellas que
-          tienen texto. Todas, también las críticas, se pueden leer en Google.
-        </p>
-        <p>Para no publicar nombres completos, se pone el nombre y una inicial, o el nombre de la empresa.</p>
-        {
-          todasComprobadas ? (
-            <p>
-              El despacho ha comprobado que cada persona ha sido cliente y que su reseña habla de un servicio de los 30 días anteriores.
-            </p>
-          ) : (
-            <p>
-              Google deja opinar a cualquiera con cuenta. El despacho está comprobando que cada persona ha sido cliente; la que no lo
-              sea, se quitará.
-            </p>
-          )
-        }
-        <p>Nadie recibe nada a cambio de una reseña. Cada caso es distinto y un resultado anterior no garantiza otro.</p>
-        {
-          (despacho.google.ficha || despacho.google.dejarResena) && (
-            <div class="botones rs-origen__botones">
-              {despacho.google.ficha && (
-                <a class="boton boton--linea" href={despacho.google.ficha} target="_blank" rel="noopener">
-                  Ver todas en Google <Flecha />
-                </a>
-              )}
-              {despacho.google.dejarResena && (
-                <a class="enlace" href={despacho.google.dejarResena} target="_blank" rel="noopener">
-                  Dejar una reseña <Flecha />
-                </a>
-              )}
-            </div>
-          )
-        }
-      </div>
-    </div>
-  </section>
-
-  <Cierre fondo="blanco" />
+  <Cierre fondo="perla" />
 </Base>
 
 <style>
@@ -197,13 +157,21 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
     letter-spacing: -0.025em;
   }
 
-  .rs-cabeza__sub {
-    max-width: 30ch;
+  .rs-cabeza__google {
+    justify-self: start;
+    font-size: var(--fs-peq);
   }
 
   @media (min-width: 900px) {
-    .rs-cabeza__sub {
-      grid-column: 7 / -1;
+    .rs-cabeza__titulo {
+      grid-column: 1 / span 8;
+    }
+
+    .rs-cabeza__google {
+      grid-column: 9 / -1;
+      grid-row: 2;
+      justify-self: end;
+      align-self: end;
     }
   }
 
@@ -224,7 +192,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   .rs-gran__cita {
     margin: 0;
     font-family: var(--f-titular);
-    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.75rem);
+    font-size: clamp(1.875rem, 1.26rem + 2.63vw, 3.625rem);
     line-height: 1.12;
     letter-spacing: -0.015em;
     text-wrap: pretty;
@@ -314,6 +282,10 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
     color: var(--blanco);
   }
 
+  .rs-muchas {
+    padding-bottom: var(--seccion);
+  }
+
   .rs-mosaico {
     list-style: none;
     margin: 0;
@@ -357,7 +329,7 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   }
 
   .rs-tarjeta--grande .rs-tarjeta__cita {
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    font-size: clamp(1.75rem, 1.62rem + 0.563vw, 2.125rem);
   }
 
   .rs-tarjeta--media .rs-tarjeta__cita {
@@ -375,33 +347,10 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   }
 
   /* De dónde salen */
-  .rs-origen .rejilla {
-    row-gap: clamp(1.25rem, 3vw, 2rem);
-  }
 
-  .rs-origen__titulo {
-    font-size: var(--fs-h3);
-  }
 
-  .rs-origen__texto {
-    display: grid;
-    gap: 0.6rem;
-    max-width: 52ch;
-  }
 
-  .rs-origen__botones {
-    margin-top: 1rem;
-  }
 
-  @media (min-width: 900px) {
-    .rs-origen__titulo {
-      grid-column: 1 / span 4;
-    }
-
-    .rs-origen__texto {
-      grid-column: 6 / -1;
-    }
-  }
 </style>
 
 <script>
