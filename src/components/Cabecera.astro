@@ -155,8 +155,10 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     display: flex;
     align-items: center;
     gap: clamp(1rem, 2vw, 2.5rem);
-    transform: translateY(0.6rem);
-    transition: transform var(--t-media) var(--ease);
+    /* Desplazada con top y no con transform: un transform haría que el panel de servicios (fixed) se midiera
+       desde la barra y quedara un hueco entre la cabecera y el panel */
+    top: 0.6rem;
+    transition: top var(--t-media) var(--ease);
   }
 
   .cabecera.is-plegada .cabecera__fondo,
@@ -164,8 +166,26 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     opacity: 1;
   }
 
-  .cabecera.is-plegada .cabecera__barra {
-    transform: translateY(0);
+  .cabecera.is-plegada .cabecera__barra,
+  .cabecera:has([data-servicios-boton][aria-expanded='true']) .cabecera__barra {
+    top: 0;
+  }
+
+  /* Con el panel abierto, cabecera y panel son una sola pieza blanca, también encima de una sección oscura */
+  .cabecera:has([data-servicios-boton][aria-expanded='true']) {
+    color: var(--tinta);
+  }
+
+  .cabecera:has([data-servicios-boton][aria-expanded='true']) .cabecera__fondo {
+    background: var(--blanco);
+    border-bottom-color: transparent;
+  }
+
+  .cabecera:has([data-servicios-boton][aria-expanded='true']) .boton {
+    --b-fondo: var(--tinta);
+    --b-texto: var(--blanco);
+    --b-relleno: var(--carbon);
+    --b-borde: var(--tinta);
   }
 
   .cabecera.is-oscura {
@@ -338,8 +358,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     background: var(--blanco);
     color: var(--tinta);
     border-bottom: 1px solid var(--gris);
-    border-top: 1px solid var(--gris);
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 3.5rem);
     animation: panel-entra var(--t-media) var(--ease);
   }
 
@@ -392,10 +411,13 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     font-weight: 500;
   }
 
+  /* Baja desde la cabecera, como si se desplegara de ella */
   @keyframes panel-entra {
     from {
-      opacity: 0;
-      transform: translateY(-0.75rem);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
     }
   }
 
