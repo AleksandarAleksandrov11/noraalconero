@@ -43,16 +43,14 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
 
         <ul class="ct-lista" role="list">
           <li>
-            <span class="ct-lista__etiqueta">Teléfono</span>
-            <a class="ct-lista__valor cifras" href={despacho.telefono.href}>{despacho.telefono.visible}</a>
+            <span class="ct-lista__etiqueta">Teléfono y WhatsApp</span>
+            <span class="ct-lista__doble">
+              <a class="ct-lista__valor cifras" href={despacho.telefono.href}>{despacho.telefono.visible}</a>
+              <a class="enlace ct-lista__wa" href={waCita} target="_blank" rel="noopener">
+                WhatsApp <Flecha /><span class="solo-lector"> (abre WhatsApp)</span>
+              </a>
+            </span>
             <Copiar texto={despacho.telefono.visible} que="el teléfono" />
-          </li>
-          <li>
-            <span class="ct-lista__etiqueta">WhatsApp</span>
-            <a class="ct-lista__valor cifras" href={waCita} target="_blank" rel="noopener">
-              {despacho.telefono.visible}<span class="solo-lector"> (abre WhatsApp)</span>
-            </a>
-            <Copiar texto={despacho.telefono.visible} que="el número de WhatsApp" />
           </li>
           <li>
             <span class="ct-lista__etiqueta">Correo</span>
@@ -74,7 +72,9 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
         <p class="ct-nota">
           El teléfono y el WhatsApp son sólo para pedir cita: no resolvemos consultas por ahí. Lo urgente, por correo.
         </p>
+      </div>
 
+      <div class="ct-datos__lado">
         <div class="ct-direccion">
           <h3 class="ct-subtitulo">Dirección</h3>
           <address class="t-grande">
@@ -98,31 +98,26 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
 </Base>
 
 <style>
-  /* Arriba: el título y el formulario. En ordenador, lado a lado, para que el formulario se vea al entrar. */
+  /* Arriba: el título y, debajo, el formulario en una columna estrecha */
   .ct-arriba {
-    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3.5rem));
-    padding-bottom: var(--seccion);
-    row-gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: start;
+    padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3rem));
+    padding-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+    row-gap: clamp(2rem, 4vw, 3rem);
   }
 
   .ct-cabeza__titulo {
-    margin-top: clamp(1rem, 3vw, 2rem);
+    margin-top: clamp(1rem, 3vw, 1.75rem);
   }
 
   .ct-cabeza__sub {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     max-width: 34ch;
   }
 
-  @media (min-width: 1000px) {
-    .ct-cabeza {
-      grid-column: 1 / span 5;
-    }
-
+  @media (min-width: 900px) {
+    .ct-cabeza,
     .ct-cita {
-      grid-column: 6 / -1;
-      padding-top: clamp(3rem, 5vw, 4.5rem);
+      grid-column: 3 / span 8;
     }
   }
 
@@ -156,7 +151,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     display: inline-block;
     padding-block: max(0px, (44px - 1.25em) / 2);
     font-family: var(--f-titular);
-    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+    font-size: clamp(1.375rem, 1.24rem + 0.563vw, 1.75rem);
     line-height: 1.25;
     text-decoration: none;
     min-width: 0;
@@ -197,29 +192,45 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     margin-bottom: 0.75rem;
   }
 
-  .ct-direccion {
-    margin-top: clamp(2rem, 5vw, 3rem);
-  }
-
   .ct-direccion address {
     font-style: normal;
   }
 
   .ct-horario {
-    margin-top: clamp(2rem, 5vw, 3rem);
+    margin-top: clamp(2rem, 4vw, 2.5rem);
     max-width: 28rem;
   }
 
+  .ct-lista__doble {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    min-width: 0;
+  }
+
+  .ct-lista__wa {
+    font-size: var(--fs-peq);
+    font-weight: 500;
+  }
+
   @media (min-width: 900px) {
+    .ct-datos__rejilla {
+      align-items: start;
+    }
+
     .ct-datos__texto {
       grid-column: 1 / span 6;
     }
 
-    .ct-datos__mapa {
+    .ct-datos__lado {
       grid-column: 8 / -1;
-      position: sticky;
-      top: calc(var(--cabecera) + 2rem);
-      align-self: start;
+      padding-top: calc(var(--fs-h2) * 1.1 + clamp(1.75rem, 4vw, 3rem));
+    }
+
+    .ct-datos__mapa {
+      grid-column: 1 / -1;
+      aspect-ratio: 21 / 9;
     }
   }
 </style>
