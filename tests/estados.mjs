@@ -26,15 +26,8 @@ const nueva = async (w, h, movil) => {
   await p.waitForTimeout(400);
   const foco = await p.evaluate(() => document.activeElement?.textContent?.trim());
   console.log('Foco tras cerrar menú:', foco);
-  // Fila abierta
-  await p
-    .locator('.que summary, [data-que] summary')
-    .first()
-    .scrollIntoViewIfNeeded()
-    .catch(() => {});
-  const fila = p.locator('details summary').first();
-  await fila.scrollIntoViewIfNeeded();
-  await fila.click();
+  // «¿Qué te pasa?»: ya no se pliega, cada fila lleva a su servicio
+  await p.locator('[data-qtp]').scrollIntoViewIfNeeded();
   await p.waitForTimeout(700);
   await p.screenshot({ path: `${S}/que-390.png` });
   // Pie al final
@@ -59,11 +52,11 @@ const nueva = async (w, h, movil) => {
   await p.evaluate(() => window.scrollTo(0, innerHeight * 0.5));
   await p.waitForTimeout(1000);
   await p.screenshot({ path: `${S}/portada-mitad-1440.png` });
-  const que = p.locator('details').nth(2);
+  const que = p.locator('[data-qtp] .qtp__enlace').nth(2);
   await que.scrollIntoViewIfNeeded();
   await p.evaluate(() => window.scrollBy(0, -200));
   await p.waitForTimeout(600);
-  await que.locator('summary').hover();
+  await que.hover();
   await p.waitForTimeout(900);
   await p.screenshot({ path: `${S}/que-hover-1440.png` });
   // Frase a mitad
