@@ -1,5 +1,5 @@
 ---
-/** Lista de artículos: título grande, área, fecha y minutos de lectura. */
+/** Artículos en tarjetas: área, título, resumen, fecha y minutos de lectura. Toda la tarjeta se puede pulsar. */
 import Flecha from './Flecha.astro';
 import { type Articulo, urlArticulo, minutos, fechaLarga, fechaIso } from '../lib/blog';
 
@@ -17,19 +17,22 @@ const Titulo = nivel;
   {
     lista.map((a) => (
       <li class="la__fila" data-fila data-area={filtrable ? a.data.area : undefined}>
-        <span class="la__raya" data-fila-raya aria-hidden="true" />
-        <article class="la__articulo con-flecha">
+        <article class="la__tarjeta con-flecha">
+          <span class="la__raya" data-fila-raya aria-hidden="true" />
+          <p class="la__area t-mini">{a.data.area}</p>
           <Titulo class="la__titulo" data-fila-texto>
             <a href={urlArticulo(a)} class="la__enlace" style={`view-transition-name: art-${a.id}`}>
               {a.data.titulo}
             </a>
           </Titulo>
-          <p class="la__meta t-mini t-acero">
-            <span>{a.data.area}</span>
-            <time datetime={fechaIso(a.data.fecha)}>{fechaLarga(a.data.fecha)}</time>
-            <span class="cifras">{minutos(a)} min de lectura</span>
-          </p>
-          <Flecha dibujar class="la__flecha" />
+          <p class="la__resumen t-peq">{a.data.descripcion}</p>
+          <div class="la__pie">
+            <p class="la__meta t-mini">
+              <time datetime={fechaIso(a.data.fecha)}>{fechaLarga(a.data.fecha)}</time>
+              <span class="cifras">{minutos(a)} min de lectura</span>
+            </p>
+            <Flecha dibujar class="la__flecha" />
+          </div>
         </article>
       </li>
     ))
@@ -41,126 +44,118 @@ const Titulo = nivel;
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--gris);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--hueco);
   }
 
   .la__fila {
-    position: relative;
+    display: flex;
   }
 
   .la__fila[hidden] {
     display: none;
   }
 
+  .la__tarjeta {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    padding-top: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    background: var(--blanco);
+    border: 1px solid var(--gris);
+    border-radius: var(--radio-suave);
+    overflow: hidden;
+    transition:
+      border-color var(--t-media) var(--ease),
+      translate var(--t-media) var(--ease);
+  }
+
+  /* El filo de arriba se traza al entrar (data-fila-raya) */
   .la__raya {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--gris);
+    top: 0;
+    height: 2px;
+    background: var(--tinta);
+    transform-origin: left center;
   }
 
-  .la__articulo {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 0.5rem 1.5rem;
-    padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
-  }
-
-  /* El punto que separa va en el hueco de la izquierda; si un dato empieza línea, su punto queda fuera y no se ve */
-  .la__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.4rem;
-    overflow: hidden;
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .la__meta > * {
-    position: relative;
-  }
-
-  .la__meta > *::before {
-    content: '·';
-    content: '·' / '';
-    position: absolute;
-    left: -0.95rem;
+  .la__area {
+    color: var(--acero);
   }
 
   .la__titulo {
-    grid-row: 2;
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
-    line-height: 1.1;
-    max-width: 30ch;
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+    line-height: 1.15;
   }
 
-  /* inline-block: un elemento partido en dos líneas anula la transición entre páginas. */
   .la__enlace {
-    display: inline-block;
     text-decoration: none;
   }
 
-  /* Toda la fila se puede pulsar */
+  /* Toda la tarjeta se puede pulsar */
   .la__enlace::after {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 1;
   }
 
   .la__enlace:focus-visible {
     outline: none;
   }
 
-  .la__articulo:has(.la__enlace:focus-visible) {
+  .la__tarjeta:has(.la__enlace:focus-visible) {
     outline: 2px solid var(--tinta);
     outline-offset: 4px;
   }
 
+  .la__resumen {
+    color: var(--acero);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .la__pie {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--gris);
+  }
+
+  .la__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    color: var(--acero);
+  }
+
   .la__flecha {
-    grid-row: 2;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-bottom: 0.3rem;
+    width: 1.6rem;
+    height: 1.6rem;
   }
 
-  /* En ordenador: los datos a la izquierda, el título ocupa el resto. */
-  @media (min-width: 1000px) {
-    .la__articulo {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) auto;
-      align-items: baseline;
-      column-gap: clamp(1.5rem, 3vw, 3rem);
-    }
-
-    .la__meta {
-      grid-column: 1;
-      grid-row: 1;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .la__meta > *::before {
-      content: none;
-    }
-
-    .la__titulo {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .la__flecha {
-      grid-column: 3;
-      grid-row: 1;
-      align-self: center;
+  @media (hover: hover) and (pointer: fine) {
+    .la__tarjeta:hover {
+      border-color: var(--tinta);
+      translate: 0 -0.25rem;
     }
   }
 
-  @media (hover: hover) {
-    .la:has(.la__articulo:hover) .la__articulo:not(:hover) .la__titulo {
-      color: var(--acero);
+  @media (prefers-reduced-motion: reduce) {
+    .la__tarjeta {
+      transition: none;
     }
   }
 </style>

@@ -49,14 +49,16 @@ const d = despacho.direccion;
   }
 
   @media (min-width: 900px) {
+    .ed__rejilla {
+      align-items: center;
+    }
+
     .ed__texto {
       grid-column: 1 / span 5;
     }
 
     .ed__mapa {
-      grid-column: 7 / -1;
-      align-self: start;
-      margin-right: calc(var(--margen) * -1);
+      grid-column: 6 / -1;
     }
   }
 </style>

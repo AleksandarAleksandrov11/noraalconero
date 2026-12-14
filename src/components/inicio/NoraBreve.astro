@@ -7,11 +7,11 @@ import { fotos } from '../../data/fotos';
 
 <section class="nb seccion fondo-perla" aria-labelledby="titulo-nb">
   <div class="contenedor rejilla nb__rejilla">
-    <div class="nb__foto-marco">
+    <div class="nb__foto-marco marco marco--izq">
       <Foto
         foto={fotos.gafas}
         class="nb__foto"
-        sizes="(min-width: 900px) 46vw, 88vw"
+        sizes="(min-width: 900px) 26rem, 80vw"
         anchos={[480, 720, 960, 1200]}
         data-anima="cortina"
       />
@@ -36,8 +36,7 @@ import { fotos } from '../../data/fotos';
   }
 
   .nb__foto-marco {
-    margin-left: calc(var(--margen) * -1);
-    width: min(88%, 34rem);
+    width: min(82%, 24rem);
   }
 
   .nb__foto {
@@ -64,19 +63,20 @@ import { fotos } from '../../data/fotos';
 
   @media (min-width: 900px) {
     .nb__foto-marco {
-      grid-column: 1 / span 6;
+      grid-column: 2 / span 4;
       grid-row: 1;
       width: auto;
+      max-width: 26rem;
+      justify-self: end;
     }
 
     .nb__texto {
-      grid-column: 8 / span 5;
+      grid-column: 7 / span 6;
       grid-row: 1;
     }
 
     .nb__foto {
-      aspect-ratio: 5 / 6;
-      max-height: 88svh;
+      max-height: 72svh;
     }
   }
 </style>
