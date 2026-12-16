@@ -14,8 +14,17 @@
  */
 export const LANZAMIENTO = true;
 
-/** Dirección definitiva de la web (sin barra final). Pendiente de que Aleks confirme el dominio. */
-export const SITE_URL = 'https://www.noraalconeroasociados.es';
+/**
+ * Dirección de la web (sin barra final), para la canónica, el mapa del sitio y los datos para Google.
+ * En Vercel sale sola del dominio principal del proyecto (VERCEL_PROJECT_PRODUCTION_URL): hoy, la dirección
+ * .vercel.app; en cuanto se conecte noraalconeroasociados.com como dominio principal, ése, sin tocar nada.
+ * Se puede forzar con la variable SITE_URL. Fuera de Vercel, el dominio definitivo.
+ */
+const entorno = typeof process === 'undefined' ? {} : process.env;
+const dominioVercel = entorno.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (
+  entorno.SITE_URL || (dominioVercel ? `https://${dominioVercel}` : 'https://www.noraalconeroasociados.com')
+).replace(/\/+$/, '');
 
 /** Derecho penal: `false` lo quita de todas partes (lista, enlaces, mapa del sitio y su página). */
 export const PENAL_ACTIVO = true;
@@ -26,7 +35,7 @@ export const PENAL_ACTIVO = true;
 
 /**
  * NIF: sólo en aviso legal y privacidad. Nunca en pie ni en contacto.
- * Va fuera de `despacho` para que no acabe en el JavaScript que descarga el navegador (el formulario usa `despacho`).
+ * Va fuera de `despacho` para que no acabe en el JavaScript que descarga el navegador (algún script del navegador usa `despacho`).
  */
 export const NIF = '13171984E';
 
@@ -58,7 +67,7 @@ export const despacho = {
     confirmado: false,
   },
 
-  correo: 'administracion@noraalconeroasociados.es',
+  correo: 'info@noraalconeroasociados.com',
 
   /** Redes. Si no hay enlace exacto, `null`: el icono no sale. */
   redes: {

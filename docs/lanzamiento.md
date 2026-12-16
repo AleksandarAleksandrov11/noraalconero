@@ -7,8 +7,12 @@ Guía paso a paso, en orden.
 - Mira `PENDIENTE.md`. Ya está resuelto lo que exige la ley: el número de colegiada y el colegio (del censo oficial de la
   Abogacía) y la empresa que aloja la web (Vercel). Falta que Nora lea y dé el visto bueno a su página,
   los dos casos, las reseñas y las páginas legales.
-- Confirma el dominio. La web está preparada para `https://www.noraalconeroasociados.es`.
-  Si fuera otro, se cambia en `SITE_URL`, dentro de `src/config/despacho.ts`.
+- El dominio es `noraalconeroasociados.com` (Aleks, 16-12-2026) y el correo, `info@noraalconeroasociados.com`.
+  El 16-12-2026 el dominio todavía no respondía: comprueba que está comprado y que el correo funciona antes de publicar,
+  porque la web ya enseña ese correo.
+- La dirección que la web da a Google (canónica, mapa del sitio, datos estructurados) sale sola del **dominio principal**
+  del proyecto en Vercel. Mientras no haya dominio, es la de `.vercel.app`; al poner `www.noraalconeroasociados.com`
+  como principal y volver a publicar, pasa a ser ésa sin tocar código.
 - **¿Ya hay una web en ese dominio?** Ábrela y apunta sus direcciones (o pide la lista a quien la hizo).
   Si las hay, hay que redirigir cada dirección antigua a la nueva que más se le parezca, para no perder
   lo que Google ya conoce. Avisa antes de seguir.
@@ -29,10 +33,12 @@ la barra final en todas las direcciones y las cabeceras de seguridad. No hay que
    (Hobby) es sólo para uso personal o no comercial. Para la web de un despacho hace falta el plan **Pro**, que es de pago.
 2. **Proyecto.** «Add New» → «Project» → importa el repositorio `noraalconero` de GitHub, rama `main`.
    Vercel reconoce Astro y lee `vercel.json`. Pulsa «Deploy».
-3. **Comprueba** la dirección provisional que da Vercel (acaba en `.vercel.app`): abre varias páginas y el formulario.
-4. **Dominio.** En el proyecto: «Settings» → «Domains» → añade `www.noraalconeroasociados.es` y también
-   `noraalconeroasociados.es`. Vercel ofrece que la versión sin www lleve a la de www: acéptalo.
-   Después te dice qué registros DNS poner. Antes de tocarlos, lee el punto 4.
+3. **Comprueba** la dirección provisional que da Vercel (acaba en `.vercel.app`): abre varias páginas y el calendario de /contacto/.
+4. **Dominio.** En el proyecto: «Settings» → «Domains» → añade `www.noraalconeroasociados.com` y también
+   `noraalconeroasociados.com`. Vercel ofrece que la versión sin www lleve a la de www: acéptalo.
+   Después te dice qué registros DNS poner. Antes de tocarlos, lee el punto 4. Deja `www.noraalconeroasociados.com`
+   como dominio principal y vuelve a publicar («Deployments» → el último → «Redeploy»): así la web se presenta a
+   Google con su dominio.
 5. **Estadísticas de visitas.** En el proyecto: pestaña «Analytics» → «Enable». La web ya trae el aviso: sólo cuenta
    a quien pulsa «Aceptar». Para comprobarlo, abre la web publicada, pulsa «Aceptar» y mira en «Analytics» que aparece
    la visita (tarda unos minutos). En /cookies/ se puede cambiar la elección.
@@ -48,7 +54,7 @@ Entonces hay que cambiar `alojamiento` en `src/config/despacho.ts`, porque la po
 
 ## 4. Conectar el dominio sin tocar el correo
 
-El correo `administracion@noraalconeroasociados.es` funciona con el mismo dominio. Si se toca lo que no es,
+El correo `info@noraalconeroasociados.com` funciona con el mismo dominio. Si se toca lo que no es,
 deja de llegar el correo. Para que no pase:
 
 1. **Antes de cambiar nada**, entra en el panel donde se compró el dominio, ve a la zona de DNS
@@ -79,12 +85,12 @@ Los cambios de DNS pueden tardar unas horas en verse en todas partes.
 
 Abre en el móvil y en el ordenador:
 
-- `https://www.noraalconeroasociados.es/` y varias páginas: se ven bien y el formulario abre WhatsApp.
-- `https://noraalconeroasociados.es/` (sin www): tiene que llevar a la de www.
-- `http://www.noraalconeroasociados.es/` (sin la s): tiene que llevar a la de https.
-- `https://www.noraalconeroasociados.es/robots.txt`: tiene que tener una línea `Sitemap:`.
-- `https://www.noraalconeroasociados.es/sitemap-index.xml`: se abre una lista.
-- `https://www.noraalconeroasociados.es/no-existe/`: sale «Aquí no hay caso.».
+- `https://www.noraalconeroasociados.com/` y varias páginas: se ven bien y en /contacto/ se abre el calendario de citas.
+- `https://noraalconeroasociados.com/` (sin www): tiene que llevar a la de www.
+- `http://www.noraalconeroasociados.com/` (sin la s): tiene que llevar a la de https.
+- `https://www.noraalconeroasociados.com/robots.txt`: tiene que tener una línea `Sitemap:`.
+- `https://www.noraalconeroasociados.com/sitemap-index.xml`: se abre una lista.
+- `https://www.noraalconeroasociados.com/no-existe/`: sale «Aquí no hay caso.».
 - En cualquier página, clic derecho → «Ver código fuente» y busca `noindex`: **no tiene que aparecer**
   (salvo en la 404, que lo lleva a propósito).
 - Pega la dirección de la portada en un chat de WhatsApp: tiene que salir la imagen con el título.
@@ -94,7 +100,7 @@ Abre en el móvil y en el ordenador:
 Es la herramienta gratuita de Google para ver cómo encuentra la web.
 
 1. Entra en `search.google.com/search-console` con la cuenta de Google del despacho.
-2. Añade una propiedad de tipo **Dominio** con `noraalconeroasociados.es`.
+2. Añade una propiedad de tipo **Dominio** con `noraalconeroasociados.com`.
 3. Google pide añadir un registro `TXT` en el DNS. Se **añade** uno nuevo; no se cambia ni se borra ninguno de los que ya hay.
 4. Cuando lo verifique, en «Sitemaps» envía `sitemap-index.xml`.
 5. En «Inspección de URLs», pega la portada y pulsa «Solicitar indexación». Haz lo mismo con Servicios y Contacto.
@@ -109,7 +115,7 @@ Google compara la ficha con la web: si no dicen lo mismo, la ficha pierde fuerza
 |---|---|
 | Nombre: «Abogada Nora Alconero» | «Nora Alconero & Asociados» (el nombre del despacho, como en la web, el ventanal y la reserva en línea) |
 | Horario: lunes 9:00–16:00, martes a jueves 9:00–17:00, viernes 9:00–14:00 | Lunes a jueves 9:00–14:00 y 15:00–18:00, viernes 9:00–14:00, sábado y domingo cerrado (el de la web) |
-| Sitio web: instagram.com | `https://www.noraalconeroasociados.es/` |
+| Sitio web: instagram.com | `https://www.noraalconeroasociados.com/` |
 
 La dirección y el teléfono ya coinciden. Las fiestas cerradas se marcan en la ficha como «horario especial».
 

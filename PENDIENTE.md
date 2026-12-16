@@ -17,7 +17,7 @@ Cada línea con `- [ ]` es un pendiente; al resolverlo, se marca `- [x]` y se ca
 
 ## Confirmar con Aleks
 
-- [ ] **Dominio definitivo.** Se usa `https://www.noraalconeroasociados.es` (sale de su correo). Está en una sola variable: `SITE_URL` en `src/config/despacho.ts`.
+- [ ] **Dominio y correo.** El dominio es `noraalconeroasociados.com` y el correo `info@noraalconeroasociados.com` (Aleks, 16-12-2026). El 16-12-2026 el dominio aún no respondía: comprobar que está comprado, conectarlo en Vercel como dominio principal y que el correo recibe mensajes antes de publicar.
 - [ ] **WhatsApp de citas.** Se usa el 657 199 517, que es el que ella publica. Al confirmarlo: `whatsapp.confirmado = true`.
 - [ ] **Derecho penal.** Tiene página discreta y va la última. Para quitarlo de todas partes: `PENAL_ACTIVO = false`.
 - [ ] **Ficha de Google.** Cambiar el nombre a «Nora Alconero & Asociados», el horario al de la web y el sitio web a la nueva dirección (ver `docs/lanzamiento.md`, punto 8). Pasar el enlace exacto de la ficha y el de «escribir una reseña» (`despacho.google`).
@@ -26,7 +26,7 @@ Cada línea con `- [ ]` es un pendiente; al resolverlo, se marca `- [x]` y se ca
 - [ ] **Repositorio privado.** El de GitHub es público. Vercel funciona igual con uno privado.
 - [x] **Redes.** Instagram, TikTok, Facebook y LinkedIn (este, el perfil personal de Nora), sacadas de la ficha de Google.
 - [x] **Coordenadas.** 42.93419, -3.48706, del código plus de la ficha de Google (WGM7+M5).
-- [x] **Reserva en línea.** Setmore (`noraalconero.setmore.com`), como una opción más en contacto y al final del formulario.
+- [x] **Reserva en línea.** Setmore (`noraalconero.setmore.com`), incrustado en contacto en lugar del formulario (Aleks, 16-12-2026).
 
 ## Confirmar con Nora
 
