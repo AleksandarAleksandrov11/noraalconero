@@ -68,6 +68,7 @@ const datos = [persona(retrato.src)];
                   {m.texto.map((t) => (
                     <p>{t}</p>
                   ))}
+                  {m.cita && <p class="cam__cita">“{m.cita}”</p>}
                 </div>
               </li>
             ))
@@ -107,15 +108,21 @@ const datos = [persona(retrato.src)];
   <section class="dv seccion oscuro" data-tono="oscuro" aria-labelledby="titulo-dv">
     <div class="contenedor">
       <div class="dv__caja">
-        <p class="dv__medio">En <em>{divulgacion.medio}</em></p>
-        <h2 id="titulo-dv" class="dv__titulo" data-anima="lineas">
-          “Con todas <em>las de la ley</em>”
-        </h2>
+        <h2 id="titulo-dv" class="dv__titulo" data-anima="lineas">También acerco el Derecho <em>a las personas</em></h2>
         <svg class="hilo dv__trazo" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-anima="trazos">
           <path pathLength="1" d="M2 26 C 120 34, 230 8, 340 20 S 520 36, 598 12"></path>
         </svg>
         <div class="dv__texto">
-          {divulgacion.texto.map((t) => <p>{t}</p>)}
+          {
+            divulgacion.bloques.map((b) => (
+              <div class="dv__bloque">
+                <h3 class="dv__medio">{b.titulo}</h3>
+                {b.texto.map((t) => (
+                  <p>{t}</p>
+                ))}
+              </div>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -354,6 +361,15 @@ const datos = [persona(retrato.src)];
     font-size: var(--fs-peq);
   }
 
+  .cam__cita {
+    margin-top: 0.75rem;
+    font-family: var(--f-titular);
+    font-style: italic;
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    line-height: 1.25;
+    color: var(--tinta);
+  }
+
   /* Sin JavaScript (o hasta que se calcule), una línea recta une los puntos. */
   .cam__lista::before {
     content: '';
@@ -517,16 +533,19 @@ const datos = [persona(retrato.src)];
 
   .dv__medio {
     font-family: var(--f-titular);
-    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
-    color: var(--plata);
-    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.2;
+    color: var(--blanco);
+    margin: 0 0 0.75rem;
   }
 
   .dv__titulo {
     font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
     line-height: 1.04;
     letter-spacing: -0.025em;
-    max-width: 14ch;
+    max-width: 16ch;
     margin-inline: auto;
   }
 
@@ -545,11 +564,17 @@ const datos = [persona(retrato.src)];
     text-align: left;
   }
 
-  .dv__texto p {
+  .dv__bloque {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--carbon);
+  }
+
+  .dv__bloque p {
     color: var(--plata);
-    max-width: 38ch;
+    max-width: 40ch;
   }
 
   @media (min-width: 760px) {
