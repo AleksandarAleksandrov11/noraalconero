@@ -1,4 +1,5 @@
-import { SITE_URL, despacho, horario, direccionCompleta } from '../config/despacho';
+import { SITE_URL, despacho, horario, direccionCompleta, mapa } from '../config/despacho';
+import { servicios, urlServicio } from '../data/servicios';
 
 export const URL_DESPACHO = `${SITE_URL}/#despacho`;
 export const URL_NORA = `${SITE_URL}/nora/#nora`;
@@ -63,6 +64,25 @@ export function legalService() {
       { '@type': 'Country', name: 'España' },
     ],
     knowsLanguage: 'es',
+    knowsAbout: servicios.map((s) => s.nombre),
+    hasMap: mapa.ver,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios jurídicos',
+      itemListElement: servicios.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.nombre, url: absoluta(urlServicio(s.slug)) },
+      })),
+    },
+    ...(despacho.reservaEnLinea
+      ? {
+          potentialAction: {
+            '@type': 'ReserveAction',
+            name: 'Pedir cita',
+            target: { '@type': 'EntryPoint', urlTemplate: despacho.reservaEnLinea },
+          },
+        }
+      : {}),
     founder: { '@id': URL_NORA },
     ...(redes.length ? { sameAs: redes } : {}),
   };

@@ -46,7 +46,7 @@
 
   --linea: 1px solid var(--gris);
   --radio: 2px;
-  --radio-suave: 6px; /* tarjetas y formulario: esquinas un pelín redondeadas */
+  --radio-suave: 6px; /* tarjetas y cajas: esquinas un pelín redondeadas */
 
   color-scheme: light;
 }
@@ -194,6 +194,17 @@ h3 {
   letter-spacing: -0.012em;
   font-feature-settings: 'lnum' 1;
   text-wrap: balance;
+}
+
+/* Línea descriptiva dentro de un H1: se ve como un subtítulo, pero cuenta como parte del título para Google */
+.h1-linea {
+  display: block;
+  font-family: var(--f-texto);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--fs-grande);
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
 h1 em,

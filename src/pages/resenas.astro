@@ -41,7 +41,10 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
   datos={[]}
 >
   <section class="rs-cabeza contenedor rejilla">
-    <h1 class="rs-cabeza__titulo">Lo que <em>cuentan</em></h1>
+    <h1 class="rs-cabeza__titulo">
+      Lo que <em>cuentan</em>
+      <span class="h1-linea t-acero rs-cabeza__sub">Reseñas de clientes del despacho en Medina de Pomar.</span>
+    </h1>
     {
       despacho.google.ficha && (
         <a class="enlace rs-cabeza__google" href={despacho.google.ficha} target="_blank" rel="noopener">
@@ -150,6 +153,10 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
     letter-spacing: -0.025em;
   }
 
+  .rs-cabeza__sub {
+    margin-top: 1rem;
+  }
+
   .rs-cabeza__google {
     justify-self: start;
     font-size: var(--fs-peq);
@@ -160,7 +167,11 @@ const tam = (t: string) => (t.length < 120 ? 'grande' : t.length < 260 ? 'media'
       grid-column: 1 / span 8;
     }
 
-    .rs-cabeza__google {
+    .rs-cabeza__sub {
+    margin-top: 1rem;
+  }
+
+  .rs-cabeza__google {
       grid-column: 9 / -1;
       grid-row: 2;
       justify-self: end;

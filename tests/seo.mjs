@@ -7,7 +7,10 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const DIST = process.env.DIST ?? 'dist';
-const SITIO = readFileSync('src/config/despacho.ts', 'utf8').match(/SITE_URL = '([^']+)'/)[1];
+// La dirección de la web sale de la canónica de inicio (se calcula al compilar: ver SITE_URL en src/config/despacho.ts).
+const SITIO = readFileSync(`${DIST}/index.html`, 'utf8')
+  .match(/<link rel="canonical" href="([^"]+)"/)[1]
+  .replace(/\/$/, '');
 const fallos = [];
 const avisos = [];
 const falla = (m) => fallos.push(m);

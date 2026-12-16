@@ -15,12 +15,12 @@ import { fotos } from '../../data/fotos';
       <h1 id="titulo-portada" class="titular t-portada portada__titulo">
         <span class="portada__l">Entiende tus derechos.</span>
         <span class="portada__l"><em>Y defiéndelos.</em></span>
+        <span class="h1-linea portada__sub">
+          Nora Alconero, abogada en Medina de Pomar. <span class="portada__sub2">Para toda España.</span>
+        </span>
       </h1>
-      <p class="portada__sub">
-        Nora Alconero, abogada en Medina de Pomar. <span class="portada__sub2">Para toda España.</span>
-      </p>
       <div class="botones portada__botones">
-        <a class="boton" href="/contacto/#cita">Pedir cita <Flecha /></a>
+        <a class="boton" href="/contacto/#reservar">Pedir cita <Flecha /></a>
         <a class="boton boton--linea" href="/servicios/">Ver servicios</a>
       </div>
     </div>
@@ -76,6 +76,10 @@ import { fotos } from '../../data/fotos';
     max-width: 11ch;
   }
 
+  .portada__titulo .portada__sub {
+    max-width: 30ch;
+  }
+
   .portada__l {
     display: block;
     animation: portada-asienta var(--t-larga) var(--ease) both;
@@ -93,7 +97,6 @@ import { fotos } from '../../data/fotos';
 
   .portada__sub {
     margin-top: clamp(1.25rem, 3vh, 2rem);
-    font-size: var(--fs-grande);
     line-height: 1.45;
     /* Carbón y no acero: el texto pasa por encima de los trazos del monograma y ahí el acero no llega a 4,5:1 */
     color: var(--carbon);

@@ -19,7 +19,7 @@ Pruebas con navegador (con `npm run preview` en marcha):
 
 ```bash
 node tests/axe.mjs          # accesibilidad, todas las páginas, móvil y ordenador
-node tests/formulario.mjs   # las ocho ramas del formulario y el mensaje exacto (no abre WhatsApp)
+node tests/interaccion.mjs  # botones, menús, mapa, calendario de citas y aviso de estadísticas
 node tests/capturas.mjs --url / --anchos 390,1440 --completa
 ```
 
@@ -48,9 +48,11 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 - **Sin JavaScript** se ve todo. Lo que sólo funciona con él (filtros, botón de borrar) lleva `data-con-js`
   y se esconde con un `<noscript>` en `Base.astro`. No usar `hidden` hasta que cargue: hace saltar la página.
 - **Ningún script en línea**: la política de seguridad sólo deja scripts propios (`assetsInlineLimit: 0`).
-- **Formulario de cita** (`src/components/Cita.astro` + `src/scripts/cita.ts`, preguntas en `src/data/formulario.ts`):
-  no envía nada a ningún servidor. Construye el mensaje y abre `https://wa.me/…?text=…`. No guarda el avance en
-  ningún sitio: cada vez que se abre la página empieza de cero.
+- **Citas** (`src/components/Reserva.astro`, en /contacto/#reservar): el calendario de Setmore incrustado
+  (`despacho.reservaEnLinea`), más WhatsApp y llamar. Sin formulario propio (Aleks lo quitó el 16-12-2026).
+  Setmore pone cookies: no se carga hasta pulsar “Ver calendario”, y la elección se recuerda en `localStorage`
+  (`na-reservas`). Todos los botones “Pedir cita” llevan a `/contacto/#reservar` (`URL_RESERVA`). El cierre de cada
+  página (`Cierre.astro`) ofrece las tres formas: reservar, WhatsApp y llamar.
 - **Mapa**: no se pide nada a Google hasta pulsar «Ver mapa». La elección se recuerda en `localStorage` (`na-mapa`).
 - **Analítica**: Vercel Web Analytics (`@vercel/analytics`), sólo si se acepta el aviso (`src/components/AvisoCookies.astro`,
   `src/scripts/analitica.ts`). La elección vive en `localStorage` (`na-analitica`) y se cambia en /cookies/. «Aceptar» y
@@ -75,7 +77,7 @@ cerrar los servidores al acabar y temporales dentro de `.tmp/` (no se sube).
 | Teléfono, correo, dirección, horario, redes, colegiada, alojamiento, ficha de Google | `src/config/despacho.ts` (única fuente; nada se escribe a mano en otro sitio) |
 | Días festivos cerrados | `diasCerrados` en `src/config/despacho.ts` |
 | Día del lanzamiento (quitar noindex) | `LANZAMIENTO = true` en `src/config/despacho.ts` |
-| Dominio | `SITE_URL` en `src/config/despacho.ts` |
+| Dominio | Sale solo del dominio principal del proyecto en Vercel; si no, `SITE_URL` en `src/config/despacho.ts` (noraalconeroasociados.com) |
 | Quitar Derecho penal de todas partes | `PENAL_ACTIVO = false` en `src/config/despacho.ts` |
 | Lista de servicios, títulos y descripciones para Google | `src/data/servicios.ts` |
 | Texto de cada servicio (situaciones, pasos, «Ojo con esto», preguntas) | `src/data/contenido/<servicio>.ts` |
