@@ -1,31 +1,50 @@
 ---
 /**
- * Cierre: la primera pregunta del formulario, ya viva.
- * Cada respuesta es un enlace a /contacto/?tema=…, que sigue por la segunda pregunta.
+ * Cierre: las tres formas de pedir cita, a la vista.
+ * Reservar en línea (lleva al calendario de /contacto/), WhatsApp y llamar.
  */
-import { temas } from '../../data/formulario';
-import { urlCita } from '../../data/servicios';
+import { despacho, whatsappCon, MENSAJE_WEB } from '../../config/despacho';
+import { URL_RESERVA } from '../../data/servicios';
 import Flecha from '../Flecha.astro';
 
 interface Props {
   fondo?: 'perla' | 'blanco';
+  /** Mensaje de WhatsApp ya escrito (cada servicio tiene el suyo). */
+  whatsapp?: string;
 }
-const { fondo = 'perla' } = Astro.props;
+const { fondo = 'perla', whatsapp } = Astro.props;
+const wa = whatsapp ?? whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MENSAJE_WEB}`);
+
+const opciones = [
+  ...(despacho.reservaEnLinea
+    ? [{ texto: 'Reservar día y hora', detalle: 'En línea, en un minuto', href: URL_RESERVA, fuera: false }]
+    : []),
+  { texto: 'Escribir por WhatsApp', detalle: 'Sólo para pedir cita', href: wa, fuera: true },
+  { texto: 'Llamar', detalle: despacho.telefono.visible, href: despacho.telefono.href, fuera: false },
+];
 ---
 
 <section class:list={['ci seccion', { 'fondo-perla': fondo === 'perla' }]} aria-labelledby="titulo-ci" data-cita-portada>
   <div class="contenedor">
     <div class="ci__cabeza">
-      <p class="ci__paso t-mini t-acero">Pide cita en un minuto · 1 de 7</p>
-      <h2 id="titulo-ci" class="t-seccion" data-anima="lineas">¿Qué te ha <em>pasado?</em></h2>
+      <h2 id="titulo-ci" class="t-seccion" data-anima="lineas">Pide tu <em>cita</em></h2>
+      <p class="ci__sub t-acero">En el despacho, por teléfono o por videollamada.</p>
     </div>
     <ul class="ci__opciones" role="list" data-anima="lista">
       {
-        temas.map((t) => (
+        opciones.map((o) => (
           <li>
-            <a class="ci__opcion con-flecha" href={urlCita(t.id)}>
-              <span>{t.texto}</span>
+            <a
+              class="ci__opcion con-flecha"
+              href={o.href}
+              {...(o.fuera ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              <span class="ci__textos">
+                <span class="ci__nombre">{o.texto}</span>
+                <span class:list={['ci__detalle', { cifras: o.texto === 'Llamar' }]}>{o.detalle}</span>
+              </span>
               <Flecha class="ci__flecha" />
+              {o.fuera && <span class="solo-lector"> (abre WhatsApp)</span>}
             </a>
           </li>
         ))
@@ -35,29 +54,47 @@ const { fondo = 'perla' } = Astro.props;
 </section>
 
 <style>
-  /* Título arriba y respuestas debajo, centrado: se lee como el formulario de /contacto/ */
+  /* Título arriba y las tres formas de pedir cita debajo, centrado */
   .ci__cabeza {
     text-align: center;
     margin-inline: auto;
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
-  .ci__paso {
-    margin-bottom: 0.9rem;
+  .ci__sub {
+    margin-top: 0.75rem;
+  }
+
+  .ci__textos {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .ci__nombre {
+    font-family: var(--f-titular);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .ci__detalle {
+    font-size: var(--fs-peq);
+    color: var(--acero);
+    transition: color var(--t-corta) var(--ease);
   }
 
   .ci__opciones {
     list-style: none;
     margin: 0 auto;
     padding: 0;
-    max-width: 54rem;
+    max-width: 64rem;
     display: grid;
     gap: 0.75rem;
   }
 
   @media (min-width: 700px) {
     .ci__opciones {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
     }
   }
 
@@ -110,7 +147,8 @@ const { fondo = 'perla' } = Astro.props;
       transform: scaleY(1);
     }
 
-    .ci__opcion:hover :global(.ci__flecha) {
+    .ci__opcion:hover :global(.ci__flecha),
+    .ci__opcion:hover .ci__detalle {
       color: var(--blanco);
     }
   }

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cita from '../components/Cita.astro';
+import Reserva from '../components/Reserva.astro';
 import Horario from '../components/Horario.astro';
 import Mapa from '../components/Mapa.astro';
 import Copiar from '../components/Copiar.astro';
@@ -13,19 +13,21 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
 
 <Base
   titulo="Pedir cita con una abogada en Medina de Pomar"
-  descripcion="Cuéntanos qué te pasa en un minuto y pide cita por WhatsApp. En el despacho, por teléfono o por videollamada."
+  descripcion="Reserva día y hora en línea, o pide cita por WhatsApp o por teléfono. En el despacho de Medina de Pomar, por teléfono o por videollamada."
   imagen="/og/contacto.png"
   datos={[]}
   sinBarra
 >
   <div class="contenedor rejilla ct-arriba">
     <section class="ct-cabeza">
-      <h1 class="t-portada ct-cabeza__titulo">Pide <em>cita.</em></h1>
-      <p class="t-grande t-acero ct-cabeza__sub" data-con-js>Una pregunta cada vez. Al final, tu mensaje listo para WhatsApp.</p>
+      <h1 class="t-portada ct-cabeza__titulo">
+        Pide <em>cita.</em>
+        <span class="h1-linea t-acero ct-cabeza__sub">Con Nora Alconero, abogada en Medina de Pomar.</span>
+      </h1>
     </section>
 
     <div class="ct-cita">
-      <Cita />
+      <Reserva />
     </div>
   </div>
 
@@ -50,21 +52,8 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
             <a class="ct-lista__valor ct-lista__correo" href={correoHref}>{despacho.correo.split('@')[0]}@<wbr />{despacho.correo.split('@')[1]}</a>
             <Copiar texto={despacho.correo} que="el correo" />
           </li>
-          {
-            despacho.reservaEnLinea && (
-              <li>
-                <span class="ct-lista__etiqueta">Cita en línea</span>
-                <a class="ct-lista__valor" href={despacho.reservaEnLinea} target="_blank" rel="noopener">
-                  Reservar día y hora <Flecha /><span class="solo-lector"> (se abre en otra pestaña)</span>
-                </a>
-              </li>
-            )
-          }
         </ul>
 
-        <p class="ct-nota">
-          El teléfono y el WhatsApp son sólo para pedir cita: no resolvemos consultas por ahí. Lo urgente, por correo.
-        </p>
       </div>
 
       <div class="ct-datos__lado">
@@ -80,7 +69,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
         </div>
 
         <div class="ct-horario">
-          <h3 class="ct-subtitulo">Horario</h3>
+          <h3 class="ct-subtitulo">Horario de atención</h3>
           <Horario />
         </div>
       </div>
@@ -91,14 +80,14 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
 </Base>
 
 <style>
-  /* Arriba: el título y, debajo, el formulario en una columna estrecha */
+  /* Arriba: el título y, debajo, el calendario de citas */
   .ct-arriba {
     padding-top: calc(var(--cabecera) + clamp(1.5rem, 4vw, 3rem));
     padding-bottom: clamp(4rem, 3rem + 4vw, 7rem);
     row-gap: clamp(2rem, 4vw, 3rem);
   }
 
-  /* Título arriba y formulario debajo, los dos centrados */
+  /* Título arriba y calendario debajo, los dos centrados */
   .ct-cabeza {
     text-align: center;
   }
@@ -115,7 +104,7 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
 
   .ct-cita {
     width: 100%;
-    max-width: 48rem;
+    max-width: 62rem;
     justify-self: center;
   }
 
@@ -174,12 +163,6 @@ const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MEN
     text-underline-offset: 0.18em;
   }
 
-  .ct-nota {
-    margin-top: 1.5rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--tinta);
-    max-width: 44ch;
-  }
 
   .ct-subtitulo {
     font-family: var(--f-texto);

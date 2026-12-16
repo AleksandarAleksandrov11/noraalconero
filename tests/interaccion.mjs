@@ -29,18 +29,26 @@ async function contexto(movil, conAviso = false) {
       ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
       : { viewport: { width: 1440, height: 900 } },
   );
-  // Nada sale a WhatsApp ni a Google.
-  await ctx.route(/wa\.me|whatsapp\.com|google\./, (r) => r.abort());
+  // Nada sale a WhatsApp, a Google ni a Setmore.
+  await ctx.route(/wa\.me|whatsapp\.com|google\.|setmore\.com/, (r) => r.abort());
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   // El aviso de estadísticas se prueba aparte; en el resto ya está contestado para que no tape nada.
-  if (!conAviso) await ctx.addInitScript(() => localStorage.setItem('na-analitica', 'no'));
+  // (try: el guion también corre en los marcos de otras webs bloqueados, donde no hay localStorage)
+  if (!conAviso)
+    await ctx.addInitScript(() => {
+      try {
+        localStorage.setItem('na-analitica', 'no');
+      } catch {
+        /* marco ajeno */
+      }
+    });
   return ctx;
 }
 function vigilar(p, lista) {
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && lista.push(`[${m.type()}] ${m.text()}`));
   p.on('pageerror', (e) => lista.push(`[pageerror] ${e.message}`));
   p.on('requestfailed', (q) => {
-    if (!/wa\.me|whatsapp|google\./.test(q.url())) lista.push(`[red] ${q.url()} ${q.failure()?.errorText}`);
+    if (!/wa\.me|whatsapp|google\.|setmore/.test(q.url())) lista.push(`[red] ${q.url()} ${q.failure()?.errorText}`);
   });
   p.on('response', (r) => {
     if (r.status() >= 400 && r.url().startsWith(BASE)) lista.push(`[${r.status()}] ${r.url()}`);
@@ -190,7 +198,7 @@ console.log('\n3. Menú del móvil y barra inferior');
   ok(await visibleBarra(), 'Barra inferior: aparece pasada la portada');
   await p.locator('[data-cita-portada]').first().scrollIntoViewIfNeeded();
   await p.waitForTimeout(700);
-  ok(!(await visibleBarra()), 'Barra inferior: se esconde al ver el formulario');
+  ok(!(await visibleBarra()), 'Barra inferior: se esconde al ver el cierre de cita');
   await p.locator('[data-pie]').scrollIntoViewIfNeeded();
   await p.waitForTimeout(700);
   ok(!(await visibleBarra()), 'Barra inferior: se esconde al ver el pie');
@@ -311,6 +319,56 @@ for (const movil of [true, false]) {
   await p.reload({ waitUntil: 'networkidle' });
   ok(await aviso.isVisible(), 'Tras borrar, vuelve a preguntar');
   ok(pedidas.length === 0, 'En local no se pide nada a Vercel (sólo se carga en la web publicada)');
+  await ctx.close();
+}
+
+/* Calendario de citas (Setmore) ------------------------------------------- */
+console.log('\nCalendario de citas (Setmore)');
+for (const movil of [true, false]) {
+  const ctx = await contexto(movil);
+  const p = await ctx.newPage();
+  const errores = [];
+  vigilar(p, errores);
+  const pedidas = [];
+  p.on('request', (q) => /setmore\.com/.test(q.url()) && pedidas.push(q.url()));
+  await p.goto(BASE + '/contacto/#reservar', { waitUntil: 'networkidle' });
+  const ver = p.locator('[data-reserva-ver]');
+  ok(await ver.isVisible(), `${movil ? 'Móvil' : 'Ordenador'}: se ve “Ver calendario”`);
+  ok(pedidas.length === 0, 'Antes de pulsar no se pide nada a Setmore');
+  ok((await p.locator('[data-reserva] a[href^="https://wa.me/34657199517"]').count()) === 1, 'Botón de WhatsApp');
+  ok((await p.locator('[data-reserva] a[href="tel:+34657199517"]').count()) === 1, 'Botón de llamar');
+  await ver.click();
+  const marco = p.locator('[data-reserva-caja] iframe');
+  ok(
+    (await marco.getAttribute('src')) === 'https://noraalconero.setmore.com/',
+    'Al pulsar se carga el calendario de Setmore',
+  );
+  ok(!(await ver.isVisible()), 'y deja de verse la portada del calendario');
+  ok((await p.evaluate(() => localStorage.getItem('na-reservas'))) === '1', 'La elección se recuerda');
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  ok((await p.locator('[data-reserva-caja] iframe').count()) === 1, 'Al volver, el calendario ya sale');
+  await p.goto(BASE + '/cookies/', { waitUntil: 'networkidle' });
+  await p.locator('[data-borrar-boton]').click();
+  ok(
+    (await p.evaluate(() => localStorage.getItem('na-reservas'))) === null,
+    '«Borrar lo guardado» borra la del calendario',
+  );
+  // Todos los “Pedir cita” llevan al calendario
+  await p.goto(BASE + '/servicios/herencias/', { waitUntil: 'networkidle' });
+  const citas = await p
+    .locator('a', { hasText: 'Pedir cita' })
+    .evaluateAll((as) => as.map((a) => `${a.getAttribute('href')} «${a.textContent.trim().replace(/\s+/g, ' ')}»`));
+  // (el botón de WhatsApp dice “Sólo para pedir cita”: ése va a WhatsApp a propósito)
+  const malas = citas.filter((c) => !c.startsWith('/contacto/#reservar ') && !c.startsWith('https://wa.me/'));
+  ok(
+    citas.length > 0 && !malas.length,
+    `“Pedir cita” lleva a /contacto/#reservar (${citas.length}) ${malas.join(' | ')}`,
+  );
+  ok(
+    (await p.locator('.ci a[href*="wa.me"]').getAttribute('href'))?.includes('herencias'),
+    'El WhatsApp del cierre lleva el mensaje del servicio',
+  );
+  ok(errores.length === 0, `Sin errores (${errores.join(' | ')})`);
   await ctx.close();
 }
 

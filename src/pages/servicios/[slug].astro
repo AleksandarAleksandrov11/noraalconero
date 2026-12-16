@@ -66,7 +66,7 @@ const datos = [
     titulo={c.titulo}
     frase={c.frase}
     slug={servicio.slug}
-    cita={urlCita(servicio.tema)}
+    cita={urlCita()}
     whatsapp={whatsappServicio(servicio)}
   />
 
@@ -83,7 +83,7 @@ const datos = [
         case 'pasos':
           return <Pasos pasos={c.pasos} fondo={fondo} />;
         case 'ojo':
-          return <Ojo grande={c.ojo.grande} texto={c.ojo.texto} cita={urlCita(servicio.tema)} />;
+          return <Ojo grande={c.ojo.grande} texto={c.ojo.texto} cita={urlCita()} />;
         case 'preguntas':
           return <Preguntas preguntas={c.preguntas} fondo={fondo} />;
         default:
@@ -94,5 +94,5 @@ const datos = [
 
   {hayRelacionados && <Relacionados servicios={cercanos} fondo={fondoRelacionados} />}
 
-  <Cierre fondo={fondoCierre ? 'perla' : 'blanco'} />
+  <Cierre fondo={fondoCierre ? 'perla' : 'blanco'} whatsapp={whatsappServicio(servicio)} />
 </Base>

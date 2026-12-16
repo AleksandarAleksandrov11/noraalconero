@@ -44,8 +44,8 @@ const indice = [
       <dd>{despacho.titular} ({despacho.nombre}).</dd>
       <dt>La web</dt>
       <dd>
-        No guarda ni envía a ningún servidor lo que escribes en el formulario. No usa cookies propias. Sólo cuenta visitas, sin saber quién
-        eres, si lo aceptas.
+        No tiene formularios propios y no usa cookies propias. Sólo cuenta visitas, sin saber quién eres, si lo aceptas. El calendario de
+        citas y el mapa sólo se cargan si los pides.
       </dd>
       <dt>Para qué</dt>
       <dd>Si escribes o llamas, tus datos sirven para darte cita y, si encargas un asunto, para llevarlo.</dd>
@@ -78,11 +78,8 @@ const indice = [
 
   <h2 id="web">Lo que hace esta web con tus datos</h2>
   <p>
-    <strong>El formulario de cita no guarda nada en ningún servidor.</strong> Funciona dentro de tu navegador. Al terminar, prepara un
-    mensaje y abre WhatsApp, o tu programa de correo, para que tú decidas si lo envías.
-  </p>
-  <p>
-    Tus respuestas no se guardan ni siquiera en tu navegador: si cierras o recargas la página, el formulario empieza de nuevo.
+    <strong>Esta web no recoge datos por sí misma.</strong> No tiene formularios propios: para pedir cita puedes usar el calendario de
+    reservas (de Setmore, se explica abajo), WhatsApp, el teléfono o el correo.
   </p>
   <p>
     La web no usa cookies propias. Lo que se guarda en tu navegador está explicado en la <a href="/cookies/">política de cookies</a>.
@@ -149,7 +146,7 @@ const indice = [
 
   <h2 id="whatsapp">WhatsApp</h2>
   <p>
-    El botón “Abrir WhatsApp” abre esa aplicación con tu mensaje ya escrito. Hasta que no pulses enviar, no llega nada. Cuando lo envías,
+    Los botones de WhatsApp abren esa aplicación con un saludo ya escrito. Hasta que no pulses enviar, no llega nada. Cuando lo envías,
     el mensaje pasa por WhatsApp, un servicio de otra empresa con sus propias condiciones y su
     <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">política de privacidad</a>.
   </p>
@@ -160,8 +157,10 @@ const indice = [
       <>
         <h2 id="reserva">Reserva en línea</h2>
         <p>
-          El enlace “Reservar en línea” lleva a Setmore, el servicio de otra empresa que usa el despacho para dar citas. Lo que escribas allí
-          (nombre, teléfono, correo, día y hora) llega al despacho para darte la cita. Setmore lo trata por cuenta del despacho, según su
+          En contacto, el calendario de citas es de Setmore, el servicio de otra empresa que usa el despacho para dar citas. Sólo se carga
+          si pulsas “Ver calendario”: antes no se pide nada a Setmore. Si lo cargas, Setmore recibe datos de tu conexión y puede usar
+          cookies. Lo que escribas en él (nombre, teléfono, correo, día y hora) llega al despacho para darte la cita. Setmore lo trata por
+          cuenta del despacho, según su
           <a href="https://www.setmore.com/privacy" target="_blank" rel="noopener">política de privacidad</a>, y puede hacerlo fuera de la Unión Europea.
           Si quieres saber dónde se guardan y con qué garantías, pídelo en <Correo />.
         </p>
@@ -191,10 +190,10 @@ const indice = [
   <p>
     Algunos proveedores técnicos los tratan por cuenta del despacho, con un contrato que les obliga a protegerlos: el servicio de correo
     electrónico, {aloja ? `la empresa que aloja esta web y cuenta las visitas, ${aloja.empresa} (${aloja.pais})` : 'la empresa que aloja esta web'}{reserva ? ' y, si reservas en línea, Setmore' : ''}. La web no
-    les envía los datos del formulario, porque no los guarda.
+    tiene formularios propios, así que no les envía nada por su cuenta.
   </p>
   <p>
-    Cuando eliges usar WhatsApp o cargar el mapa, esas empresas tratan los datos según sus propias políticas, enlazadas arriba, y pueden
+    Cuando eliges usar WhatsApp o cargar el mapa o el calendario, esas empresas tratan los datos según sus propias políticas, enlazadas arriba, y pueden
     hacerlo fuera de la Unión Europea.
   </p>
 

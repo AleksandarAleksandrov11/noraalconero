@@ -87,6 +87,11 @@ const indice = [
           <td>Recuerda que pulsaste “Ver mapa”, para mostrártelo sin volver a preguntar.</td>
           <td>Hasta que lo borras.</td>
         </tr>
+        <tr>
+          <td><code>na-reservas</code></td>
+          <td>Recuerda que pulsaste “Ver calendario” en contacto, para mostrártelo sin volver a preguntar.</td>
+          <td>Hasta que lo borras.</td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -102,15 +107,26 @@ const indice = [
     dirección está escrita en la página y el enlace “Cómo llegar” abre tu aplicación de mapas.
   </p>
 
+  <h2 id="reservas">El calendario de citas</h2>
+  <p>
+    En contacto, el calendario para reservar día y hora es de Setmore, el servicio de citas del despacho. Sólo se carga si pulsas “Ver
+    calendario”. Antes de eso no se pide nada a Setmore.
+  </p>
+  <p>
+    Si lo cargas, Setmore puede poner sus propias cookies y recibir datos de tu conexión. Lo explica en su
+    <a href="https://www.setmore.com/privacy" target="_blank" rel="noopener">política de privacidad</a>. Si no quieres cargarlo, puedes
+    pedir cita por WhatsApp, por teléfono o por correo.
+  </p>
+
   <h2 id="otras">Otras webs</h2>
   <p>
-    Los enlaces a WhatsApp, a la reserva en línea (Setmore) y a las redes sociales te llevan fuera de esta web. Allí se aplican las
+    Los enlaces a WhatsApp y a las redes sociales te llevan fuera de esta web. Allí se aplican las
     condiciones y las cookies de esas empresas, no las de esta página.
   </p>
 
   <h2 id="borrar">Borrar lo guardado</h2>
   <p>
-    Con este botón se borra todo lo que esta web ha guardado en este navegador: la elección del mapa y la de las estadísticas. La próxima
+    Con este botón se borra todo lo que esta web ha guardado en este navegador: la elección del mapa, la del calendario y la de las estadísticas. La próxima
     vez que entres, te volveremos a preguntar.
   </p>
   <div class="borrar" data-borrar data-con-js>
@@ -198,6 +214,7 @@ const indice = [
     boton?.addEventListener('click', () => {
       try {
         localStorage.removeItem('na-mapa');
+        localStorage.removeItem('na-reservas');
         localStorage.removeItem(CLAVE_ANALITICA);
         if (aviso) aviso.textContent = 'Hecho. Ya no queda nada guardado de esta web en este navegador.';
         pintarEstado();

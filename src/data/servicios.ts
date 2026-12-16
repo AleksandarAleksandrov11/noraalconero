@@ -6,9 +6,6 @@ import { PENAL_ACTIVO, MENSAJE_WEB, whatsappCon } from '../config/despacho';
 
 export type Grupo = 'Trabajo' | 'Extranjería' | 'Familia y patrimonio' | 'Otros';
 
-/** Respuesta de la primera pregunta del formulario a la que lleva cada servicio. */
-export type Tema = 'trabajo' | 'baja' | 'accidente' | 'papeles' | 'herencia' | 'familia' | 'dinero' | 'otra';
-
 export interface ServicioIndice {
   slug: string;
   nombre: string;
@@ -19,8 +16,6 @@ export interface ServicioIndice {
   linea: string;
   /** El dato clave, para el detalle que sigue al ratón en la portada. */
   clave: string;
-  /** Valor de ?tema= que abre el formulario con la primera respuesta ya elegida. */
-  tema: string;
   /** Texto del botón directo de WhatsApp: “Hola, me gustaría pedir cita {motivo}. Escribo desde la web.” */
   motivo: string;
   activo: boolean;
@@ -37,7 +32,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Trabajo',
     linea: 'Horarios, vacaciones, sanciones, salarios y todo lo que pasa en tu trabajo.',
     clave: 'El registro diario de jornada es obligatorio.',
-    tema: 'laboral',
     motivo: 'por un tema laboral',
     activo: true,
     destacado: true,
@@ -54,7 +48,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Trabajo',
     linea: 'Revisamos tu carta, tu finiquito y tu indemnización, y reclamamos a tiempo.',
     clave: 'Hay 20 días hábiles para reclamar.',
-    tema: 'despidos',
     motivo: 'por un despido',
     activo: true,
     destacado: true,
@@ -71,7 +64,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Trabajo',
     linea: 'Solicitud, tribunal médico, denegaciones y altas que no entiendes.',
     clave: 'Si te la deniegan, hay 30 días para reclamar.',
-    tema: 'incapacidad',
     motivo: 'por una incapacidad permanente',
     activo: true,
     destacado: true,
@@ -88,7 +80,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Trabajo',
     linea: 'Prestaciones, recargo e indemnización cuando te lesionas trabajando.',
     clave: 'Sin medidas de seguridad, recargo del 30 al 50 %.',
-    tema: 'accidentes',
     motivo: 'por un accidente de trabajo',
     activo: true,
     destacado: true,
@@ -105,7 +96,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Extranjería',
     linea: 'Arraigo, residencia, renovaciones y reagrupación familiar.',
     clave: 'Cinco arraigos. Cuatro piden dos años en España.',
-    tema: 'extranjeria',
     motivo: 'por un tema de extranjería',
     activo: true,
     destacado: true,
@@ -122,7 +112,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Extranjería',
     linea: 'Requisitos, exámenes y solicitud, hasta el día de la jura.',
     clave: 'Concedida, tienes 180 días para jurar.',
-    tema: 'nacionalidad',
     motivo: 'por la nacionalidad española',
     activo: true,
     destacado: true,
@@ -139,7 +128,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Familia y patrimonio',
     linea: 'Aceptar, repartir o desbloquear una herencia, también cuando no hay acuerdo.',
     clave: 'Seis meses para el Impuesto de Sucesiones.',
-    tema: 'herencias',
     motivo: 'por un tema de herencias',
     activo: true,
     destacado: true,
@@ -155,7 +143,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Familia y patrimonio',
     linea: 'Contratos, alquileres, propiedades compartidas y daños.',
     clave: 'Nadie está obligado a seguir en una copropiedad.',
-    tema: 'civil',
     motivo: 'por un tema de Derecho civil',
     activo: true,
     destacado: true,
@@ -172,7 +159,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Familia y patrimonio',
     linea: 'De mutuo acuerdo o no. Hijos, vivienda y pensiones, con calma.',
     clave: 'Se puede pedir a partir de los tres meses de boda.',
-    tema: 'divorcios',
     motivo: 'por un divorcio',
     activo: true,
     destacado: true,
@@ -188,7 +174,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Familia y patrimonio',
     linea: 'Salarios sin pagar, deudas y facturas que no te abonan.',
     clave: 'Un año para reclamar salarios.',
-    tema: 'cantidad',
     motivo: 'para reclamar un dinero que me deben',
     activo: true,
     destacado: true,
@@ -204,7 +189,6 @@ const todos: ServicioIndice[] = [
     grupo: 'Otros',
     linea: 'Asistencia en denuncias y juicios por delitos leves.',
     clave: 'Si te detienen, tienes derecho a un abogado.',
-    tema: 'penal',
     motivo: 'por un tema penal',
     activo: PENAL_ACTIVO,
     destacado: false,
@@ -232,8 +216,12 @@ export function urlServicio(slug: string): string {
   return `/servicios/${slug}/`;
 }
 
-export function urlCita(tema?: string): string {
-  return tema ? `/contacto/?tema=${tema}#cita` : '/contacto/#cita';
+/** Dónde se pide cita: el calendario de /contacto/. */
+export const URL_RESERVA = '/contacto/#reservar';
+
+/** Todos los botones de cita van al calendario. */
+export function urlCita(): string {
+  return URL_RESERVA;
 }
 
 export function whatsappServicio(s: ServicioIndice): string {

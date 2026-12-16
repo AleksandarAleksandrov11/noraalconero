@@ -1,0 +1,198 @@
+---
+/**
+ * Reserva en línea con Setmore, incrustada en la página.
+ * Setmore pone cookies, así que no se carga hasta que la persona pulsa “Ver calendario”;
+ * la elección se recuerda en este navegador (localStorage `na-reservas`), como el mapa.
+ * Sin JavaScript, el botón abre la página de reservas en otra pestaña.
+ * Debajo, siempre, WhatsApp y llamar.
+ */
+import Monograma from './Monograma.astro';
+import Flecha from './Flecha.astro';
+import { despacho, whatsappCon, MENSAJE_WEB } from '../config/despacho';
+
+const reserva = despacho.reservaEnLinea;
+const waCita = whatsappCon(`Hola, me gustaría pedir cita con el despacho. ${MENSAJE_WEB}`);
+---
+
+<div class="reserva" id="reservar" data-reserva>
+  {
+    reserva && (
+      <div class="reserva__caja" data-reserva-caja data-src={reserva}>
+        <div class="reserva__previa" data-reserva-previa>
+          <span class="reserva__mono" aria-hidden="true">
+            <Monograma id="mono-reserva" />
+          </span>
+          <h2 class="reserva__titulo">
+            Elige <em>día y hora</em>
+          </h2>
+          <p class="reserva__texto">En el despacho, por teléfono o por videollamada. Reservas en un minuto.</p>
+          <a class="boton reserva__boton" href={reserva} target="_blank" rel="noopener" data-reserva-ver>
+            Ver calendario <Flecha />
+            <span class="solo-lector" data-reserva-nueva>
+              {' '}
+              (se abre en otra pestaña)
+            </span>
+          </a>
+          <p class="t-mini t-acero reserva__nota">
+            Al pulsar se carga el calendario de Setmore, el servicio de citas del despacho, que usa cookies.
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="reserva__otras">
+    <p class="reserva__o">{reserva ? 'O, si lo prefieres:' : 'Pide tu cita:'}</p>
+    <div class="botones reserva__botones">
+      <a class="boton boton--linea" href={waCita} target="_blank" rel="noopener">
+        Escribir por WhatsApp <Flecha /><span class="solo-lector"> (abre WhatsApp)</span>
+      </a>
+      <a class="boton boton--linea cifras" href={despacho.telefono.href}>Llamar al {despacho.telefono.visible}</a>
+    </div>
+    <p class="t-mini t-acero reserva__aviso">
+      El teléfono y el WhatsApp son sólo para pedir cita: no resolvemos consultas por ahí. Lo urgente, por correo.
+    </p>
+  </div>
+</div>
+
+<script>
+  const CLAVE = 'na-reservas';
+
+  function cargar(caja: HTMLElement, recordar: boolean) {
+    if (caja.querySelector('iframe')) return;
+    const src = caja.dataset.src;
+    if (!src) return;
+    const f = document.createElement('iframe');
+    f.src = src;
+    f.title = 'Calendario para reservar cita con el despacho (Setmore)';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.className = 'reserva__iframe';
+    f.addEventListener('load', () => caja.classList.add('is-cargado'), { once: true });
+    caja.append(f);
+    caja.classList.add('is-abierto');
+    if (recordar) {
+      f.focus({ preventScroll: true });
+      try {
+        localStorage.setItem(CLAVE, '1');
+      } catch {
+        /* sin almacenamiento: no se recuerda */
+      }
+    }
+  }
+
+  let recordado = false;
+  try {
+    recordado = localStorage.getItem(CLAVE) === '1';
+  } catch {
+    recordado = false;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-reserva-caja]').forEach((caja) => {
+    const ver = caja.querySelector<HTMLAnchorElement>('[data-reserva-ver]');
+    // Con JavaScript, “Ver calendario” lo carga aquí mismo.
+    if (ver) {
+      ver.removeAttribute('target');
+      ver.setAttribute('role', 'button');
+      ver.querySelector('[data-reserva-nueva]')?.remove();
+      ver.addEventListener('click', (e) => {
+        e.preventDefault();
+        cargar(caja, true);
+      });
+    }
+    if (recordado) cargar(caja, false);
+  });
+</script>
+
+<style>
+  .reserva {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .reserva__caja {
+    position: relative;
+    overflow: hidden;
+    background: var(--perla);
+    border: var(--linea);
+    border-radius: var(--radio-suave);
+    min-height: clamp(26rem, 60svh, 34rem);
+    display: grid;
+  }
+
+  .reserva__previa {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+    text-align: center;
+  }
+
+  .reserva__mono {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(120%, 44rem);
+    transform: translate(-50%, -50%);
+    color: var(--gris);
+    pointer-events: none;
+  }
+
+  .reserva__titulo {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-titular);
+  }
+
+  .reserva__texto {
+    max-width: 32ch;
+    font-size: var(--fs-grande);
+    color: var(--carbon);
+  }
+
+  .reserva__boton {
+    margin-top: 0.5rem;
+  }
+
+  .reserva__nota {
+    max-width: 38ch;
+  }
+
+  /* Cargado: el calendario ocupa la caja entera */
+  .reserva__caja.is-abierto {
+    min-height: 0;
+    background: var(--blanco);
+  }
+
+  .reserva__caja.is-abierto .reserva__previa {
+    display: none;
+  }
+
+  .reserva__caja :global(.reserva__iframe) {
+    display: block;
+    width: 100%;
+    height: clamp(44rem, 90svh, 52rem);
+    border: 0;
+  }
+
+  .reserva__otras {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    text-align: center;
+  }
+
+  .reserva__o {
+    color: var(--acero);
+  }
+
+  .reserva__botones {
+    justify-content: center;
+  }
+
+  .reserva__aviso {
+    max-width: 44ch;
+  }
+</style>

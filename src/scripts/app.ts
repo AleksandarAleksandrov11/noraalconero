@@ -161,7 +161,7 @@ function iniciarBarra() {
   if (!barra || !('IntersectionObserver' in window)) return;
   const enlaces = barra.querySelectorAll('a');
   const ocultadores = [
-    ...document.querySelectorAll<HTMLElement>('[data-pie], [data-cita], [data-cita-portada], [data-oculta-barra]'),
+    ...document.querySelectorAll<HTMLElement>('[data-pie], [data-reserva], [data-cita-portada], [data-oculta-barra]'),
   ];
   const visibles = new Set<Element>();
   let pasadaPortada = false;
